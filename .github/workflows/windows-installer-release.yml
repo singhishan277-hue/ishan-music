@@ -101,14 +101,14 @@ jobs:
             exit 1
           fi
           printf '%s\n' "${FILES[@]}"
-          ASSETS=""
+          : > release-assets.txt
           for f in "${FILES[@]}"; do
-            ASSETS="$ASSETS $f"
+            printf '%s\n' "$f" >> release-assets.txt
             if [ -f "$f.sig" ]; then
-              ASSETS="$ASSETS $f.sig"
+              printf '%s\n' "$f.sig" >> release-assets.txt
             fi
           done
-          echo "ASSETS=$ASSETS" >> "$GITHUB_ENV"
+          cat release-assets.txt
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
@@ -126,14 +126,22 @@ jobs:
           NOTES: ${{ inputs.notes }}
         run: |
           BODY="${NOTES:-Windows installer for Ishan Music ${VERSION}.}"
+          ASSETS=()
+          while IFS= read -r asset; do
+            [ -n "$asset" ] && ASSETS+=("$asset")
+          done < release-assets.txt
+          if [ ${#ASSETS[@]} -eq 0 ]; then
+            echo "No installer files to release." >&2
+            exit 1
+          fi
           if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-            gh release upload "$TAG" $ASSETS --repo "$REPO" --clobber
+            gh release upload "$TAG" "${ASSETS[@]}" --repo "$REPO" --clobber
             echo "Uploaded installer to existing release $TAG"
           elif [ "${{ github.event_name }}" = "push" ]; then
-            gh release create "$TAG" $ASSETS --repo "$REPO" \
+            gh release create "$TAG" "${ASSETS[@]}" --repo "$REPO" \
               --title "Ishan Music $TAG (Windows)" --notes "$BODY"
           else
-            gh release create "$TAG" $ASSETS --repo "$REPO" --target "$GITHUB_SHA" \
+            gh release create "$TAG" "${ASSETS[@]}" --repo "$REPO" --target "$GITHUB_SHA" \
               --title "Ishan Music $TAG (Windows)" --notes "$BODY"
           fi
           echo "Release URL: ${{ github.server_url }}/$REPO/releases/tag/$TAG"
