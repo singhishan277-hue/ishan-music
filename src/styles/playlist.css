@@ -1,0 +1,600 @@
+/* --------------------------------------------------------------------------
+   Playlist Details View (Nothing Minimalism)
+   -------------------------------------------------------------------------- */
+.playlist-detail-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.back-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  padding: 0;
+  text-transform: none;
+}
+
+.back-nav-btn:hover {
+  color: #fff;
+}
+
+/* ---------- Immersive banner ---------- */
+
+/* Runs edge to edge: cancels the content area's padding (28px 36px) and sits under the top bar. */
+.album-hero {
+  --hero-progress: 0;
+  position: relative;
+  isolation: isolate;
+  /* Reaches up under the floating top bar, so the glass search pill sits on the artwork. */
+  margin: calc(-1 * (var(--topbar-height) + 28px)) -36px 0;
+  min-height: calc(clamp(320px, 46vh, 460px) + var(--topbar-height));
+  padding: calc(72px + var(--topbar-height)) 36px 32px;
+  display: flex;
+  align-items: flex-end;
+  /* Not clipped here: the cover's and buttons' shadows run past the banner's bottom edge,
+     and cutting them there draws a line. Only the backdrop is clipped. */
+}
+
+.album-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--hero-base, #0c0c0e);
+  /* The banner dissolves into whatever the page shows below it (black, or the artwork
+     theme's colours), in eased steps so there is no line where it ends. */
+  --hero-melt: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.92) 62%,
+    rgba(0, 0, 0, 0.74) 72%,
+    rgba(0, 0, 0, 0.48) 82%,
+    rgba(0, 0, 0, 0.2) 91%,
+    rgba(0, 0, 0, 0.06) 96%,
+    transparent 100%
+  );
+  -webkit-mask-image: var(--hero-melt);
+  mask-image: var(--hero-melt);
+}
+
+/* The cover, blown up and blurred; drifts at a third of the scroll speed. */
+.album-hero-blur {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
+  filter: blur(60px) saturate(1.5) brightness(0.75);
+  opacity: 0.9;
+  transform: translate3d(0, calc(var(--hero-progress) * 140px), 0) scale(1.1);
+  will-change: transform;
+}
+
+/* The cover's own colours as soft light, so even a dark cover gives a coloured banner. */
+.album-hero-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 110% at 12% 18%, var(--hero-c1, transparent) 0%, transparent 62%),
+    radial-gradient(60% 90% at 88% 8%, var(--hero-c2, transparent) 0%, transparent 60%),
+    radial-gradient(50% 80% at 60% 100%, var(--hero-c3, transparent) 0%, transparent 70%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  transition: opacity 0.6s ease;
+}
+
+/* Melts into the black page below: no edge where the banner ends. */
+.album-hero-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.1) 35%, rgba(0, 0, 0, 0.55) 72%, var(--bg-oled) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, transparent 55%);
+}
+
+.album-hero-content {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(20px, 3vw, 36px);
+  width: 100%;
+  min-width: 0;
+  opacity: calc(1 - var(--hero-progress) * 0.9);
+}
+
+.album-cover {
+  flex: none;
+  width: clamp(168px, 18vw, 232px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: scale(calc(1 - var(--hero-progress) * 0.12));
+  transform-origin: 0 100%;
+}
+
+.album-cover-img,
+.album-cover-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.album-kind {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.album-title {
+  margin: 6px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4.6vw, 64px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.album-meta {
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: var(--fs-md);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.album-meta span + span::before {
+  content: "•";
+  margin: 0 7px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.album-meta-lead { color: #fff; font-weight: 600; }
+
+.album-description-wrap {
+  margin-top: 10px;
+  max-width: 640px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.album-description {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+}
+
+.album-description.is-open { display: block; max-height: 30vh; overflow-y: auto; }
+
+.album-more-btn {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.album-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.album-play-btn {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.album-play-btn:hover:not(:disabled) { transform: scale(1.05); background: #f2f2f4; }
+.album-play-btn:active:not(:disabled) { transform: scale(0.95); }
+.album-play-btn.is-small { width: 32px; height: 32px; padding-left: 2px; box-shadow: none; }
+
+.album-glass-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.album-glass-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+.album-glass-btn:active:not(:disabled) { transform: scale(0.94); }
+.album-glass-btn.is-small { width: 32px; height: 32px; }
+
+.album-play-btn:disabled,
+.album-glass-btn:disabled { opacity: 0.4; cursor: default; }
+
+.album-back {
+  position: absolute;
+  top: calc(20px + var(--topbar-height));
+  left: 28px;
+  width: 36px;
+  height: 36px;
+  z-index: 1;
+}
+
+/* ---------- Slim bar once the banner has scrolled away ---------- */
+
+/* Fixed at the top of the scroll area, on the same line as the search bar: the top bar
+   floats above it (higher z-index), so the search box sits in the middle with Back, cover
+   and title to its left and Play to its right. PlaylistView measures where the scroll area is. */
+.album-sticky-bar {
+  position: fixed;
+  top: var(--bar-top, 0px);
+  left: var(--bar-left, 0);
+  width: var(--bar-width, 100%);
+  z-index: 30;
+  height: var(--topbar-height);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: color-mix(in srgb, var(--hero-base, #0c0c0e) 72%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.album-sticky-bar.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+
+.album-sticky-art {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.album-sticky-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Stops short of the search box in the middle (500px wide): half the bar, less half the
+   box, the bar's padding and the Back button and cover before the title. */
+.album-sticky-title {
+  flex: 0 1 auto;
+  max-width: calc(50% - 250px - 16px - 28px - 88px);
+  margin-right: auto;
+  min-width: 0;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 760px) {
+  .album-hero-content { flex-direction: column; align-items: flex-start; }
+  .album-cover { width: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-hero-blur { transform: scale(1.1); }
+  .album-cover { transform: none; }
+  .album-hero-content { opacity: 1; }
+}
+
+/* Playlist Tracks Table */
+.playlist-tracks-section {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.tracklist-header-row,
+.tracklist-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 200px 140px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-md);
+  gap: 16px;
+}
+
+.tracklist-header-row {
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.tracklist-row {
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: background 0.15s ease;
+}
+
+.tracklist-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+}
+
+.tracklist-row.active {
+  background: color-mix(in srgb, var(--hero-c1, var(--accent-red)) 22%, transparent);
+  color: #fff;
+}
+
+.tracklist-row.active .col-title-wrap {
+  color: #fff;
+}
+
+/* Drag to reorder: on a playlist the listener can edit, hovering a row swaps its number
+   for a grip; a line shows where the dragged row will land. */
+.track-row-grip { display: none; align-items: center; justify-content: center; color: var(--text-secondary); cursor: grab; touch-action: none; }
+.tracklist-row.can-reorder:hover .col-num-value,
+.tracklist-row.is-dragged .col-num-value { display: none; }
+.tracklist-row.can-reorder:hover .track-row-grip,
+.tracklist-row.is-dragged .track-row-grip { display: inline-flex; }
+.tracklist-rows.is-dragging { cursor: grabbing; user-select: none; }
+.tracklist-rows.is-dragging .track-row-grip { cursor: grabbing; }
+/* Rows the lifted one passes slide aside, with a soft settle. */
+.tracklist-rows.is-dragging .tracklist-row { transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* The lifted row: slightly larger, on a raised card, glued to the pointer (no easing on its travel). */
+.tracklist-rows.is-dragging .tracklist-row.is-dragged {
+  position: relative;
+  z-index: 5;
+  scale: 1.02;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition: scale 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+/* Let go: it glides into its gap and sets down. */
+.tracklist-rows.is-dragging .tracklist-row.is-dragged.is-settling {
+  scale: 1;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: transform 0.19s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.19s ease, box-shadow 0.19s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracklist-rows.is-dragging .tracklist-row { transition: none; }
+}
+
+.col-num {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  color: var(--text-tertiary);
+  text-align: center;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.track-row-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.track-row-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.col-artist {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+}
+
+.col-time-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.track-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.tracklist-row:hover .track-row-actions,
+.tracklist-row:focus-within .track-row-actions {
+  opacity: 1;
+}
+
+.track-row-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  padding: 0;
+}
+
+.track-row-action-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.col-time {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  text-align: right;
+  color: var(--text-tertiary);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Imported songs that weren't found on YouTube Music: listed, dimmed, click to search. */
+.tracklist-row.is-missing { opacity: 0.45; }
+
+/* ---------- Selecting several songs ---------- */
+
+.tracklist-row.is-selected,
+.tracklist-row.is-selected:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+/* Floats over the bottom of the song list while anything is selected. */
+.tracklist-selection-bar {
+  position: sticky;
+  bottom: 18px;
+  z-index: 20;
+  width: fit-content;
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: rgba(14, 14, 18, 0.3);
+  -webkit-backdrop-filter: blur(40px) saturate(180%) brightness(0.8);
+  backdrop-filter: blur(40px) saturate(180%) brightness(0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.tracklist-selection-count {
+  margin-right: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tracklist-selection-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.tracklist-selection-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.tracklist-selection-btn.is-icon { width: 32px; padding: 0; justify-content: center; }
+.tracklist-selection-btn.is-remove { color: #ff7575; }
+.tracklist-selection-btn.is-remove:hover { background: rgba(255, 92, 92, 0.18); }
+.tracklist-row.is-missing:hover { opacity: 0.75; }
+.track-row-missing-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.album-glass-btn.is-armed { background: var(--accent-red); border-color: var(--accent-red); }
+
+/* A toggle that is on: saved to the library. */
+.album-glass-btn.is-on { background: rgba(255, 255, 255, 0.92); border-color: transparent; color: #0c0c0e; }
+.album-glass-btn.is-on:hover:not(:disabled) { background: #fff; }
+
+/* Subscribe on an artist page: a text pill beside the round buttons. */
+.artist-subscribe-btn {
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.artist-subscribe-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.artist-subscribe-btn.is-on { background: rgba(255, 255, 255, 0.92); border-color: transparent; color: #0c0c0e; }
+.artist-subscribe-btn.is-on:hover { background: #fff; }
+.album-glass-btn.is-armed:hover:not(:disabled) { background: var(--accent-red-hover); }

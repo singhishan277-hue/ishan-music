@@ -1,0 +1,26 @@
+/* App styles, split by area. Order matters: later files win ties in the cascade. */
+@import "./styles/base.css";
+@import "./styles/glass.css";
+@import "./styles/artwork-theme.css";
+@import "./styles/layout.css";
+@import "./styles/sidebar.css";
+@import "./styles/main-area.css";
+@import "./styles/top-picks.css";
+@import "./styles/mood-tiles.css";
+@import "./styles/shelves.css";
+@import "./styles/search.css";
+@import "./styles/track-cards.css";
+@import "./styles/playlist.css";
+@import "./styles/artist.css";
+@import "./styles/loaders.css";
+@import "./styles/history.css";
+@import "./styles/sidebar-player.css";
+@import "./styles/account-card.css";
+@import "./styles/modals.css";
+@import "./styles/library.css";
+@import "./styles/sidebar-queue.css";
+@import "./styles/toast.css";
+@import "./styles/update-prompt.css";
+@import "./styles/context-menu.css";
+@import "./styles/import.css";
+@import "./styles/command-palette.css";

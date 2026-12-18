@@ -1,0 +1,1216 @@
+/* ---------- Immersive mode ----------
+   One full-screen display each. Sizes are in vmin so portrait and ultrawide displays
+   keep the same proportions. Everything moves slowly: these screens stay up for hours. */
+
+:root {
+  --im-a: #3a1418;
+  --im-b: #1c1c22;
+  --im-c: #2a2024;
+  --im-base: #050505;
+  --im-ink: 255, 255, 255;
+  --im-accent: #d71921;
+  --font-dot: "Doto", monospace;
+  --font-serif: "Young Serif", ui-serif, "New York", Georgia, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* The window is transparent; the page fades the screen to black itself. */
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.im-root {
+  position: fixed;
+  inset: 0;
+  color: rgb(var(--im-ink));
+  font-family: var(--font-ui);
+  background: #000;
+  animation: im-dim-in 1.4s ease-out both;
+  -webkit-font-smoothing: antialiased;
+}
+
+.im-root[data-skin="vinyl"] { --im-ink: 239, 227, 203; }
+
+.im-root.is-idle,
+.im-root.is-idle * {
+  cursor: none !important;
+}
+
+@keyframes im-dim-in {
+  from { background: rgba(0, 0, 0, 0); }
+  to { background: #000; }
+}
+
+/* ---------- Backdrop ---------- */
+
+.im-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: im-fade-in 2.4s 0.4s ease-out both;
+}
+
+.im-backdrop-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  object-fit: cover;
+  translate: -50% -50%;
+  filter: blur(90px) saturate(1.5) brightness(0.62);
+  opacity: 0.85;
+  animation: im-slow-turn 180s linear infinite;
+  transition: opacity 1.2s;
+}
+
+.im-backdrop-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 70% at 18% 22%, color-mix(in srgb, var(--im-a) 55%, transparent), transparent 70%),
+    radial-gradient(55% 60% at 85% 80%, color-mix(in srgb, var(--im-b) 50%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 70% 15%, color-mix(in srgb, var(--im-c) 35%, transparent), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  transition: background 2s;
+}
+
+.im-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.72) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent 30%, transparent 60%, rgba(0, 0, 0, 0.55));
+}
+
+/* Nothing: black with a dot grid and a faint red glow, no blurred artwork. */
+.im-root[data-skin="nothing"] .im-backdrop {
+  background:
+    radial-gradient(50% 45% at 50% 40%, rgba(215, 25, 33, 0.14), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.075) 0.09vmin, transparent 0.11vmin) 0 0 / 2.2vmin 2.2vmin,
+    #000;
+}
+.im-root[data-skin="nothing"] .im-backdrop-tint { display: none; }
+
+/* Vinyl: the album palette warmed, like the player. */
+.im-root[data-skin="vinyl"] .im-backdrop-art { filter: blur(90px) saturate(1.1) sepia(0.35) brightness(0.55); }
+.im-root[data-skin="vinyl"] .im-backdrop-tint { mix-blend-mode: soft-light; }
+
+@keyframes im-slow-turn {
+  from { rotate: 0deg; scale: 1; }
+  50% { scale: 1.12; }
+  to { rotate: 360deg; scale: 1; }
+}
+
+@keyframes im-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes im-rise-in {
+  from { opacity: 0; translate: 0 2vmin; filter: blur(10px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+/* ---------- Content ----------
+   The whole layout drifts a little over a few minutes so nothing sits still on the
+   panel for hours. */
+
+.im-content {
+  position: absolute;
+  inset: 0;
+  animation: im-drift 240s ease-in-out infinite alternate;
+}
+
+.im-content > section {
+  position: absolute;
+  inset: 0;
+  animation: im-rise-in 1.6s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes im-drift {
+  0% { translate: -0.8vmin -0.6vmin; }
+  33% { translate: 0.9vmin 0.4vmin; }
+  66% { translate: -0.4vmin 0.9vmin; }
+  100% { translate: 0.7vmin -0.7vmin; }
+}
+
+/* ---------- Stage: the clock and the song ---------- */
+
+.im-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11vh 6vw 9vh;
+}
+
+.im-stage-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.im-date {
+  font-size: 2.6vmin;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(var(--im-ink), 0.82);
+}
+
+.im-clock {
+  display: flex;
+  align-items: baseline;
+  font-family: ui-rounded, var(--font-ui);
+  font-size: 26vmin;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(var(--im-ink), 0.94);
+  text-shadow: 0 0.6vmin 4vmin rgba(0, 0, 0, 0.25);
+}
+
+.im-clock-colon {
+  margin: 0 0.02em;
+  translate: 0 -0.06em;
+}
+
+.im-root[data-skin="nothing"] .im-clock {
+  font-family: var(--font-dot);
+  font-weight: 800;
+  letter-spacing: 0;
+  font-size: 24vmin;
+  color: #fff;
+  text-shadow: none;
+}
+.im-root[data-skin="nothing"] .im-clock-colon {
+  color: var(--im-accent);
+  animation: im-blink 2s steps(1) infinite;
+}
+.im-root[data-skin="nothing"] .im-date {
+  font-family: var(--font-dot);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 2.2vmin;
+}
+
+.im-root[data-skin="vinyl"] .im-clock {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.im-root[data-skin="vinyl"] .im-date {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2.8vmin;
+}
+
+@keyframes im-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+
+.im-current-line {
+  margin-top: 4.5vmin;
+  max-width: 70vw;
+  text-align: center;
+  font-size: 3.6vmin;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: rgba(var(--im-ink), 0.88);
+  text-wrap: balance;
+  animation: im-line-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.im-root[data-skin="vinyl"] .im-current-line { font-family: var(--font-serif); font-weight: 400; }
+
+@keyframes im-line-in {
+  from { opacity: 0; translate: 0 1.2vmin; filter: blur(6px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+/* Now playing, along the bottom */
+
+.im-np {
+  display: flex;
+  align-items: center;
+  gap: 3.2vmin;
+  width: min(78vw, 110vmin);
+}
+
+.im-np-art {
+  position: relative;
+  flex: none;
+  width: 15vmin;
+  height: 15vmin;
+  border-radius: 1.6vmin;
+  overflow: hidden;
+  background: rgba(var(--im-ink), 0.08);
+  box-shadow: 0 2vmin 5vmin -1.5vmin rgba(0, 0, 0, 0.7);
+  transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s;
+}
+.im-np-art.is-paused { scale: 0.92; filter: saturate(0.6) brightness(0.8); }
+
+/* A cover: the normal image at once, the sharp copy fading in over it (see Cover.tsx). */
+.im-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.im-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.im-cover-sharp {
+  animation: im-fade-in 0.9s ease-out both;
+}
+.im-np-art.is-vinyl,
+.im-hero-art.is-vinyl {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.im-np-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.im-np-title {
+  font-size: 3.3vmin;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.im-np-artist {
+  margin-top: 0.5vmin;
+  font-size: 2.3vmin;
+  font-weight: 500;
+  color: rgba(var(--im-ink), 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.im-root[data-skin="vinyl"] .im-np-title { font-family: var(--font-serif); font-weight: 400; }
+.im-root[data-skin="nothing"] .im-np-title,
+.im-root[data-skin="nothing"] .im-np-artist,
+.im-root[data-skin="nothing"] .im-np-next,
+.im-root[data-skin="nothing"] .im-progress-times {
+  font-family: var(--font-dot);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.im-np-next {
+  margin-top: 1.6vmin;
+  font-size: 1.6vmin;
+  color: rgba(var(--im-ink), 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.im-np-next span {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-right: 0.6vmin;
+  color: rgba(var(--im-ink), 0.6);
+}
+
+.im-np-empty {
+  font-size: 2.4vmin;
+  color: rgba(var(--im-ink), 0.5);
+}
+
+/* Progress */
+
+.im-progress {
+  margin-top: 2vmin;
+}
+
+.im-progress-track {
+  height: 0.45vmin;
+  min-height: 3px;
+  border-radius: 99px;
+  background: rgba(var(--im-ink), 0.18);
+  overflow: hidden;
+}
+
+.im-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: rgba(var(--im-ink), 0.88);
+  transition: width 0.3s linear;
+}
+.im-root[data-skin="nothing"] .im-progress-fill { background: var(--im-accent); }
+
+.im-progress-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.9vmin;
+  font-size: 1.5vmin;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(var(--im-ink), 0.5);
+}
+
+/* ---------- Corner clock (lyrics and artwork displays) ---------- */
+
+.im-corner-clock {
+  position: absolute;
+  top: 6vh;
+  right: 5vw;
+  text-shadow: 0 0.3vmin 2vmin rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4vmin;
+  z-index: 2;
+}
+
+.im-corner-time {
+  font-family: ui-rounded, var(--font-ui);
+  font-size: 5.5vmin;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(var(--im-ink), 0.9);
+}
+
+.im-corner-date {
+  font-size: 1.6vmin;
+  font-weight: 600;
+  color: rgba(var(--im-ink), 0.55);
+}
+
+.im-root[data-skin="nothing"] .im-corner-time { font-family: var(--font-dot); font-weight: 800; }
+.im-root[data-skin="nothing"] .im-corner-date { font-family: var(--font-dot); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+.im-root[data-skin="vinyl"] .im-corner-time,
+.im-root[data-skin="vinyl"] .im-corner-date { font-family: var(--font-serif); font-weight: 400; }
+
+/* ---------- Lyrics display ---------- */
+
+.im-lyrics {
+  position: absolute;
+  inset: 0;
+  padding: 0 12vw;
+  overflow: hidden;
+  /* Lines fade out towards the top and bottom edges. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 26%, #000 70%, transparent 94%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 26%, #000 70%, transparent 94%);
+}
+
+.im-lyrics-pad {
+  height: 50vh;
+}
+
+.im-lyric {
+  max-width: 76vw;
+  padding: 1.6vmin 0;
+  font-size: 6.4vmin;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: rgba(var(--im-ink), 0.2);
+  /* Colour only: blur or scale on each line makes WebKit give every line its own layer,
+     and those layers show thin coloured edges inside the faded list. */
+  transition: color 0.6s ease;
+  text-wrap: balance;
+}
+.im-lyric.is-past { color: rgba(var(--im-ink), 0.12); }
+.im-lyric.is-active { color: rgba(var(--im-ink), 0.97); }
+.im-lyric--dots { letter-spacing: 0.2em; }
+
+.im-root[data-skin="vinyl"] .im-lyric { font-family: var(--font-serif); font-weight: 400; }
+.im-root[data-skin="nothing"] .im-lyric {
+  font-family: var(--font-dot);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.im-root[data-skin="nothing"] .im-lyric.is-active { color: #fff; }
+
+/* am-lyrics (the same motion as Now Playing) across the display; lines fade out towards
+   the top and bottom edges. Its colour follows each player style. */
+.im-am-lyrics {
+  position: absolute;
+  inset: 0;
+  padding: 0 12vw;
+  display: flex;
+}
+.im-am-lyrics .np-am-lyrics-host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 24%, #000 72%, transparent 94%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 24%, #000 72%, transparent 94%);
+}
+.im-am-lyrics .np-am-lyrics {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  --am-lyrics-highlight-color: rgb(var(--im-ink));
+}
+.im-root[data-skin="cassette"] .im-am-lyrics .np-am-lyrics { --am-lyrics-highlight-color: rgb(var(--phos)); }
+
+.im-mini-np {
+  position: absolute;
+  left: 5vw;
+  bottom: 6vh;
+  display: flex;
+  align-items: center;
+  gap: 1.8vmin;
+  max-width: 44vw;
+  z-index: 2;
+}
+.im-mini-art {
+  position: relative;
+  flex: none;
+  width: 7vmin;
+  height: 7vmin;
+  border-radius: 1vmin;
+  overflow: hidden;
+  background: rgba(var(--im-ink), 0.08);
+  box-shadow: 0 1vmin 3vmin rgba(0, 0, 0, 0.5);
+}
+.im-mini-np > div { min-width: 0; }
+.im-mini-title {
+  font-size: 2vmin;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.im-root[data-skin="nothing"] .im-mini-title,
+.im-root[data-skin="nothing"] .im-mini-artist {
+  font-family: var(--font-dot);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.im-root[data-skin="vinyl"] .im-mini-title { font-family: var(--font-serif); font-weight: 400; }
+.im-mini-artist {
+  font-size: 1.6vmin;
+  color: rgba(var(--im-ink), 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Artwork display ---------- */
+
+.im-art-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5vmin;
+}
+
+.im-hero-art {
+  position: relative;
+  width: 58vmin;
+  height: 58vmin;
+  border-radius: 3vmin;
+  overflow: hidden;
+  background: rgba(var(--im-ink), 0.08);
+  box-shadow:
+    0 6vmin 14vmin -4vmin rgba(0, 0, 0, 0.8),
+    0 0 18vmin -2vmin color-mix(in srgb, var(--im-a) 70%, transparent);
+  transition: scale 1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1s;
+}
+.im-hero-art.is-paused { scale: 0.94; filter: saturate(0.6) brightness(0.8); }
+.im-hero-art.is-vinyl { width: 66vmin; height: 66vmin; }
+
+/* Nothing: the artwork as a dot matrix. */
+.im-root[data-skin="nothing"] .im-hero-art:not(.is-vinyl) {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.im-root[data-skin="nothing"] .im-hero-art:not(.is-vinyl) .im-cover img {
+  -webkit-mask-image: radial-gradient(circle at center, #000 0.42vmin, transparent 0.5vmin);
+  -webkit-mask-size: 1.2vmin 1.2vmin;
+  mask-image: radial-gradient(circle at center, #000 0.42vmin, transparent 0.5vmin);
+  mask-size: 1.2vmin 1.2vmin;
+  filter: contrast(1.15) saturate(1.1);
+}
+
+.im-art-meta {
+  width: min(58vmin, 80vw);
+  text-align: center;
+}
+.im-art-meta .im-progress-times { justify-content: space-between; }
+
+/* Shown over the artwork when the lyrics view has no synced lyrics to show. */
+.im-no-lyrics {
+  position: fixed;
+  top: 4vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(12px, 1.6vmin, 18px);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- Controls ---------- */
+
+/* Along the top edge: the bottom is where the song sits on every layout. */
+.im-controls {
+  position: absolute;
+  left: 50%;
+  top: 2.4vh;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgba(30, 30, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  translate: -50% 0;
+  transition: opacity 0.4s, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* As wide as its controls, never wider than the display; labels stay on one line. */
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+
+/* The bar's three parts. On one row they are just its children. */
+.im-controls-main,
+.im-kinetic-options,
+.im-controls-trail { display: contents; }
+
+/* Too narrow for one row (set by Controls after measuring): playback, views, displays and
+   close stay on the first row, the kinetic options get their own row underneath. */
+.im-controls[data-stacked] {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-radius: 30px;
+}
+.im-controls[data-stacked] .im-controls-main,
+.im-controls[data-stacked] .im-controls-trail,
+.im-controls[data-stacked] .im-kinetic-options {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.im-controls[data-stacked] .im-controls-main { justify-self: end; }
+.im-controls[data-stacked] .im-controls-trail { justify-self: start; }
+.im-controls[data-stacked] .im-kinetic-options {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  /* Narrower still: this row scrolls sideways instead of squeezing its labels. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.im-controls[data-stacked] .im-kinetic-options::-webkit-scrollbar { display: none; }
+/* Centres the row, and gives way to nothing when the row has to scroll. */
+.im-controls[data-stacked] .im-kinetic-options::before,
+.im-controls[data-stacked] .im-kinetic-options::after { content: ""; flex: 1; }
+.im-controls[data-stacked] .im-kinetic-options > .im-controls-divider:last-of-type { display: none; }
+
+.im-root.is-idle .im-controls {
+  opacity: 0;
+  translate: -50% -12px;
+  pointer-events: none;
+}
+
+.im-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  flex: none;
+  white-space: nowrap;
+}
+.im-controls button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.im-controls .im-play {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+}
+.im-controls .im-play:hover { background: #fff; color: #000; }
+
+.im-controls-divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.14);
+  flex: none;
+}
+
+.im-views {
+  display: flex;
+  gap: 2px;
+}
+
+/* Display chips: lit = showing there, dim = off; the dot marks this display. */
+.im-displays-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 4px;
+}
+
+.im-displays-icon {
+  margin-right: 4px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.im-controls .im-display-chip {
+  position: relative;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.5);
+  font: 700 14px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.im-controls .im-display-chip.is-on {
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+}
+
+.im-controls .im-display-chip.is-on:hover {
+  background: #fff;
+  color: #000;
+}
+
+.im-controls .im-display-chip:disabled {
+  cursor: default;
+}
+
+.im-display-chip.is-here::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--im-accent);
+  translate: -50% 0;
+}
+.im-views button span { display: none; }
+.im-views button.is-on {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  padding: 0 14px;
+}
+.im-views button.is-on span { display: inline; }
+/* Text-only choices (kinetic style, mood, motion) have no icon, so their labels always show. */
+.im-views button:not(:has(svg)) {
+  width: auto;
+  padding: 0 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+.im-views button:not(:has(svg)) span { display: inline; }
+.im-views button:not(:has(svg)).is-on { color: #fff; }
+
+/* ---------- Portrait displays ----------
+   Tall screens stack everything: the clock on top, the cover as the centrepiece, the song
+   underneath, like a phone's lock screen. vmin is the display's width here. */
+
+@media (orientation: portrait) {
+  .im-stage {
+    justify-content: flex-start;
+    padding: 9vh 7vw 7vh;
+  }
+  .im-clock { font-size: 30vmin; }
+  .im-root[data-skin="nothing"] .im-clock { font-size: 27vmin; }
+  .im-date { font-size: 3.6vmin; }
+  .im-current-line {
+    max-width: 86vw;
+    font-size: 5vmin;
+  }
+
+  .im-np {
+    flex-direction: column;
+    align-items: center;
+    gap: 5vh;
+    width: 86vw;
+    margin-top: auto;
+    text-align: center;
+  }
+  .im-np-art {
+    width: 74vw;
+    height: 74vw;
+    border-radius: 3.4vw;
+  }
+  .im-np-art.is-vinyl {
+    width: 82vw;
+    height: 82vw;
+  }
+  .im-np-text { width: 100%; }
+  .im-np-title {
+    font-size: 5.6vmin;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .im-np-artist { font-size: 3.6vmin; }
+  .im-progress-times,
+  .im-np-next { font-size: 2.4vmin; }
+
+  /* The artwork display becomes a poster: the cover full width and a little taller than
+     square at the top (cropped at the sides), fading into the backdrop, with the title set
+     large just under it. */
+  .im-art-screen {
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 4vh;
+    padding: 0 7vw 8vh;
+  }
+  .im-hero-art:not(.is-vinyl) {
+    position: absolute;
+    /* A little wider than the display, so the slow drift never shows an edge. */
+    top: -2vmin;
+    left: -2vmin;
+    width: calc(100vw + 4vmin);
+    height: min(118vw, 72vh);
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+  .im-hero-art.is-vinyl {
+    width: 88vw;
+    height: 88vw;
+    align-self: center;
+    margin: 14vh 0 auto;
+  }
+  .im-art-meta {
+    position: relative;
+    width: 100%;
+    text-align: left;
+  }
+  .im-art-meta .im-np-title {
+    font-size: 8vmin;
+    line-height: 1.05;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .im-art-meta .im-np-artist { font-size: 4vmin; }
+
+  .im-lyrics, .im-am-lyrics { padding: 0 8vw; }
+  .im-lyric {
+    max-width: 84vw;
+    font-size: 7.4vmin;
+  }
+  .im-mini-np {
+    left: 7vw;
+    bottom: 5vh;
+    max-width: 86vw;
+  }
+  .im-mini-art { width: 11vmin; height: 11vmin; }
+  .im-mini-title { font-size: 3vmin; }
+  .im-mini-artist { font-size: 2.4vmin; }
+  .im-corner-time { font-size: 8vmin; }
+  .im-corner-date { font-size: 2.4vmin; }
+}
+
+/* ---------- Ultrawide displays ----------
+   Wide screens go side by side: the clock on the left, the song on the right. vmin is the
+   display's height here. */
+
+@media (min-aspect-ratio: 2/1) {
+  .im-stage {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 9vw;
+    padding: 0 8vw;
+  }
+  .im-stage-top { align-items: flex-start; }
+  .im-clock { font-size: 34vmin; }
+  .im-current-line {
+    max-width: 40vw;
+    text-align: left;
+  }
+  .im-np {
+    width: 40vw;
+    gap: 4vmin;
+  }
+  .im-np-art {
+    width: 26vmin;
+    height: 26vmin;
+  }
+  .im-np-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .im-art-screen {
+    flex-direction: row;
+    gap: 6vw;
+  }
+  .im-hero-art { width: 70vmin; height: 70vmin; }
+  .im-hero-art.is-vinyl { width: 76vmin; height: 76vmin; }
+  .im-art-meta {
+    width: 30vw;
+    text-align: left;
+  }
+  .im-art-meta .im-np-title {
+    font-size: 5.6vmin;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .im-lyrics, .im-am-lyrics { padding: 0 22vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-backdrop-art,
+  .im-content,
+  .im-clock-colon {
+    animation: none !important;
+  }
+}
+
+/* ---------- Cassette style ----------
+   The room goes dark and the tape deck's amber phosphor display takes over: a glowing
+   clock with its unlit segments faintly behind it, scanlines, and the playing tape with its
+   reels turning. The tape itself is drawn by components/now-playing/cassette.css. */
+
+.im-root[data-skin="cassette"] {
+  --phos: 255, 178, 72;
+  --paper: 241, 233, 214;
+  --im-ink: var(--phos);
+  --im-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+}
+
+.im-root[data-skin="cassette"] .im-backdrop {
+  background: radial-gradient(120% 90% at 50% 38%, #1c130b, #080604 68%, #020101);
+}
+.im-root[data-skin="cassette"] .im-backdrop-tint { display: none; }
+
+/* Faint scanlines over everything on the display, like the deck's screen up close. */
+.im-root[data-skin="cassette"] .im-content::after {
+  content: "";
+  position: absolute;
+  inset: -2vmin;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* Phosphor glow, shared by the text below. */
+.im-cas-date,
+.im-cas-line,
+.im-cas-status,
+.im-cas-next span,
+.im-cas-empty,
+.im-cas-lit {
+  color: rgb(var(--phos));
+  text-shadow: 0 0 0.9vmin rgba(var(--phos), 0.55), 0 0 3.2vmin rgba(var(--phos), 0.22);
+}
+
+/* ---- Clock display ---- */
+
+.im-cas-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10vh 6vw 8vh;
+}
+
+.im-cas-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.im-cas-date {
+  font-family: var(--im-mono);
+  font-size: 2.3vmin;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.im-cas-clock,
+.im-cas-corner-clock {
+  position: relative;
+  font-family: var(--im-mono);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.im-cas-clock { margin-top: 2vmin; font-size: 23vmin; }
+
+/* Every segment, unlit, behind the lit time: what makes it read as a real display. */
+.im-cas-unlit {
+  position: absolute;
+  inset: 0;
+  color: rgba(var(--phos), 0.07);
+}
+.im-cas-lit { position: relative; }
+.im-cas-colon { animation: im-cas-blink 2s steps(1) infinite; }
+@keyframes im-cas-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.im-cas-line {
+  max-width: 80vw;
+  margin-top: 3.4vmin;
+  font-family: var(--im-mono);
+  font-size: 3.4vmin;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  animation: im-line-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.im-cas-deck {
+  display: flex;
+  align-items: center;
+  gap: 5vmin;
+}
+
+.im-cas-tape,
+.im-cas-hero-tape {
+  flex: none;
+  transition: scale 1.2s ease, filter 1.2s ease;
+  filter: drop-shadow(0 3vmin 4vmin rgba(0, 0, 0, 0.6));
+}
+.im-cas-tape { width: 44vmin; }
+.im-cas-tape.is-paused,
+.im-cas-hero-tape.is-paused { scale: 0.95; filter: drop-shadow(0 2vmin 3vmin rgba(0, 0, 0, 0.6)) brightness(0.72); }
+
+.im-cas-info {
+  width: 46vmin;
+  min-width: 0;
+}
+
+.im-cas-title {
+  font-family: "American Typewriter", "Courier Prime", "Courier New", monospace;
+  font-size: 4.2vmin;
+  font-weight: 600;
+  line-height: 1.15;
+  color: rgb(var(--paper));
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.im-cas-artist {
+  margin-top: 1vmin;
+  font-family: "American Typewriter", "Courier Prime", "Courier New", monospace;
+  font-size: 2.4vmin;
+  letter-spacing: 0.04em;
+  color: rgba(var(--paper), 0.62);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.im-cas-status { margin-top: 2.6vmin; font-family: var(--im-mono); }
+.im-cas-status-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.8vmin;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.im-cas-status-line span:first-child:not(.is-on) { opacity: 0.6; }
+
+/* A bar-graph display: dashed rail, lit dashes for what's played. */
+.im-cas-bar {
+  position: relative;
+  height: 0.7vmin;
+  margin-top: 1.2vmin;
+  background: repeating-linear-gradient(90deg, rgba(var(--phos), 0.18) 0 0.7vmin, transparent 0.7vmin 1.1vmin);
+}
+.im-cas-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: repeating-linear-gradient(90deg, rgb(var(--phos)) 0 0.7vmin, transparent 0.7vmin 1.1vmin);
+  box-shadow: 0 0 1.2vmin rgba(var(--phos), 0.5);
+  transition: width 1s linear;
+}
+
+.im-cas-next {
+  margin-top: 2.2vmin;
+  font-family: var(--im-mono);
+  font-size: 1.8vmin;
+  color: rgba(var(--paper), 0.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.im-cas-next span { letter-spacing: 0.14em; text-transform: uppercase; margin-right: 0.6em; }
+
+.im-cas-empty {
+  margin: auto 0 18vh;
+  font-family: var(--im-mono);
+  font-size: 3.4vmin;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ---- Artwork display: the tape as the centrepiece ---- */
+
+.im-cas-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5vmin;
+}
+.im-cas-hero-tape { width: min(80vmin, 74vw); }
+.im-cas-art-meta {
+  width: min(64vmin, 80vw);
+  text-align: center;
+}
+.im-cas-art-meta .im-cas-artist { white-space: normal; }
+.im-cas-corner-clock {
+  position: absolute;
+  top: 5vmin;
+  right: 6vmin;
+  font-size: 6vmin;
+}
+
+/* ---- Lyrics display: the same phosphor screen ---- */
+
+.im-root[data-skin="cassette"] .im-lyric {
+  font-family: var(--im-mono);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.im-root[data-skin="cassette"] .im-lyric.is-active {
+  color: rgb(var(--phos));
+  text-shadow: 0 0 1vmin rgba(var(--phos), 0.6), 0 0 4vmin rgba(var(--phos), 0.25);
+}
+.im-root[data-skin="cassette"] .im-corner-time,
+.im-root[data-skin="cassette"] .im-corner-date {
+  font-family: var(--im-mono);
+  color: rgb(var(--phos));
+  text-shadow: 0 0 0.8vmin rgba(var(--phos), 0.5);
+}
+.im-root[data-skin="cassette"] .im-corner-date { text-transform: uppercase; letter-spacing: 0.2em; }
+.im-root[data-skin="cassette"] .im-mini-title,
+.im-root[data-skin="cassette"] .im-mini-artist {
+  font-family: "American Typewriter", "Courier Prime", "Courier New", monospace;
+  color: rgb(var(--paper));
+}
+.im-root[data-skin="cassette"] .im-mini-artist { color: rgba(var(--paper), 0.6); }
+
+/* ---- Other display shapes ---- */
+
+@media (orientation: portrait) {
+  .im-cas-stage { justify-content: flex-start; padding: 9vh 7vw 7vh; }
+  .im-cas-clock { font-size: 27vmin; }
+  .im-cas-date { font-size: 3.2vmin; }
+  .im-cas-line { max-width: 86vw; font-size: 4.6vmin; }
+  .im-cas-deck {
+    flex-direction: column;
+    gap: 5vh;
+    width: 86vw;
+    margin-top: auto;
+    text-align: center;
+  }
+  .im-cas-tape { width: 80vw; }
+  .im-cas-info { width: 80vw; }
+  .im-cas-title { font-size: 5.4vmin; }
+  .im-cas-artist { font-size: 3.4vmin; }
+  .im-cas-status-line,
+  .im-cas-next { font-size: 2.6vmin; }
+  .im-cas-hero-tape { width: 86vw; }
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .im-cas-stage {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8vw;
+    padding: 0 8vw;
+  }
+  .im-cas-display { align-items: flex-start; }
+  .im-cas-clock { font-size: 30vmin; }
+  .im-cas-line { max-width: 40vw; text-align: left; }
+  .im-cas-deck { flex-direction: column; align-items: flex-start; gap: 4vmin; }
+  .im-cas-tape { width: 36vmin; }
+}
+
+/* No text selection or copying anywhere in the app: dragging tapes, sliders or the style
+   wheel never highlights text, and images can't be dragged out. Fields you type in stay
+   selectable so editing still works. */
+html {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+img {
+  -webkit-user-drag: none;
+}

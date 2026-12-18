@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Custom Music Context Menu (Nothing OS Aesthetic)
+   ========================================================================== */
+
+/* Compound selector: LiquidGlassSurface.css loads after this file and its base rule
+   (position: relative, padding: 0) would otherwise drop the menu into the page flow. */
+.liquid-glass-surface.music-context-menu {
+  position: fixed;
+  z-index: 1000;
+  width: 230px;
+  /* Glass with no white in it: only a hard blur of what is behind, dimmed a little so the
+     text stays readable, and a thin rim. */
+  background: rgba(14, 14, 18, 0.22);
+  -webkit-backdrop-filter: blur(44px) saturate(190%) brightness(0.8);
+  backdrop-filter: blur(44px) saturate(190%) brightness(0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+  box-shadow: none;
+  animation: context-menu-in 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+/* The shared glass surface adds a white tint (::before) and a white highlight (::after);
+   this menu drops both and keeps only its shadow. */
+.liquid-glass-surface.variant-menu.music-context-menu::before {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.liquid-glass-surface.variant-menu.music-context-menu::after {
+  display: none;
+}
+
+/* Stack header, dividers and items; the glass content layer centres a row by default. */
+.music-context-menu .liquid-glass-content-layer {
+  display: block;
+  height: auto;
+}
+
+/* No scale here: the glass lens measures the menu as it mounts, and a menu caught at 96%
+   keeps a lens that is too small, which shows as a lighter sheet inside the frame. */
+@keyframes context-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.music-context-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 6px;
+}
+
+.music-context-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.music-context-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.music-context-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.music-context-artist {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.music-context-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 4px 6px;
+}
+
+.music-context-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.music-context-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: #e0e0e4;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.music-context-item:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+.music-context-item.action-play:hover {
+  background: var(--accent-red-subtle);
+  color: #ffffff;
+}
+
+.music-context-item.action-play:hover .music-context-icon {
+  color: var(--accent-red);
+}
+
+.music-context-item.action-remove {
+  color: #ff5c5c;
+}
+
+.music-context-item.action-remove:hover {
+  background: rgba(255, 92, 92, 0.12);
+  color: #ff7575;
+}
+
+.music-context-icon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: color 0.12s ease;
+}
+
+.music-context-item:hover .music-context-icon {
+  color: #ffffff;
+}
+
+.music-context-item.action-remove .music-context-icon {
+  color: #ff5c5c;
+}
+
+/* A label that carries a name (an artist to block) is cut with an ellipsis, not wrapped. */
+.music-context-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
