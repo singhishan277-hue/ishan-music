@@ -18,7 +18,7 @@ import type { Guide, GuideFaq } from "./lib/guideTypes";
 import { GuidePage } from "./pages/GuidePage";
 import { FAQ } from "./sections/Rest";
 
-const NAME = "dot(.)music";
+const NAME = "Ishan Music";
 const AUTHOR = { "@type": "Person", name: "Ansh Bhatt", url: "https://github.com/ansh-logics" };
 const FEATURES = [
   "Word-synced lyrics",
@@ -65,13 +65,13 @@ const faqPage = (url: string, items: readonly GuideFaq[]) => ({
   mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
 });
 
-const website = { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: NAME, alternateName: ["dot music", "DOT Music"], inLanguage: "en" };
+const website = { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: NAME, alternateName: ["ishan music", "Ishan Music"], inLanguage: "en" };
 
 const software = {
   "@type": "SoftwareApplication",
   "@id": `${origin}/#app`,
   name: NAME,
-  alternateName: ["dot music", "DOT Music", "Dot-Play"],
+  alternateName: ["ishan music", "Ishan Music", "Dot-Play"],
   description: homeDescription,
   url: `${origin}/`,
   applicationCategory: "MultimediaApplication",
@@ -198,7 +198,7 @@ writeFileSync(
 
 > ${homeDescription}
 
-${NAME} (also written "dot music") is a free, open-source desktop app for YouTube Music, for Mac (Apple silicon and Intel, macOS 13 or later) and Windows 10 or 11. You sign in with your own YouTube Music account. It is an independent project by Ansh Bhatt and is not affiliated with YouTube or Google.
+${NAME} (also written "ishan music") is a free, open-source desktop app for YouTube Music, for Mac (Apple silicon and Intel, macOS 13 or later) and Windows 10 or 11. You sign in with your own YouTube Music account. It is an independent project by Ansh Bhatt and is not affiliated with YouTube or Google.
 
 ## Features
 

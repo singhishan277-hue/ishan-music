@@ -42,7 +42,7 @@ pub(crate) async fn get_queue_session(app: AppHandle) -> Result<Option<QueueSess
                 if let Ok(session) = serde_json::from_str::<QueueSession>(&contents) {
                     return Ok(Some(session));
                 } else {
-                    eprintln!("[DOT Music] queue_session.json was malformed, ignoring.");
+                    eprintln!("[Ishan Music] queue_session.json was malformed, ignoring.");
                 }
             }
         }

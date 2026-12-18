@@ -1,4 +1,4 @@
-//! Discord status ("Listening to DOT Music") through the Discord app's local IPC socket (a
+//! Discord status ("Listening to Ishan Music") through the Discord app's local IPC socket (a
 //! named pipe on Windows): the
 //! supported Rich Presence route. No Discord account token is involved; the running Discord
 //! client shows the activity for whoever is signed in to it.
@@ -6,13 +6,13 @@
 //! Protocol: frames of `opcode: u32 LE`, `length: u32 LE`, then JSON. A HANDSHAKE (0) with the
 //! application id, answered by a READY event, then FRAME (1) commands such as SET_ACTIVITY.
 //!
-//! The application id is a public identifier for the "DOT Music" app registered in Discord's
+//! The application id is a public identifier for the "Ishan Music" app registered in Discord's
 //! developer portal (its name and icon are what Discord shows). `DOT_DISCORD_CLIENT_ID` at
 //! build time overrides it, e.g. for a test application.
 
 use serde::Deserialize;
 
-/// The "DOT Music" application in Discord's developer portal.
+/// The "Ishan Music" application in Discord's developer portal.
 const DOT_MUSIC_APPLICATION_ID: &str = "1572622899297124382";
 
 const CLIENT_ID: Option<&str> = match option_env!("DOT_DISCORD_CLIENT_ID") {
@@ -307,7 +307,7 @@ mod live_check {
     async fn talks_to_the_running_discord() {
         let activity = super::Activity {
             title: "Live check".into(),
-            artist: "DOT Music".into(),
+            artist: "Ishan Music".into(),
             album: None,
             artwork_url: None,
             start_ms: None,

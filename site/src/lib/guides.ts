@@ -10,17 +10,17 @@ const PHONE_SHOT = { width: 780, height: 1688 };
 export const GUIDES: Guide[] = [
   {
     slug: "youtube-music-desktop-app-mac",
-    title: "YouTube Music desktop app for Mac | dot(.)music",
+    title: "YouTube Music desktop app for Mac | Ishan Music",
     description: "A free, open-source YouTube Music app for Mac: one small download for Apple silicon and Intel Macs, with synced lyrics, a menu bar player and media keys.",
     kicker: "YouTube Music for Mac",
     h1: "A YouTube Music desktop app for Mac",
     intro:
-      "YouTube Music has no Mac app of its own, only a browser tab. dot(.)music is a free, open-source desktop app that plays your YouTube Music library in a real Mac window, with a menu bar player, media keys and lyrics that light up word by word.",
+      "YouTube Music has no Mac app of its own, only a browser tab. Ishan Music is a free, open-source desktop app that plays your YouTube Music library in a real Mac window, with a menu bar player, media keys and lyrics that light up word by word.",
     sections: [
       {
         heading: "What you get on a Mac",
         paragraphs: [
-          "dot(.)music is a native app built with Tauri and Rust, not a browser wrapped in a window. The whole app is about 17 MB and the download is about 6 MB.",
+          "Ishan Music is a native app built with Tauri and Rust, not a browser wrapped in a window. The whole app is about 17 MB and the download is about 6 MB.",
           "You sign in with your own YouTube Music account inside the app, so your library, playlists and history come with you.",
         ],
         list: [
@@ -31,13 +31,13 @@ export const GUIDES: Guide[] = [
           "Immersive mode: a full-screen clock, lyrics or artwork across your displays",
           "Updates that install themselves",
         ],
-        image: { src: "/shots/app-apple.webp", alt: "dot(.)music on a Mac in the Apple style, playing a song with its lyrics", ...APP_SHOT },
+        image: { src: "/shots/app-apple.webp", alt: "Ishan Music on a Mac in the Apple style, playing a song with its lyrics", ...APP_SHOT },
       },
       {
         heading: "How to install it",
         paragraphs: [
           "The fastest way is one Terminal command, shown in the Install section of the homepage. It downloads the latest version from GitHub, checks it, puts it in Applications and opens it, with no security warning.",
-          "You can also download the .dmg from the latest GitHub release and drag dot-music into Applications. The app is not yet signed with a paid Apple Developer ID, so the first launch is blocked: open it once, then go to System Settings, Privacy & Security, and click Open Anyway.",
+          "You can also download the .dmg from the latest GitHub release and drag Ishan Music into Applications. The app is not yet signed with a paid Apple Developer ID, so the first launch is blocked: open it once, then go to System Settings, Privacy & Security, and click Open Anyway.",
         ],
       },
       {
@@ -51,24 +51,24 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Spin the style wheel at the edge of the screen and the whole player changes: frosted glass in your album's colours, a stark dot matrix look, a record that spins up and coasts to a stop, or a hi-fi cassette deck with piano keys and a tape counter.",
         ],
-        image: { src: "/shots/app-vinyl.webp", alt: "dot(.)music in the Vinyl style: a record spinning next to the song's lyrics", ...APP_SHOT },
+        image: { src: "/shots/app-vinyl.webp", alt: "Ishan Music in the Vinyl style: a record spinning next to the song's lyrics", ...APP_SHOT },
       },
     ],
     faq: [
-      { q: "Is there an official YouTube Music app for Mac?", a: "No. YouTube Music runs in a browser on a Mac. dot(.)music is an independent desktop app for it and is not affiliated with YouTube or Google." },
-      { q: "Is dot(.)music free?", a: "Yes. It is free, and the code is on GitHub." },
+      { q: "Is there an official YouTube Music app for Mac?", a: "No. YouTube Music runs in a browser on a Mac. Ishan Music is an independent desktop app for it and is not affiliated with YouTube or Google." },
+      { q: "Is Ishan Music free?", a: "Yes. It is free, and the code is on GitHub." },
       { q: "Does it work on Intel Macs?", a: "Yes, since version 1.8.2. The Mac app is universal: it runs natively on Intel and Apple silicon Macs with macOS 13 Ventura or newer." },
       { q: "Do the media keys and AirPods work?", a: "Yes. Media keys, AirPods, Control Center and the lock screen control playback natively." },
     ],
   },
   {
     slug: "youtube-music-desktop-app-windows",
-    title: "YouTube Music desktop app for Windows | dot(.)music",
+    title: "YouTube Music desktop app for Windows | Ishan Music",
     description: "A free, open-source YouTube Music app for Windows 10 and 11: a small installer with synced lyrics, four player styles and a phone remote.",
     kicker: "YouTube Music for Windows",
     h1: "A YouTube Music desktop app for Windows",
     intro:
-      "dot(.)music is a free, open-source desktop app that plays your YouTube Music library on Windows 10 and 11, in its own window instead of a browser tab. It is the same player as on the Mac, and it updates itself.",
+      "Ishan Music is a free, open-source desktop app that plays your YouTube Music library on Windows 10 and 11, in its own window instead of a browser tab. It is the same player as on the Mac, and it updates itself.",
     sections: [
       {
         heading: "What you get on Windows",
@@ -83,12 +83,12 @@ export const GUIDES: Guide[] = [
           "Playlist import from Spotify, Apple Music, Deezer and YouTube",
           "Updates that install themselves",
         ],
-        image: { src: "/shots/app-cassette.webp", alt: "dot(.)music in the Cassette style: a hi-fi tape deck with piano keys and a tape counter", ...APP_SHOT },
+        image: { src: "/shots/app-cassette.webp", alt: "Ishan Music in the Cassette style: a hi-fi tape deck with piano keys and a tape counter", ...APP_SHOT },
       },
       {
         heading: "How to install it",
         paragraphs: [
-          "Download the Windows installer (.exe) from the Install section of the homepage and open it. It installs dot-music for you and adds it to the Start menu.",
+          "Download the Windows installer (.exe) from the Install section of the homepage and open it. It installs Ishan Music for you and adds it to the Start menu.",
           "The installer is not code-signed yet, so Windows SmartScreen may stop it. Click More info, then Run anyway. You only need to do this once; updates install themselves after that.",
         ],
       },
@@ -98,20 +98,20 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Is there an official YouTube Music app for Windows?", a: "YouTube Music runs in a browser on Windows. dot(.)music is an independent desktop app for it and is not affiliated with YouTube or Google." },
+      { q: "Is there an official YouTube Music app for Windows?", a: "YouTube Music runs in a browser on Windows. Ishan Music is an independent desktop app for it and is not affiliated with YouTube or Google." },
       { q: "Why does Windows warn me when I install it?", a: "The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Click More info, then Run anyway. You only need to do this once." },
       { q: "Is it the same app as on the Mac?", a: "Yes. It is the same player on both, with updates that install themselves." },
-      { q: "Is dot(.)music free?", a: "Yes. It is free, and the code is on GitHub." },
+      { q: "Is Ishan Music free?", a: "Yes. It is free, and the code is on GitHub." },
     ],
   },
   {
     slug: "youtube-music-synced-lyrics",
-    title: "Synced lyrics for YouTube Music | dot(.)music",
+    title: "Synced lyrics for YouTube Music | Ishan Music",
     description: "Word-by-word synced lyrics for YouTube Music on Mac and Windows, plus kinetic lyrics that move on the beat like a lyric video. Free.",
     kicker: "Synced lyrics",
     h1: "Word-synced lyrics for YouTube Music",
     intro:
-      "dot(.)music is a free desktop player for YouTube Music where the lyrics light up word by word as the song plays. Turn on kinetic lyrics and they are cut like a music video, moving on the beat.",
+      "Ishan Music is a free desktop player for YouTube Music where the lyrics light up word by word as the song plays. Turn on kinetic lyrics and they are cut like a music video, moving on the beat.",
     sections: [
       {
         heading: "Lyrics that follow every word",
@@ -119,7 +119,7 @@ export const GUIDES: Guide[] = [
           "Open a song and its lyrics sit next to the player, with each word lighting up as it is sung. They show in every player style, and in immersive mode they fill a whole display.",
           "Songs whose lyrics have no real timing show as plain text from the top instead of pretending to be in sync. If a song is out of sync, switch it to text and it stays that way.",
         ],
-        image: { src: "/shots/app-lyrics.webp", alt: "dot(.)music showing synced lyrics next to the player, with the current line lit", ...APP_SHOT },
+        image: { src: "/shots/app-lyrics.webp", alt: "Ishan Music showing synced lyrics next to the player, with the current line lit", ...APP_SHOT },
       },
       {
         heading: "Kinetic lyrics: your lyrics, cut like a music video",
@@ -137,7 +137,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Does YouTube Music have synced lyrics on desktop?", a: "dot(.)music shows word-by-word synced lyrics for YouTube Music songs on Mac and Windows, next to the player and full screen in immersive mode." },
+      { q: "Does YouTube Music have synced lyrics on desktop?", a: "Ishan Music shows word-by-word synced lyrics for YouTube Music songs on Mac and Windows, next to the player and full screen in immersive mode." },
       { q: "What happens when a song has no timed lyrics?", a: "The lyrics show as plain text from the top. You can also switch any song to text if its timing is off, and it stays that way." },
       { q: "What are kinetic lyrics?", a: "Lyrics shown as moving type that follows the beat, in five styles: Edit, Fade, Lens, Dust and Typewriter. Press K to change the style." },
       { q: "Can I see the lyrics on my phone?", a: "Yes. The Phone Remote shows live lyrics in your phone's browser while the song plays on your computer." },
@@ -145,17 +145,17 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "listen-to-youtube-music-together",
-    title: "Listen to YouTube Music together | dot(.)music",
+    title: "Listen to YouTube Music together | Ishan Music",
     description: "Listen to YouTube Music with friends in sync: start a room, send a link, and up to 15 people hear the same second of the same song. Free.",
     kicker: "Listen Together",
     h1: "Listen to YouTube Music together, in sync",
     intro:
-      "Listen Together in dot(.)music lets you and up to 15 friends hear the same moment of the same song, each in your own app, on Mac or Windows. Start a room, send the link, and everyone's player follows.",
+      "Listen Together in Ishan Music lets you and up to 15 friends hear the same moment of the same song, each in your own app, on Mac or Windows. Start a room, send the link, and everyone's player follows.",
     sections: [
       {
         heading: "How it works",
         paragraphs: [
-          "Choose Listen Together in the sidebar and start a room. It begins with what you are already playing, right where it is. Send the invite link, and friends paste it into their own dot(.)music to join.",
+          "Choose Listen Together in the sidebar and start a room. It begins with what you are already playing, right where it is. Send the invite link, and friends paste it into their own Ishan Music to join.",
           "No audio is sent between you. Each app plays the song itself, and a small relay only passes along what is playing and where, so everyone hears the same moment and the sound stays clean.",
         ],
       },
@@ -169,13 +169,13 @@ export const GUIDES: Guide[] = [
       {
         heading: "What everyone needs",
         paragraphs: [
-          "Each person needs dot(.)music on a Mac or a Windows PC, signed in to their own YouTube Music account. The app is free, so a friend can install it in about a minute and paste your link.",
+          "Each person needs Ishan Music on a Mac or a Windows PC, signed in to their own YouTube Music account. The app is free, so a friend can install it in about a minute and paste your link.",
         ],
         list: ["Up to 15 people in a room", "Works across Mac and Windows", "The host can hand control to anyone, lock the room or remove someone"],
       },
     ],
     faq: [
-      { q: "Can you listen to YouTube Music together with friends?", a: "Yes, with dot(.)music. Start a Listen Together room, send the invite link, and up to 15 people hear the same second of the same song, each in their own app." },
+      { q: "Can you listen to YouTube Music together with friends?", a: "Yes, with Ishan Music. Start a Listen Together room, send the invite link, and up to 15 people hear the same second of the same song, each in their own app." },
       { q: "Is the audio streamed from the host?", a: "No. No audio is sent between you: each app plays the song itself, and a small relay only passes along what is playing and where." },
       { q: "How many people can join a room?", a: "Up to 15 people, on Mac and Windows." },
       { q: "Who can control the music?", a: "The host controls playback and the queue, and can let others control it too." },
@@ -183,19 +183,19 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "import-spotify-playlist-to-youtube-music",
-    title: "Import a Spotify playlist to YouTube Music | dot(.)music",
-    description: "Paste a Spotify, Apple Music, Deezer or YouTube playlist link and dot(.)music finds every song on YouTube Music. Free, on Mac and Windows.",
+    title: "Import a Spotify playlist to YouTube Music | Ishan Music",
+    description: "Paste a Spotify, Apple Music, Deezer or YouTube playlist link and Ishan Music finds every song on YouTube Music. Free, on Mac and Windows.",
     kicker: "Playlist import",
     h1: "Import a Spotify playlist into YouTube Music",
     intro:
-      "dot(.)music is a free desktop player for YouTube Music that can bring your playlists with you. Paste a public playlist or album link from Spotify, Apple Music, Deezer or YouTube, or a plain list of songs, and each song is matched on YouTube Music.",
+      "Ishan Music is a free desktop player for YouTube Music that can bring your playlists with you. Paste a public playlist or album link from Spotify, Apple Music, Deezer or YouTube, or a plain list of songs, and each song is matched on YouTube Music.",
     sections: [
       {
         heading: "How to import a playlist",
         paragraphs: ["It takes one paste, and there is nothing to connect or sign in to on the other service."],
         list: [
           "Copy the link of a public playlist or album from Spotify, Apple Music, Deezer or YouTube",
-          "In dot(.)music, open Library and choose Import Playlist",
+          "In Ishan Music, open Library and choose Import Playlist",
           "Paste the link, or a plain list of songs",
           "Watch each song get found on YouTube Music, then play the playlist or save it to your library",
         ],
@@ -215,7 +215,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Can I move a Spotify playlist to YouTube Music for free?", a: "Yes. In dot(.)music, paste a public Spotify playlist link in Library, Import Playlist, and each song is matched on YouTube Music. The app is free." },
+      { q: "Can I move a Spotify playlist to YouTube Music for free?", a: "Yes. In Ishan Music, paste a public Spotify playlist link in Library, Import Playlist, and each song is matched on YouTube Music. The app is free." },
       { q: "Which services can I import from?", a: "Spotify, Apple Music, Deezer and YouTube playlist or album links, or a plain list of songs." },
       { q: "Is there a limit on playlist length?", a: "Spotify shares the first 100 songs of a playlist, so longer Spotify playlists import their first 100." },
       { q: "Do I have to sign in to Spotify?", a: "No. You only paste a public link." },
@@ -228,13 +228,13 @@ export const GUIDES: Guide[] = [
     kicker: "Phone Remote",
     h1: "Control YouTube Music on your computer from your phone",
     intro:
-      "The Phone Remote in dot(.)music turns your phone into a remote for the music playing on your Mac or Windows PC. Scan a QR code, allow it once, and play, skip, search and read lyrics from anywhere.",
+      "The Phone Remote in Ishan Music turns your phone into a remote for the music playing on your Mac or Windows PC. Scan a QR code, allow it once, and play, skip, search and read lyrics from anywhere.",
     sections: [
       {
         heading: "How to set it up",
         paragraphs: ["There is no app to install on the phone: the remote opens in your phone's browser."],
         list: [
-          "In dot(.)music on your computer, open Settings and turn on Phone Remote",
+          "In Ishan Music on your computer, open Settings and turn on Phone Remote",
           "Scan the QR code with your phone's camera",
           "On your computer, allow the phone the first time it connects",
           "Add the remote to your Home Screen if you want to keep it",
@@ -257,7 +257,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Can I control YouTube Music on my computer from my phone?", a: "Yes, with dot(.)music. Turn on Phone Remote in Settings, scan the QR code with your phone, and control playback from your phone's browser." },
+      { q: "Can I control YouTube Music on my computer from my phone?", a: "Yes, with Ishan Music. Turn on Phone Remote in Settings, scan the QR code with your phone, and control playback from your phone's browser." },
       { q: "Do my phone and computer need to be on the same Wi-Fi?", a: "No. The remote works over any internet connection, Wi-Fi or mobile data." },
       { q: "Do I need to install an app on my phone?", a: "No. The remote opens in your phone's browser. You can add it to your Home Screen to keep it." },
       { q: "Is it private?", a: "Yes. Messages are end-to-end encrypted, and your computer asks before a new phone can connect." },

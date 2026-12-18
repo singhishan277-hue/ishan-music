@@ -16,7 +16,7 @@ pub(crate) struct SongGenre {
 static GENRE_CLIENT: LazyLock<Result<reqwest::Client, String>> = LazyLock::new(|| {
     reqwest::Client::builder()
         .user_agent(concat!(
-            "DotMusic/",
+            "IshanMusic/",
             env!("CARGO_PKG_VERSION"),
             " (https://github.com/dot-music)"
         ))

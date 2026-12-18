@@ -29,6 +29,8 @@ export function UpdatePrompt() {
   const notes = useMemo(() => shortenNotes(update?.notes), [update?.notes])
 
   useEffect(() => {
+    // Outside the desktop app there is no updater or Tauri event bridge.
+    if (!("__TAURI_INTERNALS__" in window)) return;
     // The announcement may have fired before this window loaded.
     invoke<UpdateInfo | null>("get_pending_update")
       .then((info) => info && setUpdate(info))
@@ -66,7 +68,7 @@ export function UpdatePrompt() {
         <div className="update-prompt-row">
           <span className="dot-red-accent small" />
           <div className="update-prompt-copy">
-            <span className="update-prompt-title">dot(.)music {update.version} is available</span>
+            <span className="update-prompt-title">Ishan Music {update.version} is available</span>
             <span className="update-prompt-sub">
               {error
                 ? error

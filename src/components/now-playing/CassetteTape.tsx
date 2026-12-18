@@ -99,7 +99,7 @@ export function CassetteTape({ track, art, isPlaying, currentTime, duration, red
             {/* Only this tape's own cover: a new tape is blank card until its cover arrives,
                 then it fades in, rather than briefly wearing the previous song's. */}
             <SettledArt art={art?.videoId === track.videoId ? art : null} alt={`${track.title} artwork`} />
-            <span className="cassette-band-mark is-left">dot(.)</span>
+            <span className="cassette-band-mark is-left">Ishan</span>
             <span className="cassette-band-mark is-right">C60</span>
           </div>
         </div>

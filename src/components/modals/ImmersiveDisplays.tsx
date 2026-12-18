@@ -93,7 +93,7 @@ export function ImmersiveDisplays() {
               title={`${d.name} · ${d.pixelWidth}×${d.pixelHeight}`}
               onClick={() => setSelected(i)}
             >
-              {d.isAppDisplay && <span className="im-display-dot" aria-label="dot(.)music is on this display" />}
+              {d.isAppDisplay && <span className="im-display-dot" aria-label="Ishan Music is on this display" />}
               <span className="im-display-view">{LABEL[choice]}</span>
               {layout[i].roomy && <span className="im-display-name">{d.name}</span>}
             </button>
@@ -107,7 +107,7 @@ export function ImmersiveDisplays() {
           <span className="settings-desc">
             {current.pixelWidth} × {current.pixelHeight}
             {current.height > current.width ? " · Portrait" : current.width / current.height >= 2 ? " · Ultrawide" : ""}
-            {current.isAppDisplay ? " · dot(.)music is here" : ""}
+            {current.isAppDisplay ? " · Ishan Music is here" : ""}
           </span>
         </div>
         <div className="settings-segmented" role="radiogroup" aria-label={`${current.name} shows`}>

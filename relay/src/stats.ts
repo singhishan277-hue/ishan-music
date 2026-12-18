@@ -1,5 +1,5 @@
 /**
- * Counts how many installs of dot(.)music exist. One Durable Object for the whole app.
+ * Counts how many installs of Ishan Music exist. One Durable Object for the whole app.
  *
  * Each install makes up a random id once and reports it at most once a day. The id says nothing
  * about the person or the machine, and nothing else is stored with it: no address, no account.

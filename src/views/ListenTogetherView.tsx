@@ -184,7 +184,7 @@ export const ListenTogetherView = memo(function ListenTogetherView(props: Listen
           <p className="lt-sub">
             {s
               ? [entry?.artist, `${count} ${count === 1 ? "person" : "people"} listening`].filter(Boolean).join(" · ")
-              : "Up to 15 people hear the same song at the same moment, each in their own dot(.)music."}
+              : "Up to 15 people hear the same song at the same moment, each in their own Ishan Music."}
           </p>
           {s && (
             <div className="lt-hero-actions">
@@ -247,7 +247,7 @@ export const ListenTogetherView = memo(function ListenTogetherView(props: Listen
                 ) : (
                   <p className="lt-empty">
                     {canControl
-                      ? "Play any song in dot(.)music and everyone here will hear it."
+                      ? "Play any song in Ishan Music and everyone here will hear it."
                       : "Waiting for the host to pick a song."}
                   </p>
                 )}

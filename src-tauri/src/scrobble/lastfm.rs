@@ -1,7 +1,7 @@
 //! Last.fm (https://www.last.fm/api): desktop sign-in, now playing and scrobbles.
 //!
 //! Every call is signed: md5 of the parameters sorted by name, each name followed by its
-//! value, then the shared secret. The API key and secret identify DOT Music to Last.fm and
+//! value, then the shared secret. The API key and secret identify Ishan Music to Last.fm and
 //! are set at build time (`DOT_LASTFM_API_KEY`, `DOT_LASTFM_API_SECRET`); builds without
 //! them offer no Last.fm sign-in.
 

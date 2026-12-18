@@ -1,4 +1,4 @@
-//! Pauses dot(.)music when another app starts playing (Settings → Playback → "Pause when
+//! Pauses Ishan Music when another app starts playing (Settings → Playback → "Pause when
 //! another app plays").
 //!
 //! Each system has its own way to see other apps' playback, polled once a second while the
@@ -10,7 +10,7 @@
 //! - Linux: MPRIS, the media interface players and browsers publish on the session bus.
 //!
 //! Only playback that *starts* counts, and only once it has gone on for a couple of seconds:
-//! a notification sound never pauses the music, and something already playing when dot(.)music
+//! a notification sound never pauses the music, and something already playing when Ishan Music
 //! starts doesn't stop it straight away. The pause goes through the same path as a media key.
 
 use std::collections::HashMap;

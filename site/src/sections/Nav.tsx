@@ -4,7 +4,7 @@ import { REPO_URL, visitorDownload, type RepoInfo } from "../lib/github";
 
 export function Logo() {
   return (
-    <a href="#top" className="logo" aria-label="dot(.)music home">
+    <a href="#top" className="logo" aria-label="Ishan Music home">
       dot(<span className="logo-dot" />)music
     </a>
   );

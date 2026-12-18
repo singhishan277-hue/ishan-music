@@ -36,7 +36,7 @@ export function useLyrics(track: SearchResult | null, duration: number) {
             if (!cancelled) setResult({ videoId, data });
           })
           .catch((err: unknown) => {
-            console.warn("[DOT Music] Failed to fetch lyrics:", err);
+            console.warn("[Ishan Music] Failed to fetch lyrics:", err);
             if (!cancelled) setResult({ videoId, data: null });
           });
       },

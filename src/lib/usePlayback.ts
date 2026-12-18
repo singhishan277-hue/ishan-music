@@ -285,7 +285,7 @@ export function usePlayback({ showToast, onPlaybackRecorded, playlistTracks, can
         );
       })
       .catch((err) => {
-        console.warn("[DOT Music] Failed to fetch queue recommendations:", err);
+        console.warn("[Ishan Music] Failed to fetch queue recommendations:", err);
       });
 
     return () => {
@@ -729,7 +729,7 @@ export function usePlayback({ showToast, onPlaybackRecorded, playlistTracks, can
           return;
         }
       } catch (e) {
-        console.warn("[DOT Music] Autoplay recommendation failed:", e);
+        console.warn("[Ishan Music] Autoplay recommendation failed:", e);
       }
     }
     commitSession(() => nextSession);
@@ -766,7 +766,7 @@ export function usePlayback({ showToast, onPlaybackRecorded, playlistTracks, can
           return;
         }
       } catch (e) {
-        console.warn("[DOT Music] Failed to fetch next track recommendation:", e);
+        console.warn("[Ishan Music] Failed to fetch next track recommendation:", e);
       }
     }
 

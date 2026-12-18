@@ -15,7 +15,7 @@ interface HistoryViewProps extends BrowseProps {
   onSignIn: () => void;
 }
 
-/** Listening history: plays in dot(.)music merged with YouTube Music's history. */
+/** Listening history: plays in Ishan Music merged with YouTube Music's history. */
 export const HistoryView = memo(function HistoryView({
   isLoggedIn,
   isLoggingIn,
@@ -88,7 +88,7 @@ export const HistoryView = memo(function HistoryView({
             </div>
             <h3 className="search-empty-title">No listening history yet</h3>
             <p className="search-empty-desc">
-              Play songs on dot(.)music or YouTube Music, and your listening history will appear here.
+              Play songs on Ishan Music or YouTube Music, and your listening history will appear here.
             </p>
           </div>
         )

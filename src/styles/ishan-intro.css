@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Ishan intro curtain — same scene as the Ishan portfolio opening:
+   ink, bone, one crimson signal. Anton wordmark, thin load bar, mono meta.
+   ========================================================================== */
+
+.ishan-intro {
+  --intro-ink: #050505;
+  --intro-bone: #f2efe9;
+  --intro-crimson: #e50925;
+  --intro-pad: clamp(1.15rem, 4.2vw, 5.5rem);
+  --intro-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --intro-ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --intro-disp: "Anton", "Arial Narrow", Impact, sans-serif;
+  --intro-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ishan-intro__panel {
+  position: absolute;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  background: var(--intro-crimson);
+  will-change: transform;
+}
+.ishan-intro__panel--l {
+  left: 0;
+  animation: ishan-intro-curtain-up 1s var(--intro-ease-io) 1.15s forwards;
+}
+.ishan-intro__panel--r {
+  right: 0;
+  animation: ishan-intro-curtain-down 1s var(--intro-ease-io) 1.2s forwards;
+}
+
+.ishan-intro__content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: ishan-intro-fade 0.5s ease 1.1s forwards;
+}
+
+.ishan-intro__word {
+  font-family: var(--intro-disp);
+  font-size: clamp(3.5rem, 14vw, 12rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--intro-ink);
+  text-transform: uppercase;
+}
+
+.ishan-intro__meta {
+  position: absolute;
+  left: var(--intro-pad);
+  bottom: 2rem;
+  font-family: var(--intro-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(5, 5, 5, 0.72);
+}
+
+.ishan-intro__bar {
+  position: absolute;
+  left: var(--intro-pad);
+  right: var(--intro-pad);
+  bottom: 4.4rem;
+  height: 1px;
+  background: rgba(5, 5, 5, 0.22);
+}
+.ishan-intro__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--intro-ink);
+  transform-origin: left;
+  animation: ishan-intro-load-bar 1.05s var(--intro-ease) 0.05s forwards;
+}
+
+@keyframes ishan-intro-curtain-up {
+  to { transform: translate3d(0, -101%, 0); }
+}
+@keyframes ishan-intro-curtain-down {
+  to { transform: translate3d(0, 101%, 0); }
+}
+@keyframes ishan-intro-fade {
+  to { opacity: 0; transform: translate3d(0, -1.5rem, 0); }
+}
+@keyframes ishan-intro-load-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ishan-intro { display: none; }
+}

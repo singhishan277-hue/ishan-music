@@ -1,6 +1,6 @@
 {
-  "name": "dot(.)music Remote",
-  "short_name": "dot(.)music",
+  "name": "Ishan Music Remote",
+  "short_name": "Ishan Music",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

@@ -235,8 +235,8 @@ mod bridge {
     fn message(code: i32) -> String {
         match code {
             -1 => "Beat sync needs macOS 14.2 or later.",
-            -2 => "No dot-music audio found. Play a song first.",
-            -3 => "Couldn't tap dot-music's audio. Check System Audio Recording permission in System Settings.",
+            -2 => "No Ishan Music audio found. Play a song first.",
+            -3 => "Couldn't tap Ishan Music's audio. Check System Audio Recording permission in System Settings.",
             -4 => "Couldn't start the audio capture device.",
             -5 => "Beat sync is already running.",
             _ => "Beat sync failed to start.",

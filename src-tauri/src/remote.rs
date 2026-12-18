@@ -235,7 +235,7 @@ fn persist(app: &AppHandle, inner: &Inner) {
     if let Ok(data) = serde_json::to_vec(&saved) {
         // Private: these secrets let a phone control the app.
         if let Err(e) = crate::fsutil::write_atomic(&path, &data, true) {
-            eprintln!("[DOT Music] Couldn't save remote devices: {e}");
+            eprintln!("[Ishan Music] Couldn't save remote devices: {e}");
         }
     }
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "dot-music",
+  "productName": "Ishan Music",
   "version": "1.8.3",
   "identifier": "com.anshbhatt.dotmusic",
   "build": {
@@ -13,7 +13,7 @@
     "macOSPrivateApi": true,
     "windows": [
       {
-        "title": "DOT Music",
+        "title": "Ishan Music",
         "width": 800,
         "height": 600,
         "minWidth": 760,

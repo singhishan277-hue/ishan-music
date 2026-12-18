@@ -170,7 +170,7 @@ export function Together() {
         <h2 className="showcase-title centered-title">One song. Every friend. The same second.</h2>
         <p className="showcase-text centered">
           Start a room, send the link, and up to 15 friends hear the same moment of the same song, each in their own
-          dot(.)music.
+          Ishan Music.
         </p>
       </div>
 

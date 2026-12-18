@@ -258,7 +258,7 @@ export function parseTtml(xmlContent: string): RichLyricLine[] {
         return assignDuetSides(lines, groupAgents(xmlContent));
       }
     } catch (err) {
-      console.warn("[DOT Music] DOMParser TTML failed, falling back to regex:", err);
+      console.warn("[Ishan Music] DOMParser TTML failed, falling back to regex:", err);
     }
   }
 
@@ -439,7 +439,7 @@ export function parseRichSyncJson(jsonStr: string): RichLyricLine[] {
     lines.sort((a, b) => a.startTime - b.startTime);
     return lines;
   } catch (err) {
-    console.warn("[DOT Music] Failed to parse richSyncLyrics JSON:", err);
+    console.warn("[Ishan Music] Failed to parse richSyncLyrics JSON:", err);
     return [];
   }
 }
@@ -591,7 +591,7 @@ export async function fetchLyricsMultiProvider(
       }
     } catch (err) {
       failed = true;
-      console.warn("[DOT Music] Tauri multi-provider get_lyrics failed:", err);
+      console.warn("[Ishan Music] Tauri multi-provider get_lyrics failed:", err);
     }
   }
 

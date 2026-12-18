@@ -2,7 +2,7 @@ import { Heart, History, House, ListMusic, Pause, Search, Settings, SkipBack, Sk
 import { Bar, Segmented, Stage, Window, type Act } from "../kit";
 import "./hero-demo.css";
 
-// The homepage hero: dot(.)music's Now Playing, dark, at 1:1.
+// The homepage hero: Ishan Music's Now Playing, dark, at 1:1.
 //
 // Story ("Your music. Every mood."): a song is playing and its lyrics light up
 // word by word. The cursor picks Vinyl in the style switcher and the cover

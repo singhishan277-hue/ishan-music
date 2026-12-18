@@ -113,7 +113,7 @@ function Moods() {
             <motion.img
               key={mood.id}
               {...MOOD_SHOTS[mood.id]}
-              alt={`dot(.)music in the ${mood.label} style`}
+              alt={`Ishan Music in the ${mood.label} style`}
               {...SHOT_SIZE}
               loading="lazy"
               initial={{ opacity: 0, scale: 1.02 }}

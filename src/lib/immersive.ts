@@ -23,13 +23,13 @@ export interface ImmersiveDisplay {
   height: number
   pixelWidth: number
   pixelHeight: number
-  /** The display dot(.)music is on. */
+  /** The display Ishan Music is on. */
   isAppDisplay: boolean
 }
 
 const VIEWS_KEY = "dot_immersive_views"
 
-/** The display dot(.)music is on shows the clock, the next one lyrics, the rest artwork. */
+/** The display Ishan Music is on shows the clock, the next one lyrics, the rest artwork. */
 export function defaultView(index: number): ImmersiveView {
   if (index === 0) return "stage"
   return index === 1 ? "lyrics" : "art"

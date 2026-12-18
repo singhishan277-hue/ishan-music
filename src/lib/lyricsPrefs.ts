@@ -6,7 +6,7 @@
  * choices and tells the lyrics hooks when they change.
  */
 
-/** The provider order DOT Music uses when the backend hasn't been asked yet, or failed. */
+/** The provider order Ishan Music uses when the backend hasn't been asked yet, or failed. */
 export const DEFAULT_PROVIDERS: string[] = [
   "SimpMusic",
   "BiniLyrics",

@@ -280,13 +280,13 @@ export function loadArtworkPalette(url: string): Promise<ArtworkPalette | null> 
         palette = extract(img)
       } catch (err) {
         // Tainted canvas or decode failure → the backdrop falls back to blurred artwork.
-        console.warn("[DOT Music] Artwork palette extraction failed:", url, err)
+        console.warn("[Ishan Music] Artwork palette extraction failed:", url, err)
       }
       cache.set(url, palette)
       resolve(palette)
     }
     img.onerror = () => {
-      console.warn("[DOT Music] Artwork palette image failed to load (CORS?):", url)
+      console.warn("[Ishan Music] Artwork palette image failed to load (CORS?):", url)
       cache.set(url, null)
       resolve(null)
     }

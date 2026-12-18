@@ -562,7 +562,7 @@ export function HiddenYouTubePlayer({
         <iframe
           ref={iframeRef}
           src={bridgeUrl}
-          title="DOT Music Audio Engine"
+          title="Ishan Music Audio Engine"
           allow="autoplay; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"
           tabIndex={-1}

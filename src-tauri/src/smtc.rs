@@ -58,7 +58,7 @@ pub fn register(app: &AppHandle) {
         }
     };
     let config = PlatformConfig {
-        display_name: "DOT Music",
+        display_name: "Ishan Music",
         dbus_name: "dot_music",
         hwnd: Some(hwnd.0 as *mut std::ffi::c_void),
     };

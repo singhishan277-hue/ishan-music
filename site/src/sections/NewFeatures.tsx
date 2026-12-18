@@ -49,7 +49,7 @@ export function Remote() {
         </p>
         <h2 className="showcase-title centered-title">Your phone is the remote.</h2>
         <p className="showcase-text centered">
-          Control dot(.)music from the couch, the kitchen or another room. Your phone shows what's playing, the lyrics and
+          Control Ishan Music from the couch, the kitchen or another room. Your phone shows what's playing, the lyrics and
           Up Next, and can search for the next song.
         </p>
       </Reveal>

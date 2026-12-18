@@ -81,7 +81,7 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
         <span className="settings-section-title">HELP & COMMUNITY</span>
         <div className="support-card">
           <p className="support-desc">
-            dot(.)music is free and made by one person. The Discord is where updates, beta builds and
+            Ishan Music is free and made by one person. The Discord is where updates, beta builds and
             feature requests happen. If it's useful to you, sponsoring keeps it going.
           </p>
           <div className="support-grid">

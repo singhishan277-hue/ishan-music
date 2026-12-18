@@ -5,6 +5,7 @@ import { ArtistNavigationContext } from "./components/ArtistLinks";
 import { MusicContextMenu, type MusicContextTarget } from "./components/MusicContextMenu";
 import { Toast } from "./components/Toast";
 import { UpdatePrompt } from "./components/UpdatePrompt";
+import IshanIntro from "./components/IshanIntro";
 import { SearchBar } from "./components/SearchBar";
 import { SidebarNav } from "./components/sidebar/SidebarNav";
 import { SidebarPlayer } from "./components/sidebar/SidebarPlayer";
@@ -382,7 +383,7 @@ function App() {
       .then((songs) => {
         if (!cancelled) setLikedPicks(songs.filter((song) => Boolean(song.videoId)).slice(0, 8));
       })
-      .catch((err: unknown) => console.warn("[DOT Music] Liked songs for Top Picks failed:", err));
+      .catch((err: unknown) => console.warn("[Ishan Music] Liked songs for Top Picks failed:", err));
     return () => {
       cancelled = true;
     };
@@ -1421,6 +1422,7 @@ function App() {
 
   return (
     <div className={`music-app-layout${artworkTheme ? " is-artwork-theme" : ""}`}>
+      <IshanIntro />
       <ArtworkBackdrop active={artworkTheme} />
       {/* One place to open an artist: rows, the mini player and Now Playing all reach it here. */}
       <ArtistNavigationContext.Provider value={openArtist}>
@@ -1431,7 +1433,7 @@ function App() {
               <span className="brand-red-dot" />
             </div>
             <div className="brand-title-wrap">
-              <span className="brand-title">dot(.)music</span>
+              <span className="brand-title">Ishan Music</span>
             </div>
           </div>
 

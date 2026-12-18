@@ -144,7 +144,7 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
       if (profileRes.status === "fulfilled" && profileRes.value) {
         setUserProfile(profileRes.value);
       } else {
-        console.warn("[DOT Music] Profile fetch returned empty or failed:", profileRes);
+        console.warn("[Ishan Music] Profile fetch returned empty or failed:", profileRes);
         setUserProfile(
           (prev) =>
             prev ?? { name: "YouTube Music Account", email: "Connected", avatarUrl: "" },
@@ -155,22 +155,22 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
         setLibrarySections(libraryRes.value.sections);
         cacheSections(libraryRes.value.sections);
       } else {
-        console.error("[DOT Music] Failed to fetch library playlists:", libraryRes.reason);
+        console.error("[Ishan Music] Failed to fetch library playlists:", libraryRes.reason);
       }
 
       if (historyRes.status === "fulfilled") {
         applyYoutubeHistory(historyRes.value.sections);
       } else {
-        console.error("[DOT Music] Failed to fetch history:", historyRes.reason);
+        console.error("[Ishan Music] Failed to fetch history:", historyRes.reason);
       }
 
       if (homeRes.status === "fulfilled") {
         applyHomeFeed(homeRes.value);
       } else {
-        console.error("[DOT Music] Failed to fetch home feed:", homeRes.reason);
+        console.error("[Ishan Music] Failed to fetch home feed:", homeRes.reason);
       }
     } catch (err) {
-      console.error("[DOT Music] Error during post-login auth refresh:", err);
+      console.error("[Ishan Music] Error during post-login auth refresh:", err);
       setAuthSyncError("Unable to sync account data. Tap to retry.");
       showToast("Account sync encountered an issue. Tap retry to refresh.");
     } finally {
@@ -187,7 +187,7 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
       try {
         await openLoginWindow(clean);
       } catch (err) {
-        console.error("[DOT Music] Failed to open login window:", err);
+        console.error("[Ishan Music] Failed to open login window:", err);
         setIsLoggingIn(false);
         showToast("Could not open sign-in window");
       }
@@ -208,7 +208,7 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
     try {
       await logoutUser();
     } catch (e) {
-      console.error("[DOT Music] Failed to logout:", e);
+      console.error("[Ishan Music] Failed to logout:", e);
     }
 
     setIsLoggedIn(false);
@@ -231,7 +231,7 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
     try {
       applyHomeFeed(await getHomeFeed());
     } catch (e) {
-      console.error("[DOT Music] Failed to fetch guest home feed:", e);
+      console.error("[Ishan Music] Failed to fetch guest home feed:", e);
     }
 
     showToast("Signed out successfully.");
@@ -254,7 +254,7 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
         .then((res) => {
           if (!isCancelled) applyHomeFeed(res);
         })
-        .catch((e) => console.error("[DOT Music] Failed to fetch guest home feed:", e));
+        .catch((e) => console.error("[Ishan Music] Failed to fetch guest home feed:", e));
     });
 
     if (isTauriEnvironment()) {
@@ -267,7 +267,7 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
             else unlisteners.push(un);
           })
           .catch((err) => {
-            console.warn(`[DOT Music] Failed to register ${event} listener:`, err);
+            console.warn(`[Ishan Music] Failed to register ${event} listener:`, err);
           });
       };
       register("login_success", () => void refreshAuthSession());

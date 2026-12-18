@@ -551,7 +551,15 @@ export async function searchAll(query: string, kind?: SearchKind): Promise<Searc
   if (!cleanQuery) return EMPTY_SEARCH_RESULTS
 
   if (!isTauriEnvironment()) {
-    // In a plain browser only the song search exists.
+    // In a plain browser the Vite dev/preview server answers the search (see vite.config.ts).
+    try {
+      const params = new URLSearchParams({ q: cleanQuery })
+      if (kind) params.set("filter", kind)
+      const response = await fetch(`/api/search?${params.toString()}`)
+      if (response.ok) return cleanSearchResults((await response.json()) as SearchResults)
+    } catch {
+      // Fall through to the local catalog below.
+    }
     if (kind && kind !== "song") return EMPTY_SEARCH_RESULTS
     return { ...EMPTY_SEARCH_RESULTS, songs: await searchTracks(cleanQuery) }
   }
@@ -574,7 +582,16 @@ function cleanSearchResults(results: SearchResults): SearchResults {
 
 /** The next page of a one-kind search, from the `continuation` its last page came with. */
 export async function searchMore(continuation: string): Promise<SearchResults> {
-  if (!isTauriEnvironment() || !continuation) return EMPTY_SEARCH_RESULTS
+  if (!continuation) return EMPTY_SEARCH_RESULTS
+  if (!isTauriEnvironment()) {
+    try {
+      const response = await fetch(`/api/search/more?token=${encodeURIComponent(continuation)}`)
+      if (response.ok) return cleanSearchResults((await response.json()) as SearchResults)
+    } catch {
+      // Leave the list as it is.
+    }
+    return EMPTY_SEARCH_RESULTS
+  }
   return cleanSearchResults(await invoke<SearchResults>("search_more", { continuation }))
 }
 
@@ -603,8 +620,12 @@ export function appendSearchResults(results: SearchResults, more: SearchResults)
 /** What YouTube Music suggests for a half-typed search. Empty when it can't be asked. */
 export async function searchSuggestions(query: string): Promise<string[]> {
   const cleanQuery = query.trim()
-  if (!isTauriEnvironment() || !cleanQuery) return []
+  if (!cleanQuery) return []
   try {
+    if (!isTauriEnvironment()) {
+      const response = await fetch(`/api/search/suggest?q=${encodeURIComponent(cleanQuery)}`)
+      return response.ok ? ((await response.json()) as string[]) : []
+    }
     return await invoke<string[]>("search_suggestions", { query: cleanQuery })
   } catch {
     return []
@@ -720,7 +741,7 @@ export async function recordPlayback(
       elapsed,
     })
   } catch (err) {
-    console.warn("[DOT Music] Failed to record playback to YouTube:", err)
+    console.warn("[Ishan Music] Failed to record playback to YouTube:", err)
     return false
   }
 }
@@ -738,7 +759,7 @@ export async function saveQueueSession(session: QueueSession): Promise<boolean> 
     try {
       return await invoke<boolean>("save_queue_session", { session })
     } catch (e) {
-      console.error("[DOT Music] Failed to save queue session via Tauri:", e)
+      console.error("[Ishan Music] Failed to save queue session via Tauri:", e)
       return false
     }
   }
@@ -750,7 +771,7 @@ export async function getQueueSession(): Promise<QueueSession | null> {
     try {
       return await invoke<QueueSession | null>("get_queue_session")
     } catch (e) {
-      console.error("[DOT Music] Failed to get queue session via Tauri:", e)
+      console.error("[Ishan Music] Failed to get queue session via Tauri:", e)
       return null
     }
   }
@@ -780,7 +801,7 @@ export async function getRelatedRecommendations(
         }),
       )
     } catch (e) {
-      console.error("[DOT Music] Failed to get related recommendations via Tauri:", e)
+      console.error("[Ishan Music] Failed to get related recommendations via Tauri:", e)
       return []
     }
   }
@@ -851,7 +872,7 @@ export async function getPlayerServerUrl(): Promise<string | null> {
     try {
       return await invoke<string>("get_player_server_url")
     } catch (e) {
-      console.error("[DOT Music] Failed to get player server url via Tauri:", e)
+      console.error("[Ishan Music] Failed to get player server url via Tauri:", e)
       return null
     }
   }

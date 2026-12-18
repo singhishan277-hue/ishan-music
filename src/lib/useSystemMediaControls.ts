@@ -88,7 +88,7 @@ export function useSystemMediaControls({
         artworkUrl: remoteArtworkUrl,
         videoId,
       },
-    }).catch((error) => console.warn("[DOT Music] Now Playing update failed:", error))
+    }).catch((error) => console.warn("[Ishan Music] Now Playing update failed:", error))
   })
 
   useEffect(() => {

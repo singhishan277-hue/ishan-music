@@ -6,7 +6,7 @@ import type { PlaybackClock } from "./playbackClock";
 import { isTauriEnvironment, type SearchResult } from "./search";
 
 /**
- * Discord status ("Listening to DOT Music") while music plays. Off until the listener turns it
+ * Discord status ("Listening to Ishan Music") while music plays. Off until the listener turns it
  * on in Settings: it tells everyone on their Discord what they're listening to.
  */
 
@@ -158,7 +158,7 @@ export function useDiscordPresence({ track, playerState, clock, duration, rate }
   const publish = useEffectEvent(() => {
     if (!on) return;
     const failed = (error: unknown) => {
-      console.warn("[DOT Music] Discord status update failed:", error);
+      console.warn("[Ishan Music] Discord status update failed:", error);
       connected.current = false;
       setStatus({ kind: "error", message: String(error) });
     };

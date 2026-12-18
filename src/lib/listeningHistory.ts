@@ -1,7 +1,7 @@
 import type { HomeSection, SearchResult } from "./search";
 
 /**
- * Listening history = songs played in dot(.)music (kept here, with the time of each
+ * Listening history = songs played in Ishan Music (kept here, with the time of each
  * play) + YouTube Music's history (pulled down, one way). The app never relies on
  * its plays reaching YouTube: record_playback is best effort, so local plays are
  * kept for good and merged with YouTube's list; a song in both shows once.
@@ -14,7 +14,7 @@ export interface LocalPlay {
 export interface StoredHistory {
   /** YouTube's history shelves as of the last successful sync. */
   youtube: HomeSection[];
-  /** Songs played in dot(.)music, newest first. */
+  /** Songs played in Ishan Music, newest first. */
   localPlays: LocalPlay[];
   /** When `youtube` was last fetched (ms); null before the first sync or when signed out. */
   syncedAt: number | null;

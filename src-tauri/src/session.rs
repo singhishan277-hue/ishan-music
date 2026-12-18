@@ -27,7 +27,7 @@ fn persist_session(app: &AppHandle, cookies: &str) -> Result<(), String> {
         // Atomic and owner-only: these are the account's sign-in cookies.
         crate::fsutil::write_atomic(&session_file, data.to_string().as_bytes(), true)
             .map_err(|e| format!("Failed to write session file: {}", e))?;
-        println!("[DOT Music] Successfully persisted session to {:?}", session_file);
+        println!("[Ishan Music] Successfully persisted session to {:?}", session_file);
     }
     Ok(())
 }
@@ -123,7 +123,7 @@ fn complete_login(app: &AppHandle, cookie_header: String) {
     if LOGIN_COMPLETING.swap(true, std::sync::atomic::Ordering::SeqCst) {
         return;
     }
-    println!("[DOT Music] Verified YouTube sign-in (bytes={})", cookie_header.len());
+    println!("[Ishan Music] Verified YouTube sign-in (bytes={})", cookie_header.len());
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         // Update session state FIRST so any window close events see authenticated session
@@ -243,7 +243,7 @@ pub(crate) async fn open_login_window(app: AppHandle, _clean: Option<bool>) -> R
         .title("Sign in to YouTube Music")
         .inner_size(520.0, 700.0)
         // Keep Google login cookies isolated from the app's persisted API session.
-        // DOT Music stores only the verified cookies it needs in session.json.
+        // Ishan Music stores only the verified cookies it needs in session.json.
         .incognito(true);
     // WKWebView needs a Safari user agent for Google sign-in; WebView2 (Windows) is Edge and
     // keeps its own, which Google accepts.
@@ -314,7 +314,7 @@ pub(crate) async fn logout(app: AppHandle, state: State<'_, SessionState>) -> Re
         *guard = None;
     }
 
-    // session.json is DOT Music's only persisted authentication record.
+    // session.json is Ishan Music's only persisted authentication record.
     // Removing it is safe; the app must treat a missing session as signed out.
     if let Ok(app_data) = app.path().app_data_dir() {
         let session_file = app_data.join("session.json");
@@ -385,7 +385,7 @@ pub(crate) async fn get_user_profile(state: State<'_, SessionState>) -> Result<O
     let res = match request.send().await {
         Ok(r) => r,
         Err(e) => {
-            eprintln!("[DOT Music] Failed to send account_menu request: {}", e);
+            eprintln!("[Ishan Music] Failed to send account_menu request: {}", e);
             return Ok(Some(UserProfile {
                 name: "YouTube Music Account".to_string(),
                 email: "Connected".to_string(),
@@ -397,7 +397,7 @@ pub(crate) async fn get_user_profile(state: State<'_, SessionState>) -> Result<O
     let json: serde_json::Value = match res.json().await {
         Ok(j) => j,
         Err(e) => {
-            eprintln!("[DOT Music] Failed to parse account_menu JSON: {}", e);
+            eprintln!("[Ishan Music] Failed to parse account_menu JSON: {}", e);
             return Ok(Some(UserProfile {
                 name: "YouTube Music Account".to_string(),
                 email: "Connected".to_string(),

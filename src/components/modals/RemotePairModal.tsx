@@ -21,7 +21,7 @@ export function RemotePairModal({ request, onDone }: RemotePairModalProps) {
       className="new-playlist-modal"
     >
       <p className="remote-pair-question">
-        Allow <strong>{request.name}</strong> to control dot(.)music?
+        Allow <strong>{request.name}</strong> to control Ishan Music?
       </p>
       <p className="settings-desc">It will be able to play, skip and change Up Next until you disconnect it in Settings.</p>
       <div className="new-playlist-actions">
