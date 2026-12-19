@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
  * base.css turns into a zero corner radius.
  */
 
-const KEY = "dot_rounded_corners_v1";
+const KEY = "kishuu_rounded_corners_v1";
 const SQUARE_CLASS = "square-corners";
 
 function load(): boolean {

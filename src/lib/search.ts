@@ -446,7 +446,7 @@ export async function getLibraryTab(tab: "albums" | "artists" | "songs"): Promis
   return items.map(cleanSearchResultMetadata)
 }
 
-const RECENT_SEARCHES_KEY = "dot_music_recent_searches"
+const RECENT_SEARCHES_KEY = "kishuu_music_recent_searches"
 const MAX_RECENT_SEARCHES = 12
 
 export function getRecentSearches(): string[] {
@@ -741,7 +741,7 @@ export async function recordPlayback(
       elapsed,
     })
   } catch (err) {
-    console.warn("[Ishan Music] Failed to record playback to YouTube:", err)
+    console.warn("[Kishuu Music] Failed to record playback to YouTube:", err)
     return false
   }
 }
@@ -759,7 +759,7 @@ export async function saveQueueSession(session: QueueSession): Promise<boolean> 
     try {
       return await invoke<boolean>("save_queue_session", { session })
     } catch (e) {
-      console.error("[Ishan Music] Failed to save queue session via Tauri:", e)
+      console.error("[Kishuu Music] Failed to save queue session via Tauri:", e)
       return false
     }
   }
@@ -771,7 +771,7 @@ export async function getQueueSession(): Promise<QueueSession | null> {
     try {
       return await invoke<QueueSession | null>("get_queue_session")
     } catch (e) {
-      console.error("[Ishan Music] Failed to get queue session via Tauri:", e)
+      console.error("[Kishuu Music] Failed to get queue session via Tauri:", e)
       return null
     }
   }
@@ -801,7 +801,7 @@ export async function getRelatedRecommendations(
         }),
       )
     } catch (e) {
-      console.error("[Ishan Music] Failed to get related recommendations via Tauri:", e)
+      console.error("[Kishuu Music] Failed to get related recommendations via Tauri:", e)
       return []
     }
   }
@@ -872,7 +872,7 @@ export async function getPlayerServerUrl(): Promise<string | null> {
     try {
       return await invoke<string>("get_player_server_url")
     } catch (e) {
-      console.error("[Ishan Music] Failed to get player server url via Tauri:", e)
+      console.error("[Kishuu Music] Failed to get player server url via Tauri:", e)
       return null
     }
   }

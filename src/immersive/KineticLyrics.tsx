@@ -29,7 +29,7 @@ export const KINETIC_STYLES: Array<{ id: StyleChoice; label: string }> = [
   { id: "cascade", label: "Cascade" },
 ];
 
-const KINETIC_STYLE_KEY = "dot_immersive_kinetic_style_v1";
+const KINETIC_STYLE_KEY = "kishuu_immersive_kinetic_style_v1";
 
 function readKineticStyle(): StyleChoice {
   try {

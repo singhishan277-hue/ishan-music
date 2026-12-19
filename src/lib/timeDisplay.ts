@@ -4,7 +4,7 @@ import { formatTime } from "./formatTime";
 /** What a seek bar shows on the right: the song's length, or the time left. */
 export type TimeDisplay = "total" | "remaining";
 
-const STORAGE_KEY = "dot_time_display_v1";
+const STORAGE_KEY = "kishuu_time_display_v1";
 export const DEFAULT_TIME_DISPLAY: TimeDisplay = "total";
 
 function loadTimeDisplay(): TimeDisplay {

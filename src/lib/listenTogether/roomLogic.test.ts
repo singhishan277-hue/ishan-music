@@ -17,7 +17,7 @@ const jf = (memberId: string, over: Partial<JoinFrame> = {}): JoinFrame => ({
 
 /** A room created by HOST at t=1000 (hash "h-host") with BOB joined at t=2000 (hash "h-bob"). */
 function room(): RoomState {
-  const created = join(null, jf(HOST, { create: true, name: "Ansh" }), "h-host", 1000).state!;
+  const created = join(null, jf(HOST, { create: true, name: "Kishuu" }), "h-host", 1000).state!;
   return join(created, jf(BOB, { name: "Bob" }), "h-bob", 2000).state!;
 }
 
@@ -44,10 +44,10 @@ describe("join", () => {
   });
 
   it("create makes host", () => {
-    const res = join(null, jf(HOST, { create: true, name: "Ansh" }), "h-host", 1000);
+    const res = join(null, jf(HOST, { create: true, name: "Kishuu" }), "h-host", 1000);
     expect(res.state!.members[HOST]).toEqual({
       id: HOST,
-      name: "Ansh",
+      name: "Kishuu",
       role: "host",
       joinedAt: 1000,
       online: true,
@@ -66,7 +66,7 @@ describe("join", () => {
   });
 
   it("second member is listener and broadcast joined", () => {
-    const created = join(null, jf(HOST, { create: true, name: "Ansh" }), "h-host", 1000).state!;
+    const created = join(null, jf(HOST, { create: true, name: "Kishuu" }), "h-host", 1000).state!;
     const res = join(created, jf(BOB, { name: "Bob" }), "h-bob", 2000);
     expect(res.state!.members[BOB].role).toBe("listener");
     expect(res.state!.seq).toBe(2);
@@ -74,7 +74,7 @@ describe("join", () => {
   });
 
   it("welcome never contains secrets", () => {
-    const created = join(null, jf(HOST, { create: true, name: "Ansh" }), "h-host", 1000).state!;
+    const created = join(null, jf(HOST, { create: true, name: "Kishuu" }), "h-host", 1000).state!;
     const res = join(created, jf(BOB, { name: "Bob" }), "h-bob", 2000);
     if (res.reply?.t !== "welcome") throw new Error("expected welcome");
     expect("secretHashes" in res.reply.state).toBe(false);
@@ -185,7 +185,7 @@ describe("profile photos", () => {
   });
 
   it("a member joins with their photo, and without one has no avatar key", () => {
-    const created = join(null, jf(HOST, { create: true, name: "Ansh", avatar: PHOTO }), "h-host", 1000).state!;
+    const created = join(null, jf(HOST, { create: true, name: "Kishuu", avatar: PHOTO }), "h-host", 1000).state!;
     expect(created.members[HOST].avatar).toBe(PHOTO);
     const joined = join(created, jf(BOB, { name: "Bob", avatar: "https://example.com/x.png" }), "h-bob", 2000).state!;
     expect("avatar" in joined.members[BOB]).toBe(false);
@@ -217,7 +217,7 @@ function party(): RoomState {
   return {
     ...emptyRoom(),
     members: {
-      [HOST]: { id: HOST, name: "Ansh", role: "host", joinedAt: 1000, online: true },
+      [HOST]: { id: HOST, name: "Kishuu", role: "host", joinedAt: 1000, online: true },
       [BOB]: { id: BOB, name: "Bob", role: "controller", joinedAt: 2000, controlSince: 3000, online: true },
       [CAROL]: { id: CAROL, name: "Carol", role: "listener", joinedAt: 2500, online: true },
     },
@@ -551,7 +551,7 @@ describe("away and expiry", () => {
 
   it("host returning keeps the role", () => {
     const away = disconnected(party(), HOST, NOW).state!;
-    const res = join(away, jf(HOST, { name: "Ansh" }), "h-host", NOW + 29_000);
+    const res = join(away, jf(HOST, { name: "Kishuu" }), "h-host", NOW + 29_000);
     expect(res.state!.members[HOST]).toMatchObject({ role: "host", online: true });
     expect(res.broadcast).toMatchObject({ kind: "back" });
   });

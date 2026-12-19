@@ -3,7 +3,7 @@
  * Positive values show the lyrics sooner. Kept in localStorage by video id.
  */
 
-const STORAGE_KEY = "dot_lyrics_offset_v1";
+const STORAGE_KEY = "kishuu_lyrics_offset_v1";
 /** Songs remembered; the oldest nudge is dropped first. */
 const MAX_SONGS = 500;
 export const OFFSET_STEP_S = 0.1;

@@ -4,7 +4,7 @@
 images/ig-1.jpg → ig-2.jpg → ig-3.jpg → ig-4.jpg → ig-5.jpg
 
 **Best time:** an evening, when people are home with music on. Put the website link in your bio first
-(https://dot-play-seven.vercel.app).
+(https://github.com/singhishan277-hue/ishan-music).
 
 ## Caption
 
@@ -19,11 +19,11 @@ And now your phone is the remote 📱
 Scan one QR code and control the music from the couch, the kitchen, or anywhere. Any Wi-Fi, even mobile data.
 Nothing to install.
 
-dot(.)music is free for Mac and Windows. Link in bio 🔴
+Kishuu Music is free for Mac and Windows. Link in bio 🔴
 
 Which one are you: cassette or vinyl? 👇
 
-#dotmusic #youtubemusic #cassette #cassettetape #retrotech #mactips #macsetup #desksetup #windows11 #musicapp
+#KishuuMusic #youtubemusic #cassette #cassettetape #retrotech #mactips #macsetup #desksetup #windows11 #musicapp
 #indiedev #buildinpublic #lofi #nostalgia #productdesign
 
 ## Story (optional, after posting)

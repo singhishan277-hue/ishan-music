@@ -30,7 +30,7 @@ function RemoteScreen({ live }: { live: boolean }) {
     <div className="bx-remote" data-live={live || undefined}>
       <div className="bx-remote__head">
         <span className="bx-remote__dot" />
-        Ishan Music
+        Kishuu Music
       </div>
 <div className="bx-remote__art" />
       <div className="bx-remote__song">

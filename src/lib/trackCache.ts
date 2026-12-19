@@ -10,7 +10,7 @@ export interface TrackMetadata {
   updatedAt: number;
 }
 
-const STORAGE_KEY = "dot_music_track_metadata_cache";
+const STORAGE_KEY = "kishuu_music_track_metadata_cache";
 const MAX_CACHE_ENTRIES = 1200;
 
 // Primary in-memory index: videoId -> TrackMetadata

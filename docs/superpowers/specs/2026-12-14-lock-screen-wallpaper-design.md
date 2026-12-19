@@ -6,7 +6,7 @@ Target: the update after 1.8.2. Mac first; Windows and Linux in later updates.
 ## Intent
 
 Every update now carries **one major feature plus fixes**. This update's feature: **the music becomes
-your wallpaper**, mainly for the **lock screen**. When the Mac is locked while dot(.)music has a song,
+your wallpaper**, mainly for the **lock screen**. When the Mac is locked while Kishuu Music has a song,
 the lock screen shows a poster of that song. Optionally the desktop shows it too.
 
 Why: the lock screen is what people see most when they step away while music plays. macOS already shows
@@ -95,7 +95,7 @@ A throwaway script (`scratchpad/lockscreen-test/lockscreen-test.swift`, not in t
 - Content stays in the middle band: macOS draws its clock at the top and the Now Playing widget near
   the bottom of the lock screen.
 - One poster per display size, drawn at the display's real pixel size (Retina scale included).
-- No app logo or text beyond title and artist. *(my call; a tiny "dot(.)music" mark could come later)*
+- No app logo or text beyond title and artist. *(my call; a tiny "Kishuu Music" mark could come later)*
 
 ### Poster styles: follow the user's player style and theme (added on approval)
 
@@ -303,7 +303,7 @@ Speed work:
   bottom. Poster version 9.
 - **Song change left the desktop on the previous poster.** macOS keeps a wallpaper per Space (each
   desktop and each full-screen app), and `setDesktopImageURL` only reaches the Space on screen: a
-  song that changed while Dot Music was full screen got its poster on the app's Space only. Now a
+  song that changed while Kishuu Music was full screen got its poster on the app's Space only. Now a
   Space switch re-sets the current poster on the new Space (`Event::SpaceChanged` →
   `Action::Reapply`), and the backup is never retaken while macOS's settings still name one of our
   posters on any Space (`Store::system_mentions`, `plan_show`'s `poster_elsewhere`). The exact

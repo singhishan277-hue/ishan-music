@@ -65,7 +65,7 @@ export function Hero({ info }: { info: RepoInfo }) {
         </p>
       </div>
 
-      <div className="hero-demo" role="img" aria-label="Ishan Music playing Night Drive: the lyrics light up word by word while the player switches between the Apple, Vinyl and Nothing styles">
+      <div className="hero-demo" role="img" aria-label="Kishuu Music playing Night Drive: the lyrics light up word by word while the player switches between the Apple, Vinyl and Nothing styles">
         <HeroDemo />
       </div>
     </section>

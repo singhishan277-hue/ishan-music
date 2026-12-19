@@ -1,4 +1,4 @@
-//! Keys that work when no Ishan Music window can take them.
+//! Keys that work when no Kishuu Music window can take them.
 //!
 //! With the main window minimised (or hidden) the app can still be the active one, but a
 //! web page only sees keys while its window is the key window. A local event monitor sees

@@ -13,7 +13,7 @@ export interface PinnedPlaylist {
   itemType: "playlist" | "album";
 }
 
-const STORAGE_KEY = "dot_pinned_playlists";
+const STORAGE_KEY = "kishuu_pinned_playlists";
 /** The sidebar is short; past this, the oldest pin makes room. */
 export const MAX_PINS = 12;
 const listeners = new Set<() => void>();

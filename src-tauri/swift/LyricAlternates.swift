@@ -5,7 +5,7 @@
 // Settings (macOS 26+); nothing leaves the Mac. The song's language comes from NaturalLanguage.
 //
 // Each function takes a JSON request as a C string and returns a JSON reply that the caller
-// frees with dot_alternates_free.
+// frees with kishuu_alternates_free.
 
 import Foundation
 import NaturalLanguage
@@ -23,14 +23,14 @@ private func request(_ input: UnsafePointer<CChar>?) -> [String: Any] {
     return object
 }
 
-@_cdecl("dot_alternates_free")
+@_cdecl("kishuu_alternates_free")
 public func dotAlternatesFree(_ pointer: UnsafeMutablePointer<CChar>?) {
     free(pointer)
 }
 
 /// {"lines": [String]} → {"lines": [String | null]}: each line in Latin letters without accents,
 /// or null where it was Latin already.
-@_cdecl("dot_romanize")
+@_cdecl("kishuu_romanize")
 public func dotRomanize(_ input: UnsafePointer<CChar>?) -> UnsafeMutablePointer<CChar>? {
     let lines = request(input)["lines"] as? [String] ?? []
     let out: [Any] = lines.map { line in
@@ -131,7 +131,7 @@ private final class Box: @unchecked Sendable {
 ///   {"status": "notInstalled", "source", "target"}: the language pair needs downloading in
 ///   System Settings → General → Language & Region → Translation Languages.
 /// Blocks the calling thread until done; call it off the main thread.
-@_cdecl("dot_translate")
+@_cdecl("kishuu_translate")
 public func dotTranslate(_ input: UnsafePointer<CChar>?) -> UnsafeMutablePointer<CChar>? {
     let req = request(input)
     let lines = req["lines"] as? [String] ?? []

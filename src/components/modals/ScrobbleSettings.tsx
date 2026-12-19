@@ -13,7 +13,7 @@ export function ScrobbleSettings() {
       <ListenBrainzRow user={status.listenbrainzUser} />
       {status.pending > 0 && (
         <p className="settings-note">
-          {status.pending === 1 ? "1 listen is" : `${status.pending} listens are`} waiting to be sent. Ishan Music keeps trying.
+          {status.pending === 1 ? "1 listen is" : `${status.pending} listens are`} waiting to be sent. Kishuu Music keeps trying.
         </p>
       )}
     </div>
@@ -59,7 +59,7 @@ function LastFmRow({ available, user }: { available: boolean; user: string | nul
             : user
               ? `Scrobbling as ${user}. ${RULE}`
               : waiting
-                ? "Approve Ishan Music on last.fm in your browser, then come back."
+                ? "Approve Kishuu Music on last.fm in your browser, then come back."
                 : `Send what you listen to to your Last.fm profile. ${RULE}`}
         </span>
       </div>

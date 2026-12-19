@@ -134,7 +134,7 @@ mod tests {
 
     fn fresh_dir(name: &str) -> PathBuf {
         let nanos = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
-        std::env::temp_dir().join(format!("dot-posters-{name}-{}-{nanos}", std::process::id()))
+        std::env::temp_dir().join(format!("kishuu-posters-{name}-{}-{nanos}", std::process::id()))
     }
 
     fn stored(key: &str, text: &str) -> StoredPoster {

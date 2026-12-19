@@ -9,4 +9,4 @@ labels: []
 
 **What's on your mind?**
 
-**Which system do you use?** (macOS, Windows or Linux, and the dot(.)music version from Settings → About)
+**Which system do you use?** (macOS, Windows or Linux, and the Kishuu Music version from Settings → About)

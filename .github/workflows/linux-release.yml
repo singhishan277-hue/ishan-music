@@ -80,16 +80,16 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
           # Last.fm scrobbling is compiled in only when both keys are set.
-          DOT_LASTFM_API_KEY: ${{ secrets.DOT_LASTFM_API_KEY }}
-          DOT_LASTFM_API_SECRET: ${{ secrets.DOT_LASTFM_API_SECRET }}
+          KISHUU_LASTFM_API_KEY: ${{ secrets.DOT_LASTFM_API_KEY }}
+          KISHUU_LASTFM_API_SECRET: ${{ secrets.DOT_LASTFM_API_SECRET }}
         run: npx tauri build
 
       - name: Write latest.json
         env:
           NOTES: ${{ inputs.notes }}
         run: |
-          APPIMAGE="src-tauri/target/release/bundle/appimage/dot-music_${VERSION}_amd64.AppImage"
-          DEB="src-tauri/target/release/bundle/deb/dot-music_${VERSION}_amd64.deb"
+          APPIMAGE="src-tauri/target/release/bundle/appimage/kishuu-music_${VERSION}_amd64.AppImage"
+          DEB="src-tauri/target/release/bundle/deb/kishuu-music_${VERSION}_amd64.deb"
           test -f "$APPIMAGE" && test -f "$APPIMAGE.sig" && test -f "$DEB"
           echo "APPIMAGE=$APPIMAGE" >> "$GITHUB_ENV"
           echo "DEB=$DEB" >> "$GITHUB_ENV"
@@ -111,7 +111,7 @@ jobs:
           NOTES: ${{ inputs.notes }}
         run: |
           gh release create "$TAG" "$APPIMAGE" "$APPIMAGE.sig" "$DEB" --repo "$REPO" --target "$GITHUB_SHA" \
-            --prerelease --latest=false --title "dot(.)music for Linux $VERSION (beta)" --notes "$NOTES"
+            --prerelease --latest=false --title "Kishuu Music for Linux $VERSION (beta)" --notes "$NOTES"
           if ! gh release view linux-latest --repo "$REPO" >/dev/null 2>&1; then
             gh release create linux-latest --repo "$REPO" --target "$GITHUB_SHA" --prerelease --latest=false \
               --title "Linux update channel" \

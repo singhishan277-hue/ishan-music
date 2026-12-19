@@ -157,7 +157,7 @@ export function useScrobbler({ track, playerState, clock, duration }: ScrobblerO
     if (!current.scrobbled && threshold !== null && tracker.heard >= threshold) {
       current.scrobbled = true;
       void invoke("scrobble_listen", { listen: buildListen(track, duration, current.startedAt) }).catch((error) =>
-        console.warn("[Ishan Music] Scrobble failed:", error),
+        console.warn("[Kishuu Music] Scrobble failed:", error),
       );
     }
   });

@@ -16,12 +16,12 @@ the same link everywhere at once as spam. For r/SideProject, lead with the relay
 
 1. I turned my YouTube Music app into a cassette deck, and made my phone the remote (free, Mac & Windows)
 2. My YouTube Music player now has a full cassette deck mode. The reels actually wind as the song plays 📼
-3. Update: dot(.)music 1.3 adds a cassette deck and a phone remote that works on any network
+3. Update: Kishuu Music 1.3 adds a cassette deck and a phone remote that works on any network
 4. (r/SideProject) My phone remote didn't work on my own Wi-Fi, so I rebuilt it on an encrypted relay
 
 ## Body A (r/macapps, r/YoutubeMusic, r/windowsapps)
 
-Hi! I'm the developer of dot(.)music, a free YouTube Music player for Mac and Windows. Version 1.3 has the two
+Hi! I'm the developer of Kishuu Music, a free YouTube Music player for Mac and Windows. Version 1.3 has the two
 things people asked about most:
 
 **📼 Cassette mode**
@@ -47,7 +47,7 @@ Settings → Phone Remote, scan the QR code, and your phone's browser becomes a 
 Also new: import playlists from Spotify, Apple Music or Deezer, and lyrics that fall back to plain text when the
 timing is wrong instead of jumping around.
 
-👉 **Download (free):** https://dot-play-seven.vercel.app
+👉 **Download (free):** https://github.com/singhishan277-hue/ishan-music
 
 Apple Silicon Macs and 64-bit Windows 10/11. I read every comment, so tell me what's broken or what you'd like
 next.
@@ -71,8 +71,8 @@ So I rebuilt it:
 
 The other new thing is a cassette deck mode, the most-loved thing I've built (screenshots in the gallery).
 
-Tauri + Rust + React. Free for Mac and Windows: https://dot-play-seven.vercel.app
-Code: https://github.com/ansh-logics/Dot-Play
+Tauri + Rust + React. Free for Mac and Windows: https://github.com/singhishan277-hue/ishan-music
+Code: https://github.com/singhishan277-hue/ishan-music
 
 Happy to answer anything about the relay or the encryption.
 

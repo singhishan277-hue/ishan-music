@@ -11,7 +11,7 @@ pub(crate) fn start_player_server() -> u16 {
     let listener = match TcpListener::bind("127.0.0.1:0") {
         Ok(l) => l,
         Err(e) => {
-            eprintln!("[Ishan Music] Failed to bind local player server: {}", e);
+            eprintln!("[Kishuu Music] Failed to bind local player server: {}", e);
             return 0;
         }
     };
@@ -19,12 +19,12 @@ pub(crate) fn start_player_server() -> u16 {
     let port = match listener.local_addr() {
         Ok(addr) => addr.port(),
         Err(e) => {
-            eprintln!("[Ishan Music] Failed to get local player server port: {}", e);
+            eprintln!("[Kishuu Music] Failed to get local player server port: {}", e);
             return 0;
         }
     };
 
-    println!("[Ishan Music] Local YouTube player server listening on http://127.0.0.1:{}", port);
+    println!("[Kishuu Music] Local YouTube player server listening on http://127.0.0.1:{}", port);
 
     thread::spawn(move || {
         for stream in listener.incoming() {

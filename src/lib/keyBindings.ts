@@ -123,7 +123,7 @@ export function comboKeys(combo: string, isMac: boolean = IS_MAC): string[] {
 /** The listener's changes: an action's own combo, or null when they took its key away. */
 export type KeyOverrides = Partial<Record<KeyAction, string | null>>;
 
-const STORAGE_KEY = "dot_key_bindings";
+const STORAGE_KEY = "kishuu_key_bindings";
 const listeners = new Set<() => void>();
 
 function read(): KeyOverrides {

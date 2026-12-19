@@ -11,8 +11,8 @@ export interface PlaybackModes {
   autoplay: boolean
 }
 
-const STORAGE_KEY = "dot_playback_modes"
-const VOLUME_KEY = "dot_playback_volume"
+const STORAGE_KEY = "kishuu_playback_modes"
+const VOLUME_KEY = "kishuu_playback_volume"
 
 export const DEFAULT_PLAYBACK_MODES: PlaybackModes = {
   repeat: "off",

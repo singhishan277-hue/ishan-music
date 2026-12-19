@@ -31,8 +31,8 @@ private func hostSeconds(_ ticks: UInt64) -> Double {
 }
 
 /// Now, on the same clock as each hop's time.
-@_cdecl("dot_beat_now")
-public func dot_beat_now() -> Double {
+@_cdecl("kishuu_beat_now")
+public func kishuu_beat_now() -> Double {
     hostSeconds(mach_absolute_time())
 }
 
@@ -138,7 +138,7 @@ private final class BeatTapEngine {
     private let ctx: UnsafeMutableRawPointer?
     private let callback: BeatHopCallback
     private let ring = MonoRing()
-    private let ioQueue = DispatchQueue(label: "dot-music.beat-tap.io", qos: .userInteractive)
+    private let ioQueue = DispatchQueue(label: "kishuu-music.beat-tap.io", qos: .userInteractive)
     private var timer: DispatchSourceTimer?
 
     // The current tap; unknown/nil while detached.
@@ -186,7 +186,7 @@ private final class BeatTapEngine {
 
     deinit { vDSP_DFT_DestroySetup(fft) }
 
-    /// Finds our WebKit audio helper and taps it. 0, or a code from dot_beat_tap_start.
+    /// Finds our WebKit audio helper and taps it. 0, or a code from kishuu_beat_tap_start.
     /// On failure the caller tears down whatever was built (detach).
     /// Our own WebKit audio helpers, as Core Audio sees them now.
     private func ourHelpers() -> [AudioProcess] {
@@ -201,14 +201,14 @@ private final class BeatTapEngine {
         guard let target = ours.first(where: { $0.runningOutput }) ?? ours.first else { return -2 }
         targetPid = target.pid
 
-        let (tap, tapUUID, tapStatus) = createProcessTap(target.object, name: "dot-music beat sync")
+        let (tap, tapUUID, tapStatus) = createProcessTap(target.object, name: "kishuu-music beat sync")
         guard tapStatus == noErr, tap != kAudioObjectUnknown else { return -3 }
         tapID = tap
         let format = tapFormat(tap)
         guard format.isFloat else { return -3 }
         sampleRate = format.sampleRate
 
-        let (device, deviceStatus) = createTapAggregate(tapUUID: tapUUID, name: "dot-music beat sync")
+        let (device, deviceStatus) = createTapAggregate(tapUUID: tapUUID, name: "kishuu-music beat sync")
         guard deviceStatus == noErr, device != kAudioObjectUnknown else { return -4 }
         deviceID = device
 
@@ -226,7 +226,7 @@ private final class BeatTapEngine {
         bands = [(40.0, 120.0), (120.0, 2000.0), (2000.0, 8000.0), (120.0, 250.0)].map { binRange($0.0, $0.1) }
         nextHopEnd = windowSize
         lastWritten = 0
-        lastProgress = dot_beat_now()
+        lastProgress = kishuu_beat_now()
         return 0
     }
 
@@ -270,7 +270,7 @@ private final class BeatTapEngine {
     }
 
     private func tick() {
-        let now = dot_beat_now()
+        let now = kishuu_beat_now()
         if now - lastLatencyRead >= 2 {
             outputLatency = readOutputLatency()
             lastLatencyRead = now
@@ -358,21 +358,21 @@ private final class BeatTapEngine {
 }
 
 /// Whether this Mac can tap a process (macOS 14.2+).
-@_cdecl("dot_beat_tap_supported")
-public func dot_beat_tap_supported() -> Bool {
+@_cdecl("kishuu_beat_tap_supported")
+public func kishuu_beat_tap_supported() -> Bool {
     if #available(macOS 14.2, *) { return true }
     return false
 }
 
 /// The running session (a BeatTapEngine); only touched on `beatQueue`.
 private var running: AnyObject?
-private let beatQueue = DispatchQueue(label: "dot-music.beat-tap.analysis", qos: .userInteractive)
+private let beatQueue = DispatchQueue(label: "kishuu-music.beat-tap.analysis", qos: .userInteractive)
 
 /// Starts tapping our own playback. 0 on success; -1 macOS older than 14.2, -2 no audio process
 /// of ours, -3 tap creation failed, -4 aggregate device or IO block failed, -5 already running.
-/// `cb` is called on the analysis queue once per hop; it must not call dot_beat_tap_stop.
-@_cdecl("dot_beat_tap_start")
-public func dot_beat_tap_start(_ ctx: UnsafeMutableRawPointer?, _ cb: BeatHopCallback) -> Int32 {
+/// `cb` is called on the analysis queue once per hop; it must not call kishuu_beat_tap_stop.
+@_cdecl("kishuu_beat_tap_start")
+public func kishuu_beat_tap_start(_ ctx: UnsafeMutableRawPointer?, _ cb: BeatHopCallback) -> Int32 {
     guard #available(macOS 14.2, *) else { return -1 }
     return beatQueue.sync {
         if running != nil { return -5 }
@@ -389,8 +389,8 @@ public func dot_beat_tap_start(_ ctx: UnsafeMutableRawPointer?, _ cb: BeatHopCal
 }
 
 /// Stops and tears everything down. Does nothing when not running. No callback runs after it returns.
-@_cdecl("dot_beat_tap_stop")
-public func dot_beat_tap_stop() {
+@_cdecl("kishuu_beat_tap_stop")
+public func kishuu_beat_tap_stop() {
     guard #available(macOS 14.2, *) else { return }
     beatQueue.sync {
         (running as? BeatTapEngine)?.shutdown()

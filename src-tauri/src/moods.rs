@@ -243,7 +243,7 @@ async fn browse_public(cookies: &Option<String>, body: &serde_json::Value, what:
     match browse(cookies, body).await {
         Ok(json) => Ok(json),
         Err(error) if cookies.is_some() => {
-            eprintln!("[Ishan Music] {} failed signed in ({}); trying signed out", what, error);
+            eprintln!("[Kishuu Music] {} failed signed in ({}); trying signed out", what, error);
             browse(&None, body).await
         }
         Err(error) => Err(error),
@@ -262,7 +262,7 @@ async fn mood_sections(cookies: &Option<String>, params: &str) -> Result<Vec<Hom
     };
     let mut sections = shelves_of(&browse_public(cookies, &body, "mood page").await?);
     if sections.is_empty() && cookies.is_some() {
-        eprintln!("[Ishan Music] mood page had no playlists signed in; trying signed out");
+        eprintln!("[Kishuu Music] mood page had no playlists signed in; trying signed out");
         sections = shelves_of(&browse(&None, &body).await?);
     }
     if sections.is_empty() {
@@ -328,7 +328,7 @@ pub(crate) async fn get_mood_mix(
         Ok(sections) => sections,
         Err(first) => {
             // The saved params may have stopped working: look the mood up by name in the live list.
-            eprintln!("[Ishan Music] {} mood page: {}; looking it up in the moods list", title, first);
+            eprintln!("[Kishuu Music] {} mood page: {}; looking it up in the moods list", title, first);
             let list = serde_json::json!({ "context": web_remix_context(), "browseId": "FEmusic_moods_and_genres" });
             let live = browse_public(&cookies, &list, "moods list")
                 .await
@@ -342,7 +342,7 @@ pub(crate) async fn get_mood_mix(
             match retried {
                 Ok(sections) => sections,
                 Err(error) => {
-                    eprintln!("[Ishan Music] {} mix failed: {}", title, error);
+                    eprintln!("[Kishuu Music] {} mix failed: {}", title, error);
                     return Err(format!("Could not load this mood from YouTube Music ({}).", error));
                 }
             }
@@ -351,7 +351,7 @@ pub(crate) async fn get_mood_mix(
 
     let ids = pick_playlists(&sections, PLAYLISTS_PER_MIX);
     if ids.is_empty() {
-        eprintln!("[Ishan Music] {} mix failed: {} shelves but no playlists in them", title, sections.len());
+        eprintln!("[Kishuu Music] {} mix failed: {} shelves but no playlists in them", title, sections.len());
         return Err("Could not load this mood from YouTube Music (no playlists).".to_string());
     }
     let fetched = join_all(ids.iter().map(|playlist_id| playlist_tracks(&cookies, playlist_id))).await;
@@ -361,13 +361,13 @@ pub(crate) async fn get_mood_mix(
         match result {
             Ok(tracks) => lists.push(tracks),
             Err(error) => {
-                eprintln!("[Ishan Music] {} mix: playlist {} skipped: {}", title, playlist_id, error);
+                eprintln!("[Kishuu Music] {} mix: playlist {} skipped: {}", title, playlist_id, error);
                 last_error = error;
             }
         }
     }
     if lists.is_empty() {
-        eprintln!("[Ishan Music] {} mix failed: none of its {} playlists loaded", title, ids.len());
+        eprintln!("[Kishuu Music] {} mix failed: none of its {} playlists loaded", title, ids.len());
         return Err(format!("Could not load this mood's playlists ({}).", last_error));
     }
 
@@ -431,7 +431,7 @@ pub(crate) async fn get_for_you_mix(
         .filter(|list| !list.is_empty())
         .collect();
     if lists.is_empty() {
-        eprintln!("[Ishan Music] For you mix failed: no radio loaded for {} seeds", seeds.len());
+        eprintln!("[Kishuu Music] For you mix failed: no radio loaded for {} seeds", seeds.len());
         return Err("Could not load recommendations from YouTube Music.".to_string());
     }
     let seed = hash64(0, &format!("for-you|{}", day));

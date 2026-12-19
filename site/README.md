@@ -1,6 +1,6 @@
-# dot(.)music website
+# Kishuu Music website
 
-The product site for dot(.)music: features, download and GitHub links, and screenshots of the
+The product site for Kishuu Music: features, download and GitHub links, and screenshots of the
 app's real UI.
 It's a standalone Vite + React app next to the Tauri app.
 
@@ -57,7 +57,7 @@ npm run og    # → public/og.png (needs Google Chrome)
 ```
 
 Social sites need absolute image URLs, so the build fills `%SITE_URL%` in `index.html` from
-Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Set `SITE_URL` (e.g. `https://dotmusic.app`) in the
+Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Set `SITE_URL` (e.g. `https://KishuuMusic.app`) in the
 Vercel project to use a custom domain instead.
 
 ## Deploy (Vercel)

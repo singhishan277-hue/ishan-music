@@ -32,13 +32,13 @@ pub fn build() {
   // Matches bundle.macOS.minimumSystemVersion in tauri.conf.json.
   let target = format!("{arch}-apple-macosx13.0");
   let out_dir = PathBuf::from(std::env::var("OUT_DIR").unwrap());
-  let lib = out_dir.join("libdot_alternates.a");
+  let lib = out_dir.join("libkishuu_alternates.a");
   let sdk = xcrun(&["--sdk", "macosx", "--show-sdk-path"]);
 
   let status = Command::new("xcrun")
     .args(["swiftc", "-parse-as-library", "-swift-version", "5", "-O", "-whole-module-optimization"])
     .args(["-target", &target, "-sdk", &sdk])
-    .args(["-emit-library", "-static", "-module-name", "DotAlternates", "-o"])
+    .args(["-emit-library", "-static", "-module-name", "KishuuAlternates", "-o"])
     .arg(&lib)
     .args(sources)
     .status()
@@ -49,7 +49,7 @@ pub fn build() {
   let toolchain_lib = Path::new(&swiftc).parent().unwrap().parent().unwrap().join("lib/swift/macosx");
 
   println!("cargo:rustc-link-search=native={}", out_dir.display());
-  println!("cargo:rustc-link-lib=static=dot_alternates");
+  println!("cargo:rustc-link-lib=static=kishuu_alternates");
   println!("cargo:rustc-link-search=native={}", toolchain_lib.display());
   println!("cargo:rustc-link-search=native=/usr/lib/swift");
   println!("cargo:rustc-link-search=native={sdk}/usr/lib/swift");

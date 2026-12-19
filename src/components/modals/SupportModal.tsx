@@ -31,21 +31,21 @@ const SUPPORT_LINKS: SupportLink[] = [
     tone: "discord",
   },
   {
-    href: "https://github.com/sponsors/ansh-logics",
+    href: "https://github.com/singhishan277-hue",
     title: "Sponsor",
     detail: "Monthly or one-time, on GitHub",
     icon: Heart,
     tone: "sponsor",
   },
   {
-    href: "https://www.thankyouverymuch.co/anshbhatt",
+    href: "https://github.com/singhishan277-hue",
     title: "Leave a tip",
     detail: "UPI or card, any amount",
     icon: Coffee,
     tone: "tip",
   },
   {
-    href: "https://github.com/ansh-logics/Dot-Play/issues",
+    href: "https://github.com/singhishan277-hue/ishan-music/issues",
     title: "Report a bug",
     detail: "Opens an issue on GitHub",
     icon: Bug,
@@ -81,7 +81,7 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
         <span className="settings-section-title">HELP & COMMUNITY</span>
         <div className="support-card">
           <p className="support-desc">
-            Ishan Music is free and made by one person. The Discord is where updates, beta builds and
+            Kishuu Music is free and made by one person. The Discord is where updates, beta builds and
             feature requests happen. If it's useful to you, sponsoring keeps it going.
           </p>
           <div className="support-grid">

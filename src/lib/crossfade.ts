@@ -31,7 +31,7 @@ export const MIN_CROSSFADE_TRACK_S = 30;
 /** How often the volumes are stepped (the player only takes whole numbers 0–100). */
 export const FADE_STEP_MS = 50;
 
-const STORAGE_KEY = "dot_crossfade_s";
+const STORAGE_KEY = "kishuu_crossfade_s";
 
 export function normalizeCrossfade(value: unknown): CrossfadeSeconds {
   const n = Number(value);

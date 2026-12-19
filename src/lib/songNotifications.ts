@@ -8,7 +8,7 @@ import { isTauriEnvironment, type SearchResult } from "./search";
  * Off until the listener turns it on in Settings.
  */
 
-const STORAGE_KEY = "dot_song_notifications";
+const STORAGE_KEY = "kishuu_song_notifications";
 const listeners = new Set<() => void>();
 
 function readEnabled(): boolean {

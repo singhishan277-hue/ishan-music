@@ -59,10 +59,10 @@ export function BuiltLight() {
   );
 }
 
-const XATTR = "xattr -dr com.apple.quarantine /Applications/Ishan Music.app";
+const XATTR = "xattr -dr com.apple.quarantine /Applications/Kishuu Music.app";
 /** The one-line installer (site/public/install.sh), served from this site. */
-const INSTALL_COMMAND = `curl -fsSL ${typeof location !== "undefined" ? location.origin : "https://dot-music.anshbhatt.space"}/install.sh | sh`;
-const INSTALL_SOURCE = "https://github.com/ansh-logics/Dot-Play/blob/main/site/public/install.sh";
+const INSTALL_COMMAND = `curl -fsSL ${typeof location !== "undefined" ? location.origin : "https://github.com/singhishan277-hue/ishan-music"}/install.sh | sh`;
+const INSTALL_SOURCE = "https://github.com/singhishan277-hue/ishan-music/blob/main/site/public/install.sh";
 
 function CopyCommand({ command = XATTR }: { command?: string }) {
   const [copied, setCopied] = useState(false);
@@ -104,7 +104,7 @@ function macSteps(info: RepoInfo) {
         </>
       ),
     },
-    { icon: <FolderInput size={22} />, title: "Drag to Applications", body: <>Open the .dmg and drag Ishan Music into Applications.</> },
+    { icon: <FolderInput size={22} />, title: "Drag to Applications", body: <>Open the .dmg and drag Kishuu Music into Applications.</> },
     {
       icon: <ShieldCheck size={22} />,
       title: "Allow it once",
@@ -135,7 +135,7 @@ function windowsSteps(info: RepoInfo) {
     {
       icon: <FolderInput size={22} />,
       title: "Run the installer",
-      body: <>Open the downloaded file. It installs Ishan Music for you and adds it to the Start menu. Updates install themselves after that.</>,
+      body: <>Open the downloaded file. It installs Kishuu Music for you and adds it to the Start menu. Updates install themselves after that.</>,
     },
     {
       icon: <ShieldCheck size={22} />,
@@ -225,10 +225,10 @@ export function Install({ info }: { info: RepoInfo }) {
 /** Also the source of the FAQ structured data (src/prerender.tsx). */
 export const FAQ = [
   {
-    q: "What is Ishan Music?",
+    q: "What is Kishuu Music?",
     a: "A free, open-source desktop app for YouTube Music on Mac and Windows. It plays your YouTube Music library in its own window, with word-synced lyrics, four player styles, a phone remote and Listen Together rooms.",
   },
-  { q: "Is it free?", a: "Yes. Ishan Music is free, and the code is on GitHub." },
+  { q: "Is it free?", a: "Yes. Kishuu Music is free, and the code is on GitHub." },
   { q: "Do I need a YouTube Music account?", a: "You sign in with your own YouTube Music account inside the app, so your library, playlists and history come with you." },
   {
     q: "Why does macOS warn me when I open it?",
@@ -252,7 +252,7 @@ export const FAQ = [
   },
   {
     q: "How does Listen Together work?",
-    a: "Choose Listen Together in the sidebar, start a room and send the invite link. Friends paste it into their own Ishan Music and join, up to 15 people. No audio is sent between you: each app plays the song itself, and a small relay only passes along what is playing and where, so everyone hears the same moment. The host controls playback and can let others control it too.",
+    a: "Choose Listen Together in the sidebar, start a room and send the invite link. Friends paste it into their own Kishuu Music and join, up to 15 people. No audio is sent between you: each app plays the song itself, and a small relay only passes along what is playing and where, so everyone hears the same moment. The host controls playback and can let others control it too.",
   },
   {
     q: "How does the Phone Remote work?",
@@ -262,7 +262,7 @@ export const FAQ = [
     q: "Where can I import playlists from?",
     a: "Paste a public playlist or album link from Spotify, Apple Music, Deezer or YouTube, or a plain list of songs, in Library → Import Playlist. Each song is matched on YouTube Music and the playlist is kept on your computer. Spotify shares the first 100 songs of a playlist.",
   },
-  { q: "Is there a Linux version?", a: "Not yet. Ishan Music runs on Mac and Windows today." },
+  { q: "Is there a Linux version?", a: "Not yet. Kishuu Music runs on Mac and Windows today." },
   { q: "Found a bug or have an idea?", a: "Open an issue on GitHub, or tell us on the Discord (the link is in the Community section). Feedback is very welcome." },
 ];
 
@@ -325,7 +325,7 @@ export function Footer() {
         ))}
       </nav>
       <p className="footer-note">
-        Built by Ansh Bhatt · Not affiliated with YouTube or Google · Song titles and cover art belong to their artists and labels.
+        Built by Ishan Singh · Not affiliated with YouTube or Google · Song titles and cover art belong to their artists and labels.
       </p>
     </footer>
   );

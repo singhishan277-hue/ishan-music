@@ -319,7 +319,7 @@ export function useListenTogether(options: { showToast: (message: string) => voi
         if (fresh.length > 0) clientRef.current?.send({ t: "queueAdd", tracks: fresh.map(toTrack) });
       })
       .catch((err) => {
-        console.warn("[Ishan Music] Listen Together suggestions failed:", err);
+        console.warn("[Kishuu Music] Listen Together suggestions failed:", err);
       });
   }, [state, role, status]);
 

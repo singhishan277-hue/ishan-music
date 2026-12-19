@@ -994,50 +994,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dot-music"
-version = "1.8.4"
-dependencies = [
- "aes-gcm",
- "base64 0.22.1",
- "block2",
- "futures-util",
- "getrandom 0.3.4",
- "gtk",
- "hkdf",
- "keyring",
- "log",
- "md-5",
- "objc2",
- "objc2-app-kit",
- "objc2-core-foundation",
- "objc2-foundation",
- "objc2-media-player",
- "objc2-web-kit",
- "portpicker",
- "qrcode",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "souvlaki",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-localhost",
- "tauri-plugin-log",
- "tauri-plugin-notification",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "tauri-plugin-window-state",
- "tokio",
- "tokio-tungstenite",
- "windows",
- "zbus 5.19.0",
-]
-
-[[package]]
 name = "dpi"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2365,6 +2321,50 @@ dependencies = [
  "security-framework 2.11.1",
  "security-framework 3.7.0",
  "zeroize",
+]
+
+[[package]]
+name = "kishuu-music"
+version = "1.8.5"
+dependencies = [
+ "aes-gcm",
+ "base64 0.22.1",
+ "block2",
+ "futures-util",
+ "getrandom 0.3.4",
+ "gtk",
+ "hkdf",
+ "keyring",
+ "log",
+ "md-5",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "objc2-media-player",
+ "objc2-web-kit",
+ "portpicker",
+ "qrcode",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "souvlaki",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-localhost",
+ "tauri-plugin-log",
+ "tauri-plugin-notification",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "tauri-plugin-window-state",
+ "tokio",
+ "tokio-tungstenite",
+ "windows",
+ "zbus 5.19.0",
 ]
 
 [[package]]

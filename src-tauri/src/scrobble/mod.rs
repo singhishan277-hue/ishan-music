@@ -20,13 +20,13 @@ const STATUS_EVENT: &str = "scrobble-status-changed";
 const QUEUE_MAX: usize = 1000;
 /// How often the queue is retried while something is waiting.
 const RETRY_EVERY: Duration = Duration::from_secs(5 * 60);
-/// How long sign-in waits for the listener to approve Ishan Music on last.fm.
+/// How long sign-in waits for the listener to approve Kishuu Music on last.fm.
 const AUTH_WAIT: Duration = Duration::from_secs(180);
 const AUTH_POLL: Duration = Duration::from_secs(3);
 
 static CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
     reqwest::Client::builder()
-        .user_agent(concat!("IshanMusic/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("KishuuMusic/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(Duration::from_secs(5))
         .timeout(Duration::from_secs(15))
         .build()
@@ -252,7 +252,7 @@ fn open_in_browser(url: &str) -> Result<(), String> {
 
 static AUTH_TOKEN: Mutex<Option<String>> = Mutex::new(None);
 
-/// Opens last.fm in the browser to approve Ishan Music, then waits (up to 3 minutes) for the
+/// Opens last.fm in the browser to approve Kishuu Music, then waits (up to 3 minutes) for the
 /// approval. Returns the Last.fm user name.
 #[tauri::command]
 pub(crate) async fn lastfm_connect(app: AppHandle) -> Result<String, String> {

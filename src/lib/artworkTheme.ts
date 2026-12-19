@@ -6,8 +6,8 @@ import type { ArtworkPalette } from "./useArtworkPalette";
 /** Supported theme modes: dynamic palette from album artwork or fixed default styling. */
 export type ThemeMode = "artwork" | "fixed";
 
-const THEME_MODE_KEY = "dot_theme_mode_v1";
-const MESH_BACKDROP_KEY = "dot_theme_mesh_v1";
+const THEME_MODE_KEY = "kishuu_theme_mode_v1";
+const MESH_BACKDROP_KEY = "kishuu_theme_mesh_v1";
 
 function normalizeThemeMode(value: unknown): ThemeMode {
   return value === "fixed" ? "fixed" : "artwork";

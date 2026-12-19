@@ -17,7 +17,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
-        "https://github.com/ansh-logics/Dot-Play/releases/download/linux-latest/latest.json"
+        "https://github.com/singhishan277-hue/ishan-music/releases/download/linux-latest/latest.json"
       ]
     }
   }

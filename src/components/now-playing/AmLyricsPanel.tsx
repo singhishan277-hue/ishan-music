@@ -12,7 +12,7 @@ import { lyricsToTtml } from "./lyricsTtml";
 /**
  * Now Playing's lyrics column, drawn by am-lyrics (github.com/uimaxbai/am-lyrics, MPL-2.0),
  * the Apple-Music-style component BitChord uses: spring-driven line motion, word wipe,
- * duets and backing vocals. Ishan Music still finds the lyrics; am-lyrics only shows them, from
+ * duets and backing vocals. Kishuu Music still finds the lyrics; am-lyrics only shows them, from
  * the TTML handed to it (lyricsTtml.ts), so it never fetches anything itself. Romanization
  * and translation come from the Mac itself (lyricAlternates.ts) and ride along in that TTML.
  */
@@ -32,7 +32,7 @@ interface AmLyricsPanelProps {
   trackKey?: string;
   /** The timing nudge and "show as text" switch (Now Playing has them; immersive doesn't). */
   tools?: boolean;
-  /** Extra rules for am-lyrics' shadow root, after Ishan Music's own (sizes, spacing). */
+  /** Extra rules for am-lyrics' shadow root, after Kishuu Music's own (sizes, spacing). */
   shadowCss?: string;
   /** Font for the lines; the app's heading font when not given. */
   fontFamily?: string;
@@ -45,14 +45,14 @@ interface AmLyricsPanelProps {
 /**
  * Inside am-lyrics' shadow root:
  * - its toolbar (romanise, translate, download) goes: translation would use Google's
- *   unofficial endpoint, and Ishan Music picks the lyrics itself;
+ *   unofficial endpoint, and Kishuu Music picks the lyrics itself;
  * - its footer stays in the layout but unseen (it measures its scroll range to the footer;
  *   removing it stops the lyrics following the song);
  * - the lines around the current one are dimmed further than am-lyrics does (0.8 down to
  *   0.5, then 0.4, 0.32 and 0.26 for the rest): without its blur, the next line in a light
  *   colour (Vinyl's cream) read as bright as the one being sung;
  * - a caption keeps its line break (romanized line above the translated one);
- * - sizes follow Ishan Music's lyrics column, with the current line about a third down.
+ * - sizes follow Kishuu Music's lyrics column, with the current line about a third down.
  */
 const SHADOW_CSS = `
 .lyrics-header { display: none !important; }

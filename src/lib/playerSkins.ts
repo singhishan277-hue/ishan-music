@@ -16,7 +16,7 @@ export const PLAYER_SKINS: PlayerSkin[] = [
   { id: "vinyl", label: "Vinyl" },
 ]
 
-const STORAGE_KEY = "dot_player_skin"
+const STORAGE_KEY = "kishuu_player_skin"
 export const DEFAULT_SKIN: PlayerSkinId = "apple"
 
 const isSelectable = (id: unknown): id is PlayerSkinId =>

@@ -353,7 +353,7 @@ export function CassetteDeck(props: CassetteDeckProps) {
     <div ref={rootRef} className={`deck ${isPlaying ? "is-playing" : ""} ${ghost ? "is-holding" : ""}`}>
       <div className="deck-module">
         <div className="deck-top">
-          <span className="deck-brand">Ishan</span>
+          <span className="deck-brand">Kishuu</span>
           <span className="deck-model">Stereo Cassette Deck</span>
           <span className="deck-tapetype" aria-hidden="true">
             <span className="is-lit">Normal</span>

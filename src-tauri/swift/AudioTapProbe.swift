@@ -1,8 +1,8 @@
-// Spike: can dot-music hear its own YouTube playback through a Core Audio process tap
+// Spike: can kishuu-music hear its own YouTube playback through a Core Audio process tap
 // (macOS 14.2+) and find beats in it? For src/audio_probe.rs.
 //
-// dot_audio_tap_probe(seconds) finds the WebKit process playing our audio, taps it for
-// `seconds`, and returns a JSON report (freed with dot_alternates_free). Samples stay in memory
+// kishuu_audio_tap_probe(seconds) finds the WebKit process playing our audio, taps it for
+// `seconds`, and returns a JSON report (freed with kishuu_alternates_free). Samples stay in memory
 // for the analysis and are dropped afterwards: nothing is written to disk or sent anywhere.
 // Every failure is reported as a field; nothing here force-unwraps.
 
@@ -102,8 +102,8 @@ private final class CaptureBuffer {
     }
 }
 
-@_cdecl("dot_audio_tap_probe")
-public func dot_audio_tap_probe(_ seconds: Int32) -> UnsafeMutablePointer<CChar>? {
+@_cdecl("kishuu_audio_tap_probe")
+public func kishuu_audio_tap_probe(_ seconds: Int32) -> UnsafeMutablePointer<CChar>? {
     let duration = min(max(Int(seconds), 3), 30)
     var report: [String: Any] = [
         "ok": false,
@@ -173,13 +173,13 @@ private func runProbe(seconds: Int, report: inout [String: Any], notes: inout [S
         report["targetReason"] = "fallback: a com.apple.WebKit.GPU process running output (could belong to another app)"
         notes.append("Fell back to a WebKit GPU process that may belong to another app (e.g. Safari).")
     } else {
-        notes.append("No audio process belongs to dot-music. Play a song and run again.")
+        notes.append("No audio process belongs to kishuu-music. Play a song and run again.")
         return
     }
     report["target"] = target.json
 
     // 2. Tap and private aggregate device.
-    let (tapID, tapUUID, tapStatus) = createProcessTap(target.object, name: "dot-music beat probe")
+    let (tapID, tapUUID, tapStatus) = createProcessTap(target.object, name: "kishuu-music beat probe")
     record("createProcessTap", tapStatus)
     guard tapStatus == noErr, tapID != kAudioObjectUnknown else {
         notes.append("AudioHardwareCreateProcessTap failed (\(tapStatus)).")
@@ -198,7 +198,7 @@ private func runProbe(seconds: Int, report: inout [String: Any], notes: inout [S
     }
     if !isFloat { notes.append("Tap format is not float32; samples were not read.") }
 
-    let (deviceID, aggregateStatus) = createTapAggregate(tapUUID: tapUUID, name: "dot-music beat probe")
+    let (deviceID, aggregateStatus) = createTapAggregate(tapUUID: tapUUID, name: "kishuu-music beat probe")
     record("createAggregateDevice", aggregateStatus)
     guard aggregateStatus == noErr, deviceID != kAudioObjectUnknown else {
         notes.append("AudioHardwareCreateAggregateDevice failed (\(aggregateStatus)).")
@@ -207,7 +207,7 @@ private func runProbe(seconds: Int, report: inout [String: Any], notes: inout [S
     defer { record("destroyAggregateDevice", AudioHardwareDestroyAggregateDevice(deviceID)) }
 
     let buffer = CaptureBuffer(capacity: Int(sampleRate) * (seconds + 2))
-    let queue = DispatchQueue(label: "dot-music.beat-probe")
+    let queue = DispatchQueue(label: "kishuu-music.beat-probe")
     var procID: AudioDeviceIOProcID?
     let procStatus = AudioDeviceCreateIOProcIDWithBlock(&procID, deviceID, queue) { now, input, _, _, _ in
         buffer.append(input, hostTime: now.pointee.mHostTime, isFloat: isFloat)
@@ -280,7 +280,7 @@ private func runProbe(seconds: Int, report: inout [String: Any], notes: inout [S
     }
     if silent {
         report["likelyPermissionDenied"] = true
-        notes.append("The capture is silent. Most likely macOS denied System Audio Recording (taps then deliver zeros); allow dot-music in System Settings > Privacy & Security > Screen & System Audio Recording > System Audio Recording Only, and run again.")
+        notes.append("The capture is silent. Most likely macOS denied System Audio Recording (taps then deliver zeros); allow kishuu-music in System Settings > Privacy & Security > Screen & System Audio Recording > System Audio Recording Only, and run again.")
         notes.append("A silent capture can also mean nothing was playing, or the song was paused or muted.")
     }
 

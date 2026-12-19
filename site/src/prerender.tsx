@@ -18,8 +18,8 @@ import type { Guide, GuideFaq } from "./lib/guideTypes";
 import { GuidePage } from "./pages/GuidePage";
 import { FAQ } from "./sections/Rest";
 
-const NAME = "Ishan Music";
-const AUTHOR = { "@type": "Person", name: "Ansh Bhatt", url: "https://github.com/ansh-logics" };
+const NAME = "Kishuu Music";
+const AUTHOR = { "@type": "Person", name: "Ishan Singh", url: "https://github.com/singhishan277-hue" };
 const FEATURES = [
   "Word-synced lyrics",
   "Kinetic lyrics that move on the beat",
@@ -65,13 +65,13 @@ const faqPage = (url: string, items: readonly GuideFaq[]) => ({
   mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
 });
 
-const website = { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: NAME, alternateName: ["ishan music", "Ishan Music"], inLanguage: "en" };
+const website = { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: NAME, alternateName: ["kishuu music", "Kishuu Music"], inLanguage: "en" };
 
 const software = {
   "@type": "SoftwareApplication",
   "@id": `${origin}/#app`,
   name: NAME,
-  alternateName: ["ishan music", "Ishan Music", "Dot-Play"],
+  alternateName: ["kishuu music", "Kishuu Music"],
   description: homeDescription,
   url: `${origin}/`,
   applicationCategory: "MultimediaApplication",
@@ -144,7 +144,7 @@ function guideDocument(guide: Guide): string {
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="Ansh Bhatt" />
+    <meta name="author" content="Ishan Singh" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="${url}" />
@@ -198,7 +198,7 @@ writeFileSync(
 
 > ${homeDescription}
 
-${NAME} (also written "ishan music") is a free, open-source desktop app for YouTube Music, for Mac (Apple silicon and Intel, macOS 13 or later) and Windows 10 or 11. You sign in with your own YouTube Music account. It is an independent project by Ansh Bhatt and is not affiliated with YouTube or Google.
+${NAME} (also written "kishuu music") is a free, open-source desktop app for YouTube Music, for Mac (Apple silicon and Intel, macOS 13 or later) and Windows 10 or 11. You sign in with your own YouTube Music account. It is an independent project by Ishan Singh and is not affiliated with YouTube or Google.
 
 ## Features
 

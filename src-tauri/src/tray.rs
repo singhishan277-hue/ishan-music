@@ -52,8 +52,8 @@ pub fn init(app: &AppHandle, app_url: Option<tauri::Url>) -> tauri::Result<()> {
     let next = MenuItem::with_id(app, "next", "Next", true, None::<&str>)?;
     let previous = MenuItem::with_id(app, "previous", "Previous", true, None::<&str>)?;
     let immersive = MenuItem::with_id(app, "immersive", "Immersive Mode", true, None::<&str>)?;
-    let show = MenuItem::with_id(app, "show", "Show Ishan Music", true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, "quit", "Quit Ishan Music", true, Some("CmdOrCtrl+Q"))?;
+    let show = MenuItem::with_id(app, "show", "Show Kishuu Music", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "Quit Kishuu Music", true, Some("CmdOrCtrl+Q"))?;
     let menu = Menu::with_items(
         app,
         &[
@@ -81,7 +81,7 @@ pub fn init(app: &AppHandle, app_url: Option<tauri::Url>) -> tauri::Result<()> {
     TrayIconBuilder::with_id("main")
         .icon(icon)
         .icon_as_template(true)
-        .tooltip("Ishan Music")
+        .tooltip("Kishuu Music")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {
@@ -170,7 +170,7 @@ fn build_popover(app: &AppHandle) -> tauri::Result<WebviewWindow> {
             .initialization_script("window.__TRAY_BLUR__ = true;");
     }
     let window = crate::same_webview_flags(builder)
-        .title("Ishan Music")
+        .title("Kishuu Music")
         .inner_size(POPOVER_WIDTH, POPOVER_HEIGHT)
         .resizable(false)
         .decorations(false)
@@ -362,7 +362,7 @@ pub fn hide_tray_popover(app: AppHandle) {
 /// The popover as a non-activating panel, so it opens over full-screen apps.
 ///
 /// A plain window only appears in another app's full-screen Space when it is marked
-/// full-screen auxiliary, and focusing it would activate Ishan Music, which makes macOS
+/// full-screen auxiliary, and focusing it would activate Kishuu Music, which makes macOS
 /// switch to the app's own Space. A non-activating `NSPanel` can take keyboard focus
 /// without activating the app (like Spotlight), so neither happens.
 #[cfg(target_os = "macos")]
@@ -385,7 +385,7 @@ mod panel {
         // keyboard shortcuts and to notice clicks elsewhere (losing focus hides it).
         #[unsafe(super(NSPanel, NSWindow, NSResponder, NSObject))]
         #[thread_kind = MainThreadOnly]
-        #[name = "IshanMusicTrayPanel"]
+        #[name = "KishuuMusicTrayPanel"]
         struct TrayPanel;
 
         impl TrayPanel {

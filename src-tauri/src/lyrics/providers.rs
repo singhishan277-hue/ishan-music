@@ -16,7 +16,7 @@ const REQUEST_TIMEOUT: Duration = Duration::from_millis(if cfg!(windows) { 12_00
 /// reused.
 static LYRICS_CLIENT: LazyLock<Result<reqwest::Client, String>> = LazyLock::new(|| {
     let builder = reqwest::Client::builder()
-        .user_agent(concat!("DotMusic/", env!("CARGO_PKG_VERSION"), " (https://github.com/dot-music)"))
+        .user_agent(concat!("KishuuMusic/", env!("CARGO_PKG_VERSION"), " (https://github.com/kishuu-music)"))
         .timeout(REQUEST_TIMEOUT);
     // On Windows only YouTube Music answered through the system TLS; rustls behaves the same
     // on every system.

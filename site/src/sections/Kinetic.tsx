@@ -25,7 +25,7 @@ const STYLES = [
 const POINTS = [
   {
     title: "On the real beat",
-    text: "Ishan Music listens to its own audio on your Mac and finds the beat, so the words hit when the drums do. Nothing else is captured.",
+    text: "Kishuu Music listens to its own audio on your Mac and finds the beat, so the words hit when the drums do. Nothing else is captured.",
   },
   {
     title: "A mood for every song",

@@ -6,7 +6,7 @@
 /** Speeds offered. YouTube's player accepts 0.25–2; below 0.5 music is rarely useful. */
 export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] as const;
 
-const RATE_KEY = "dot_playback_rate";
+const RATE_KEY = "kishuu_playback_rate";
 
 /** The nearest offered speed, so a stored or remote value can't set something odd. */
 export function normalizeRate(value: unknown): number {

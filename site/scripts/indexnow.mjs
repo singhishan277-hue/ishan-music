@@ -4,7 +4,7 @@
 //
 // The key is public by design: IndexNow checks that the same key is served from the site
 // (site/public/<key>.txt), which proves the request comes from the site's owner.
-const SITE = "https://dot-music.anshbhatt.space";
+const SITE = "https://github.com/singhishan277-hue/ishan-music";
 const KEY = "e57147b92c64060c30ffad9927f57e35";
 const KEY_URL = `${SITE}/${KEY}.txt`;
 const dryRun = process.argv.includes("--dry-run");

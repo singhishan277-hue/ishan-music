@@ -18,7 +18,7 @@ async function boot() {
   pretendTauri();
   const cover = await loadCover();
   seedAppStorage(cover);
-  localStorage.setItem("dot_player_skin", SKIN);
+  localStorage.setItem("kishuu_player_skin", SKIN);
   await import("@app/index.css");
   await import("@app/App.css");
   const { NowPlaying } = await import("@app/components/now-playing/NowPlaying");

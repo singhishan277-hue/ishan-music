@@ -8,7 +8,7 @@ import { isTauriEnvironment } from "./search";
  * key; this only stores the choice and tells the backend.
  */
 
-const KEY = "dot_pause_for_other_audio_v1";
+const KEY = "kishuu_pause_for_other_audio_v1";
 
 function load(): boolean {
   try {

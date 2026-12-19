@@ -152,7 +152,7 @@ mod tests {
 
     fn fresh(name: &str) -> Store {
         let nanos = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
-        let root = std::env::temp_dir().join(format!("dot-wallpaper-{name}-{}-{nanos}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("kishuu-wallpaper-{name}-{}-{nanos}", std::process::id()));
         let store = Store { system_dir: root.join("system"), backup_dir: root.join("backup") };
         fs::create_dir_all(&store.system_dir).unwrap();
         store

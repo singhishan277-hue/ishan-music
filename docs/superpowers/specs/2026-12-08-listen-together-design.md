@@ -5,7 +5,7 @@ Date: 2026-12-08 · Status: draft for review
 ## Intent
 
 A party room where up to 15 people listen to the same song at the same moment, each in their
-own copy of dot(.)music. Nobody streams audio: every member already plays YouTube Music
+own copy of Kishuu Music. Nobody streams audio: every member already plays YouTube Music
 through the app, so the room only carries small events (which song, where in it, playing or
 paused, who changed it). Each app plays the song itself and keeps itself in step.
 
@@ -35,7 +35,7 @@ ride works, without anyone screen-sharing or sending audio.
 - Anyone without permission being able to change what the room hears.
 - Touching a member's volume, or losing their own queue when they leave.
 
-## Decisions made with Ansh
+## Decisions made with Kishuu
 
 - **Control:** only the host controls playback, the queue and the song. The host can **grant
   control** to any member and take it back. A granted member can do everything the host can
@@ -59,7 +59,7 @@ ride works, without anyone screen-sharing or sending audio.
 | Approach | Trade-off | Outcome |
 |---|---|---|
 | **A. `Party` Durable Object in `relay/` (TypeScript)** | Free at this scale, edge-located, one instance per room gives ordering for free, reuses relay patterns. Not Go. | **Chosen** |
-| B. Production Go server (Fly.io / VPS) | Ansh owns it in Go; but a second backend, a few $/month, one region (more delay for far friends), restarts drop every room. | Rejected |
+| B. Production Go server (Fly.io / VPS) | Kishuu owns it in Go; but a second backend, a few $/month, one region (more delay for far friends), restarts drop every room. | Rejected |
 | C. Peer-to-peer WebRTC, host app as hub | Still needs a signalling server, fails behind some NATs, handing over the host is very hard because the hub leaves. | Dropped |
 
 ## How it works
@@ -82,7 +82,7 @@ Because of this, nobody is "the reference player" — not even the host. If the 
 player buffers, the host's app catches up like everyone else. A member's ad or slow load
 never pauses the room.
 
-This is Ansh's delay-compensation idea made exact:
+This is Kishuu's delay-compensation idea made exact:
 - **Pause:** the anchor says "paused at 90.000 s". Everyone seeks to 90.000 and pauses. Delay
   doesn't matter.
 - **Play / seek:** the anchor says "at 90.000 s as of server time T". A member whose message
@@ -231,12 +231,12 @@ activity note for the latest change; the locked-controls note for listeners.
 
 **Invite link:** `https://dot-music-remote.anshbhatt140.workers.dev/party/<roomId>` — the same
 deployed Worker as Phone Remote (`BUILT_IN_RELAY` in `src-tauri/src/remote.rs`, overridable
-with `DOT_REMOTE_RELAY`). The frontend reads that address the same way. `/party/<id>` with
+with `KISHUU_REMOTE_RELAY`). The frontend reads that address the same way. `/party/<id>` with
 `Upgrade: websocket` goes to the `Party` object; without it, the Worker serves the small
 landing page before the SPA fallback. `wrangler.jsonc` needs a `v2` migration adding `Party`.
-Check the Tauri CSP `connect-src` allows `wss://` to that host. Deploying is Ansh's step
+Check the Tauri CSP `connect-src` allows `wss://` to that host. Deploying is Kishuu's step
 (`npm run deploy` in `relay/`). Opening it in a browser shows a small page
-telling the person to paste it into dot(.)music → Listen Together → Join.
+telling the person to paste it into Kishuu Music → Listen Together → Join.
 
 **Display name:** asked once when starting or joining a room, remembered locally.
 
@@ -267,7 +267,7 @@ telling the person to paste it into dot(.)music → Listen Together → Join.
 - Test plan: unit tests for clock sync, timeline and permission checks; an end-to-end script
   in `relay/test/` like the existing `e2e.mjs` with several fake members.
 
-## New concepts for Ansh to learn
+## New concepts for Kishuu to learn
 
 Beyond rooms, joining and broadcasting from the Go server:
 

@@ -1,6 +1,6 @@
 /* App styles, split by area. Order matters: later files win ties in the cascade. */
 @import "./styles/base.css";
-@import "./styles/ishan-intro.css";
+@import "./styles/kishuu-intro.css";
 @import "./styles/glass.css";
 @import "./styles/artwork-theme.css";
 @import "./styles/layout.css";

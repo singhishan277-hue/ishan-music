@@ -10,7 +10,7 @@ export function RejoinPrompt({ onRejoin, onDismiss }: { onRejoin: () => void; on
       icon={<Users size={18} strokeWidth={2} className="modal-title-icon" />}
       onClose={onDismiss}
     >
-      <p className="settings-desc">You were in a room when Ishan Music closed.</p>
+      <p className="settings-desc">You were in a room when Kishuu Music closed.</p>
       <div className="lt-field">
         <button type="button" className="settings-action-btn" onClick={onRejoin}>
           Rejoin

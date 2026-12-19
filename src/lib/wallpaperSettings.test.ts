@@ -51,12 +51,12 @@ describe("wallpaper settings", () => {
     settings.setWallpaperLockScreen(false);
     settings.setWallpaperDesktop(true);
 
-    expect(map.get("dot_wallpaper_lock_v1")).toBe("0");
-    expect(map.get("dot_wallpaper_desktop_v1")).toBe("1");
+    expect(map.get("kishuu_wallpaper_lock_v1")).toBe("0");
+    expect(map.get("kishuu_wallpaper_desktop_v1")).toBe("1");
   });
 
   it("load what was saved", async () => {
-    vi.stubGlobal("localStorage", fakeStorage({ dot_wallpaper_lock_v1: "0", dot_wallpaper_desktop_v1: "1" }).storage);
+    vi.stubGlobal("localStorage", fakeStorage({ kishuu_wallpaper_lock_v1: "0", kishuu_wallpaper_desktop_v1: "1" }).storage);
     const { getWallpaperSettings } = await freshModule();
     expect(getWallpaperSettings()).toEqual({ lockScreen: false, desktop: true });
   });

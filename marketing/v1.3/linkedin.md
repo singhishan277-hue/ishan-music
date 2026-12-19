@@ -8,7 +8,7 @@ Put the link in the **first comment**; LinkedIn shows posts with outside links t
 
 My router broke my favourite feature. So I rebuilt it to work on any network.
 
-I've been building dot(.)music, a free YouTube Music player for Mac and Windows. Two things shipped this week:
+I've been building Kishuu Music, a free YouTube Music player for Mac and Windows. Two things shipped this week:
 
 📼 **A cassette deck mode.** The whole player becomes a hi-fi tape deck. Your album art goes on the tape label,
 the reels wind as the song plays, the piano keys latch, and lyrics glow on an amber screen. People who tried it
@@ -38,5 +38,5 @@ What would you want to control from your phone next? 👇
 
 ## First comment
 
-Try it (free, Mac and Windows): https://dot-play-seven.vercel.app
-Code: https://github.com/ansh-logics/Dot-Play
+Try it (free, Mac and Windows): https://github.com/singhishan277-hue/ishan-music
+Code: https://github.com/singhishan277-hue/ishan-music

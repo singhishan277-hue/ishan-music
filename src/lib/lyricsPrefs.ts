@@ -6,7 +6,7 @@
  * choices and tells the lyrics hooks when they change.
  */
 
-/** The provider order Ishan Music uses when the backend hasn't been asked yet, or failed. */
+/** The provider order Kishuu Music uses when the backend hasn't been asked yet, or failed. */
 export const DEFAULT_PROVIDERS: string[] = [
   "SimpMusic",
   "BiniLyrics",
@@ -18,8 +18,8 @@ export const DEFAULT_PROVIDERS: string[] = [
   "YouTube Music",
 ];
 
-const PROVIDERS_KEY = "dot_lyrics_providers_v1";
-const PINS_KEY = "dot_lyrics_pins_v1";
+const PROVIDERS_KEY = "kishuu_lyrics_providers_v1";
+const PINS_KEY = "kishuu_lyrics_pins_v1";
 
 export interface ProviderSetting {
   name: string;

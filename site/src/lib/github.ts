@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const REPO = "ansh-logics/Dot-Play";
+export const REPO = "singhishan277-hue/ishan-music";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const ISSUES_URL = `${REPO_URL}/issues`;

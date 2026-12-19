@@ -61,7 +61,7 @@ export function LyricsPicker({ videoId, title, artist, album, duration, currentS
         if (!cancelled) setCandidates(answers);
       })
       .catch((err: unknown) => {
-        console.warn("[Ishan Music] Failed to load lyrics candidates:", err);
+        console.warn("[Kishuu Music] Failed to load lyrics candidates:", err);
         if (!cancelled) setFailed(true);
       });
     return () => {

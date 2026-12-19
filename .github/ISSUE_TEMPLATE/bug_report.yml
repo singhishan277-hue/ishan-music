@@ -35,7 +35,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: dot(.)music version
+      label: Kishuu Music version
       description: Settings → About shows it.
       placeholder: "1.8.1"
     validations:

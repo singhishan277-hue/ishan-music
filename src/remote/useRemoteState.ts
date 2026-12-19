@@ -58,9 +58,9 @@ export function computerWord(os: HostOs | undefined): string {
 
 const asHostOs = (value: unknown): HostOs | undefined => (value === "mac" || value === "pc" ? value : undefined);
 
-const STORE_KEY = "dot-music-remote";
+const STORE_KEY = "kishuu-music-remote";
 /** The last track and queue seen, shown instantly on reopen while the connection comes back. */
-const LAST_KEY = "dot-music-remote-last";
+const LAST_KEY = "kishuu-music-remote-last";
 /** Reconnect delays: first retry at once, then a little longer, never more than a few seconds. */
 const BACKOFF_MS = [0, 300, 1000, 2000, 4000];
 /** The relay answers "ping" with "pong" itself; silence this long means the socket is dead. */

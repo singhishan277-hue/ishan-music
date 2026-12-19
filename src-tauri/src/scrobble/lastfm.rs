@@ -1,8 +1,8 @@
 //! Last.fm (https://www.last.fm/api): desktop sign-in, now playing and scrobbles.
 //!
 //! Every call is signed: md5 of the parameters sorted by name, each name followed by its
-//! value, then the shared secret. The API key and secret identify Ishan Music to Last.fm and
-//! are set at build time (`DOT_LASTFM_API_KEY`, `DOT_LASTFM_API_SECRET`); builds without
+//! value, then the shared secret. The API key and secret identify Kishuu Music to Last.fm and
+//! are set at build time (`KISHUU_LASTFM_API_KEY`, `KISHUU_LASTFM_API_SECRET`); builds without
 //! them offer no Last.fm sign-in.
 
 use super::Listen;
@@ -10,8 +10,8 @@ use md5::{Digest, Md5};
 use std::collections::BTreeMap;
 
 const API_URL: &str = "https://ws.audioscrobbler.com/2.0/";
-const API_KEY: Option<&str> = option_env!("DOT_LASTFM_API_KEY");
-const API_SECRET: Option<&str> = option_env!("DOT_LASTFM_API_SECRET");
+const API_KEY: Option<&str> = option_env!("KISHUU_LASTFM_API_KEY");
+const API_SECRET: Option<&str> = option_env!("KISHUU_LASTFM_API_SECRET");
 /// Last.fm takes at most 50 scrobbles per request.
 pub(super) const BATCH: usize = 50;
 

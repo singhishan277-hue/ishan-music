@@ -94,11 +94,11 @@ describe("storage", () => {
 
 describe("identityFromProfile", () => {
   it("uses the account's name and photo", () => {
-    expect(identityFromProfile({ name: " Ansh ", avatarUrl: "https://yt3.ggpht.com/a" })).toEqual({
-      name: "Ansh",
+    expect(identityFromProfile({ name: " Kishuu ", avatarUrl: "https://yt3.ggpht.com/a" })).toEqual({
+      name: "Kishuu",
       avatar: "https://yt3.ggpht.com/a",
     });
-    expect(identityFromProfile({ name: "Ansh", avatarUrl: "" })).toEqual({ name: "Ansh" });
+    expect(identityFromProfile({ name: "Kishuu", avatarUrl: "" })).toEqual({ name: "Kishuu" });
   });
 
   it("is null when there is no usable name", () => {

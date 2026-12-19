@@ -262,7 +262,7 @@ export function isIndic(text: string): boolean {
   return INDIC_RE.test(text);
 }
 
-const MOOD_OVERRIDE_KEY = "dot_kinetic_mood_v1";
+const MOOD_OVERRIDE_KEY = "kishuu_kinetic_mood_v1";
 
 const VALID_MOODS = new Set<string>(MOOD_ORDER);
 
@@ -339,7 +339,7 @@ export function useMoodOverride(trackKey: string | undefined): Mood | null {
 /** User preference for camera motion intensity. */
 export type MotionLevel = "calm" | "lively";
 
-const MOTION_LEVEL_KEY = "dot_kinetic_motion_v1";
+const MOTION_LEVEL_KEY = "kishuu_kinetic_motion_v1";
 
 function loadMotionLevel(): MotionLevel {
   try {

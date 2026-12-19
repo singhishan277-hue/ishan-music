@@ -7,7 +7,7 @@ import { isTauriEnvironment } from "./search";
  * keys that work while another app is in front. Both are off until asked for.
  */
 
-const SHORTCUTS_KEY = "dot_global_shortcuts";
+const SHORTCUTS_KEY = "kishuu_global_shortcuts";
 const listeners = new Set<() => void>();
 
 function readShortcutsEnabled(): boolean {
@@ -53,7 +53,7 @@ export function defaultGlobalKeys(isMac: boolean): string[] {
   return [`${held}Space`, `${held}N`, `${held}P`];
 }
 
-const KEYS_KEY = "dot_global_shortcut_keys";
+const KEYS_KEY = "kishuu_global_shortcut_keys";
 
 /** The listener's own keys: three combos ("" for an action without one), or null for the usual ones. */
 function readChosenKeys(): string[] | null {

@@ -1,6 +1,6 @@
 # Opens the Windows build, keeps a screenshot of the home page and of Settings (reached with
 # the command palette), and the app's output, in ./smoke. For CI on a Windows machine.
-#   ./scripts/windows-smoke.ps1 -App path\to\dot-music.exe
+#   ./scripts/windows-smoke.ps1 -App path\to\kishuu-music.exe
 param([Parameter(Mandatory)][string]$App)
 $ErrorActionPreference = "Continue"
 New-Item -ItemType Directory -Force -Path smoke | Out-Null

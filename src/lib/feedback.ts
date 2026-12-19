@@ -11,7 +11,7 @@ export interface FeedbackPrefs {
   haptics: boolean
 }
 
-const STORAGE_KEY = "dot_feedback"
+const STORAGE_KEY = "kishuu_feedback"
 const DEFAULT_PREFS: FeedbackPrefs = { sound: true, haptics: true }
 
 export function loadFeedbackPrefs(): FeedbackPrefs {

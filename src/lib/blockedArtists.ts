@@ -13,7 +13,7 @@ export interface BlockedArtist {
   browseId: string;
 }
 
-const STORAGE_KEY = "dot_blocked_artists";
+const STORAGE_KEY = "kishuu_blocked_artists";
 const listeners = new Set<() => void>();
 
 const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();

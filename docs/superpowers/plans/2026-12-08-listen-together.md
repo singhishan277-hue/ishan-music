@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **In this repo:** Ansh's global workflow applies. Claude writes per-task specs and reviews; agy / OpenCode make the edits; Claude runs every check (Propose, Probe, Compose in `~/.claude/CLAUDE.md`).
+> **In this repo:** Kishuu's global workflow applies. Claude writes per-task specs and reviews; agy / OpenCode make the edits; Claude runs every check (Propose, Probe, Compose in `~/.claude/CLAUDE.md`).
 
-**Goal:** A party room of up to 15 dot(.)music users who hear the same song at the same moment, with host control, grantable control, a room lock and host handover.
+**Goal:** A party room of up to 15 Kishuu Music users who hear the same song at the same moment, with host control, grantable control, a room lock and host handover.
 
 **Architecture:** A new `Party` Durable Object in the existing Cloudflare relay holds a shared timeline anchor `{ entryId, playing, position, at }` in server time. The room's rules live in a pure reducer (`roomLogic.ts`) that both the Worker and vitest import. Each app estimates its clock offset to the server, computes where the song should be, and seeks when it drifts by 0.3 s or more. `usePlayback` gets a room mode, and one wrapper routes or locks every control path: the UI, the tray and Phone Remote.
 
@@ -24,7 +24,7 @@
 - Server clamps a client-sent `at` into `[now - 5000, now]`, and every position into `[0, duration]` (duration 0 = unknown, so it only clamps at ≥ 0).
 - Display name: trimmed, 1–32 characters, else refused (`badName`).
 - Keepalive stays the plain-text `"ping"` → `"pong"` auto-response; clock sync uses JSON `{ t: "ping" }`.
-- Relay address: `https://dot-music-remote.anshbhatt140.workers.dev`, overridable by `VITE_DOT_RELAY` at build time.
+- Relay address: `https://dot-music-remote.anshbhatt140.workers.dev`, overridable by `VITE_KISHUU_RELAY` at build time.
 - Volume and mute are never touched by the room. Crossfade, shuffle, repeat and the sleep timer are off in room playback.
 - Never persist the room queue as the local session.
 - No Co-Authored-By lines in commits.
@@ -235,7 +235,7 @@ export function nextWakeAt(state: RoomState): number | null;     // earliest awa
 **Interfaces — Consumes:** Tasks 1–4 via `import … from "../../src/lib/listenTogether/roomLogic"` (the e2e test already imports from `src/`, so this follows existing practice).
 
 What it does:
-- **Routing.** `fetch` in `index.ts` matches `^/party/([a-f0-9]{32})$`. A WebSocket upgrade goes to `env.PARTY.get(env.PARTY.idFromName(id))`; otherwise it returns an inline HTML landing page saying "Open dot(.)music → Listen Together → Join, and paste this link."
+- **Routing.** `fetch` in `index.ts` matches `^/party/([a-f0-9]{32})$`. A WebSocket upgrade goes to `env.PARTY.get(env.PARTY.idFromName(id))`; otherwise it returns an inline HTML landing page saying "Open Kishuu Music → Listen Together → Join, and paste this link."
 - **Accepting sockets.** `Party` accepts the socket untagged until `join`, then tags it `m:<memberId>` and stores the attachment `{ memberId, address }`.
 - **State.** It's stored at storage key `"room"` after every changed `Result`. A missing key means a `null` state.
 - **Message handling.** `webSocketMessage` drops non-string frames and frames over 16 KB, and answers JSON `ping` directly. It rate-limits per member (10 per second), then calls `join` or `act`. It sends `reply` to the sender and `broadcast` to all members' sockets, closes `close.memberId`'s socket with code 4001, and then calls `ctx.storage.setAlarm(nextWakeAt)` (or `deleteAlarm` when there's nothing to wait for).
@@ -270,7 +270,7 @@ What it does:
 ```ts
 // identity.ts
 export function newRoomId(): string; export function newMemberId(): string; export function newSecret(): string;
-export function relayHttpBase(): string;          // VITE_DOT_RELAY ?? built-in
+export function relayHttpBase(): string;          // VITE_KISHUU_RELAY ?? built-in
 export function inviteLink(roomId: string): string; export function parseInvite(text: string): string | null; // accepts link or bare id
 export interface SavedRoom { roomId: string; memberId: string; secret: string; leftAt?: number }
 export function loadName(): string | null; export function saveName(name: string): void;
@@ -392,7 +392,7 @@ What it shows:
 ### Task 10: Whole-feature check
 
 - [ ] **Step 1:** `npx tsc -b && npx vitest run && npm run lint && npm run build`, then `cd relay && npx tsc --noEmit && npm run test:party` against `wrangler dev`. Everything must be clean.
-- [ ] **Step 2:** Write the manual checklist for Ansh (two machines, or two builds) in the PR description:
+- [ ] **Step 2:** Write the manual checklist for Kishuu (two machines, or two builds) in the PR description:
   1. Start, join, play, pause: the pause spot matches.
   2. Seek.
   3. Song change: both start together.
@@ -403,4 +403,4 @@ What it shows:
   8. Wi-Fi off for 10 s, then on → catches up.
   9. Close the lid for 2 minutes → rejoin prompt; a locked room says locked.
   10. Leave → your own queue comes back.
-- [ ] **Step 3:** Deploying the relay is Ansh's step: `cd relay && npm run deploy`.
+- [ ] **Step 3:** Deploying the relay is Kishuu's step: `cd relay && npm run deploy`.

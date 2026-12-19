@@ -136,7 +136,7 @@ fn open(app: &AppHandle, trigger: Trigger) {
         *SESSION.lock().unwrap() = None;
         return;
     }
-    // The first one built is the display Ishan Music is on: it takes the keyboard.
+    // The first one built is the display Kishuu Music is on: it takes the keyboard.
     show(app, built, trigger == Trigger::Manual);
     let _ = app.emit_to("main", VISIBILITY_EVENT, serde_json::json!({ "open": true }));
 }
@@ -216,7 +216,7 @@ fn build_window(app: &AppHandle, monitor: &Monitor, info: &ScreenInfo) -> tauri:
         WebviewUrl::App("immersive.html".into()),
     );
     let window = crate::same_webview_flags(builder)
-    .title("Ishan Music")
+    .title("Kishuu Music")
     .position(position.x, position.y)
     .inner_size(size.width, size.height)
     .decorations(false)
@@ -371,7 +371,7 @@ pub struct DisplayInfo {
     /// Pixels, for the resolution label.
     pixel_width: u32,
     pixel_height: u32,
-    /// The display Ishan Music is on (it shows the clock by default).
+    /// The display Kishuu Music is on (it shows the clock by default).
     is_app_display: bool,
 }
 

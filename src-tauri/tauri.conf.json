@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Ishan Music",
-  "version": "1.8.4",
-  "identifier": "com.anshbhatt.dotmusic",
+  "productName": "Kishuu Music",
+  "version": "1.8.5",
+  "identifier": "com.kishuu.music",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5743",
@@ -13,7 +13,7 @@
     "macOSPrivateApi": true,
     "windows": [
       {
-        "title": "Ishan Music",
+        "title": "Kishuu Music",
         "width": 800,
         "height": 600,
         "minWidth": 760,
@@ -68,7 +68,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ0QjNGNUE3OTJGNEU0NjcKUldSbjVQU1NwL1d6MUFLSkhJaW5VUFlZakZGK0F5VCtLK3hqVjRCK0pFUUp2SDhPOFlIYlBvbU4K",
       "endpoints": [
-        "https://github.com/ansh-logics/Dot-Play/releases/latest/download/latest.json"
+        "https://github.com/singhishan277-hue/ishan-music/releases/latest/download/latest.json"
       ]
     }
   }

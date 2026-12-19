@@ -6,11 +6,11 @@ import type { PlaybackClock } from "./playbackClock";
 import { isTauriEnvironment, type SearchResult } from "./search";
 
 /**
- * Discord status ("Listening to Ishan Music") while music plays. Off until the listener turns it
+ * Discord status ("Listening to Kishuu Music") while music plays. Off until the listener turns it
  * on in Settings: it tells everyone on their Discord what they're listening to.
  */
 
-const STORAGE_KEY = "dot_discord_presence";
+const STORAGE_KEY = "kishuu_discord_presence";
 const listeners = new Set<() => void>();
 
 function readEnabled(): boolean {
@@ -158,7 +158,7 @@ export function useDiscordPresence({ track, playerState, clock, duration, rate }
   const publish = useEffectEvent(() => {
     if (!on) return;
     const failed = (error: unknown) => {
-      console.warn("[Ishan Music] Discord status update failed:", error);
+      console.warn("[Kishuu Music] Discord status update failed:", error);
       connected.current = false;
       setStatus({ kind: "error", message: String(error) });
     };

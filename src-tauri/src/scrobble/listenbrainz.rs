@@ -28,8 +28,8 @@ pub(super) async fn validate(token: &str) -> Result<String, String> {
 /// One listen in ListenBrainz's JSON. `with_time`: finished listens carry when they started.
 pub(super) fn listen_json(listen: &Listen, with_time: bool) -> serde_json::Value {
     let mut info = serde_json::json!({
-        "media_player": "Ishan Music",
-        "submission_client": "Ishan Music",
+        "media_player": "Kishuu Music",
+        "submission_client": "Kishuu Music",
         "submission_client_version": env!("CARGO_PKG_VERSION"),
         "music_service": "music.youtube.com",
     });

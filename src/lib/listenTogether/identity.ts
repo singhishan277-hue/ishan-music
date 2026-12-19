@@ -1,4 +1,4 @@
-/** The deployed relay; VITE_DOT_RELAY overrides it at build time (e.g. http://127.0.0.1:8787 for wrangler dev). */
+/** The deployed relay; VITE_KISHUU_RELAY overrides it at build time (e.g. http://127.0.0.1:8787 for wrangler dev). */
 export const BUILT_IN_RELAY = "https://dot-music-remote.anshbhatt140.workers.dev";
 
 const NAME_KEY = "dot.listenTogether.name";
@@ -32,7 +32,7 @@ export function newSecret(): string {
 
 /** Return the HTTP base URL for the relay, with any trailing slash removed. */
 export function relayHttpBase(): string {
-  const raw = (import.meta.env.VITE_DOT_RELAY as string | undefined) || BUILT_IN_RELAY;
+  const raw = (import.meta.env.VITE_KISHUU_RELAY as string | undefined) || BUILT_IN_RELAY;
   return raw.replace(/\/+$/, "");
 }
 

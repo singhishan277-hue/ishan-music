@@ -1,6 +1,6 @@
 # Real beat sync from a YouTube player we can't touch
 
-How dot-music listens to its own music to sync visuals to the beat, without access to the audio stream.
+How kishuu-music listens to its own music to sync visuals to the beat, without access to the audio stream.
 
 **Status (2026-11-29):** the approach is **proven by a working spike** in the real app (results below). The full beat engine is not built yet; the last section lists what remains.
 
@@ -8,7 +8,7 @@ How dot-music listens to its own music to sync visuals to the beat, without acce
 
 ## 1. The problem
 
-dot-music shows kinetic lyrics: words that fly in, a camera that sways, particles that ripple. We wanted those visuals to hit the **beat** of the music, not just the lyric timing.
+kishuu-music shows kinetic lyrics: words that fly in, a camera that sways, particles that ripple. We wanted those visuals to hit the **beat** of the music, not just the lyric timing.
 
 The obstacle is how playback works:
 
@@ -85,7 +85,7 @@ All of this is gated with `if #available(macOS 14.2, *)`. Older systems keep the
 - macOS asks once for **"System Audio Recording"**, a milder permission than Screen Recording. The app's `Info.plist` carries `NSAudioCaptureUsageDescription`, which explains the use.
 - The audio is **only analysed in memory**: nothing is written to disk or sent anywhere.
 - Only our own process is tapped. Other apps, calls and the microphone are never touched.
-- **Signing caveat:** macOS ties the permission to the app's code signature. dot-music is ad-hoc signed, so the permission may be asked for again after updates. A stable self-signed certificate fixes that without paying for notarization.
+- **Signing caveat:** macOS ties the permission to the app's code signature. kishuu-music is ad-hoc signed, so the permission may be asked for again after updates. A stable self-signed certificate fixes that without paying for notarization.
 - **Dev caveat:** under `tauri dev` the permission is attributed to the launching terminal, the responsible process. The installed app asks for itself.
 
 ### 3.4 Analysis: bass onsets and tempo
@@ -127,7 +127,7 @@ The spike's analyser (Swift, Apple's Accelerate/vDSP):
 
 ## 6. Where it lives (spike)
 
-- `src-tauri/swift/AudioTapProbe.swift`: discovery, tap, capture and analysis. It exports `@_cdecl("dot_audio_tap_probe")`, which returns a JSON report.
+- `src-tauri/swift/AudioTapProbe.swift`: discovery, tap, capture and analysis. It exports `@_cdecl("kishuu_audio_tap_probe")`, which returns a JSON report.
 - `src-tauri/src/audio_probe.rs`: the Tauri command `audio_tap_probe(seconds)`, which runs the Swift call on a blocking thread.
 - `src-tauri/build_swift.rs`: compiles the Swift into a static library and links CoreAudio, AudioToolbox and Accelerate.
 - `src-tauri/Info.plist`: the `NSAudioCaptureUsageDescription` text.

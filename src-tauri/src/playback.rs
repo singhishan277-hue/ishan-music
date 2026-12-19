@@ -28,12 +28,12 @@ pub(crate) async fn record_playback(
 ) -> Result<bool, String> {
     let maybe_cookies = state.cookies.lock().unwrap().clone();
     if maybe_cookies.is_none() {
-        println!("[Ishan Music] record_playback skipped: user not logged in");
+        println!("[Kishuu Music] record_playback skipped: user not logged in");
         return Ok(false);
     }
 
     println!(
-        "[Ishan Music] Recording playback to YouTube for videoId: {}, elapsed: {:.1}s / {:.1}s",
+        "[Kishuu Music] Recording playback to YouTube for videoId: {}, elapsed: {:.1}s / {:.1}s",
         video_id, elapsed, duration
     );
 
@@ -51,7 +51,7 @@ pub(crate) async fn record_playback(
         let res = match req.json(&player_body).send().await {
             Ok(r) => r,
             Err(e) => {
-                eprintln!("[Ishan Music] /player request failed: {}", e);
+                eprintln!("[Kishuu Music] /player request failed: {}", e);
                 return;
             }
         };
@@ -59,7 +59,7 @@ pub(crate) async fn record_playback(
         let json: serde_json::Value = match res.json().await {
             Ok(j) => j,
             Err(e) => {
-                eprintln!("[Ishan Music] Failed to parse /player response JSON: {}", e);
+                eprintln!("[Kishuu Music] Failed to parse /player response JSON: {}", e);
                 return;
             }
         };
@@ -86,7 +86,7 @@ pub(crate) async fn record_playback(
             let mut ping_req = with_ytm_headers(client.get(&ping_url));
             ping_req = attach_youtube_auth(ping_req, &maybe_cookies);
             if let Ok(resp) = ping_req.send().await {
-                println!("[Ishan Music] videostatsPlaybackUrl ping status: {}", resp.status());
+                println!("[Kishuu Music] videostatsPlaybackUrl ping status: {}", resp.status());
             }
         }
 
@@ -102,7 +102,7 @@ pub(crate) async fn record_playback(
             let mut ping_req = with_ytm_headers(client.get(&ping_url));
             ping_req = attach_youtube_auth(ping_req, &maybe_cookies);
             if let Ok(resp) = ping_req.send().await {
-                println!("[Ishan Music] videostatsWatchtimeUrl ping status: {}", resp.status());
+                println!("[Kishuu Music] videostatsWatchtimeUrl ping status: {}", resp.status());
             }
         }
 

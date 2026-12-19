@@ -1,4 +1,4 @@
-//! Pauses Ishan Music when another app starts playing (Settings → Playback → "Pause when
+//! Pauses Kishuu Music when another app starts playing (Settings → Playback → "Pause when
 //! another app plays").
 //!
 //! Each system has its own way to see other apps' playback, polled once a second while the
@@ -10,7 +10,7 @@
 //! - Linux: MPRIS, the media interface players and browsers publish on the session bus.
 //!
 //! Only playback that *starts* counts, and only once it has gone on for a couple of seconds:
-//! a notification sound never pauses the music, and something already playing when Ishan Music
+//! a notification sound never pauses the music, and something already playing when Kishuu Music
 //! starts doesn't stop it straight away. The pause goes through the same path as a media key.
 
 use std::collections::HashMap;
@@ -36,7 +36,7 @@ pub(crate) fn set_pause_for_other_audio(app: AppHandle, enabled: bool) {
 }
 
 fn start(app: AppHandle) {
-    let spawned = std::thread::Builder::new().name("dot-music-other-playback".into()).spawn(move || {
+    let spawned = std::thread::Builder::new().name("kishuu-music-other-playback".into()).spawn(move || {
         let mut watcher = platform::Watcher::new();
         let mut tracker = Tracker::default();
         loop {
@@ -243,7 +243,7 @@ mod platform {
 #[cfg_attr(not(any(windows, test)), allow(dead_code))]
 fn is_our_session(id: &str) -> bool {
     let id = id.to_ascii_lowercase();
-    ["dot-music", "dot_music", "dotmusic", "com.anshbhatt", "msedgewebview2"].iter().any(|ours| id.contains(ours))
+    ["kishuu-music", "kishuu_music", "kishuumusic", "com.kishuu", "msedgewebview2"].iter().any(|ours| id.contains(ours))
 }
 
 #[cfg(target_os = "linux")]
@@ -383,8 +383,8 @@ mod tests {
 
     #[test]
     fn our_own_windows_sessions_are_recognised() {
-        assert!(is_our_session("dot-music.exe"));
-        assert!(is_our_session("com.anshbhatt.dotmusic"));
+        assert!(is_our_session("kishuu-music.exe"));
+        assert!(is_our_session("com.kishuu.music"));
         assert!(is_our_session("MSEdgeWebView2.exe"));
         assert!(!is_our_session("Spotify.exe"));
         assert!(!is_our_session("308046B0AF4A39CB"));

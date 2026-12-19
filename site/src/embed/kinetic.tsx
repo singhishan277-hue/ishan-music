@@ -37,7 +37,7 @@ interface Song {
 const SONGS: Record<"edit" | "fade", Song> = {
   edit: {
     title: "Night Shift",
-    artist: "Ishan Music demo",
+    artist: "Kishuu Music demo",
     bpm: 96,
     intro: 2.6,
     lines: [
@@ -51,7 +51,7 @@ const SONGS: Record<"edit" | "fade", Song> = {
   },
   fade: {
     title: "Slow Light",
-    artist: "Ishan Music demo",
+    artist: "Kishuu Music demo",
     bpm: 72,
     intro: 3,
     lines: [

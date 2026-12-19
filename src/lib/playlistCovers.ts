@@ -5,7 +5,7 @@
  * sidebar pins).
  */
 
-const STORAGE_KEY = "dot_playlist_covers";
+const STORAGE_KEY = "kishuu_playlist_covers";
 /** Oldest entries go first once the list is longer than this. */
 const MAX_REMEMBERED = 300;
 

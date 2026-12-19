@@ -23,7 +23,7 @@ on:
       notes:
         description: 'Release notes (Markdown)'
         required: false
-        default: 'Windows installer for Ishan Music.'
+        default: 'Windows installer for Kishuu Music.'
 
 concurrency:
   group: windows-installer-release-${{ github.ref }}
@@ -75,14 +75,14 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
-          echo "Building Ishan Music $VERSION for tag $TAG"
+          echo "Building Kishuu Music $VERSION for tag $TAG"
 
       - name: Build Windows installer
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          DOT_LASTFM_API_KEY: ${{ secrets.DOT_LASTFM_API_KEY }}
-          DOT_LASTFM_API_SECRET: ${{ secrets.DOT_LASTFM_API_SECRET }}
+          KISHUU_LASTFM_API_KEY: ${{ secrets.DOT_LASTFM_API_KEY }}
+          KISHUU_LASTFM_API_SECRET: ${{ secrets.DOT_LASTFM_API_SECRET }}
         run: |
           if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
             echo "Updater signing key found: building signed installer."
@@ -113,7 +113,7 @@ jobs:
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ishan-music-windows-installer
+          name: kishuu-music-windows-installer
           path: |
             src-tauri/target/release/bundle/nsis/*.exe
             src-tauri/target/release/bundle/nsis/*.sig
@@ -125,7 +125,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ inputs.notes }}
         run: |
-          BODY="${NOTES:-Windows installer for Ishan Music ${VERSION}.}"
+          BODY="${NOTES:-Windows installer for Kishuu Music ${VERSION}.}"
           ASSETS=()
           while IFS= read -r asset; do
             [ -n "$asset" ] && ASSETS+=("$asset")
@@ -139,9 +139,9 @@ jobs:
             echo "Uploaded installer to existing release $TAG"
           elif [ "${{ github.event_name }}" = "push" ]; then
             gh release create "$TAG" "${ASSETS[@]}" --repo "$REPO" \
-              --title "Ishan Music $TAG (Windows)" --notes "$BODY"
+              --title "Kishuu Music $TAG (Windows)" --notes "$BODY"
           else
             gh release create "$TAG" "${ASSETS[@]}" --repo "$REPO" --target "$GITHUB_SHA" \
-              --title "Ishan Music $TAG (Windows)" --notes "$BODY"
+              --title "Kishuu Music $TAG (Windows)" --notes "$BODY"
           fi
           echo "Release URL: ${{ github.server_url }}/$REPO/releases/tag/$TAG"

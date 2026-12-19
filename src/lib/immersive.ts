@@ -23,13 +23,13 @@ export interface ImmersiveDisplay {
   height: number
   pixelWidth: number
   pixelHeight: number
-  /** The display Ishan Music is on. */
+  /** The display Kishuu Music is on. */
   isAppDisplay: boolean
 }
 
-const VIEWS_KEY = "dot_immersive_views"
+const VIEWS_KEY = "kishuu_immersive_views"
 
-/** The display Ishan Music is on shows the clock, the next one lyrics, the rest artwork. */
+/** The display Kishuu Music is on shows the clock, the next one lyrics, the rest artwork. */
 export function defaultView(index: number): ImmersiveView {
   if (index === 0) return "stage"
   return index === 1 ? "lyrics" : "art"
@@ -75,7 +75,7 @@ export const IS_MAC = typeof navigator !== "undefined" && navigator.userAgent.in
 export const IDLE_CHOICES = [0, 2, 5, 10] as const
 export type IdleMinutes = (typeof IDLE_CHOICES)[number]
 
-const IDLE_KEY = "dot_immersive_idle"
+const IDLE_KEY = "kishuu_immersive_idle"
 const DEFAULT_IDLE: IdleMinutes = 5
 
 /** Minutes without input before immersive mode starts while music plays; 0 = never. */

@@ -83,7 +83,7 @@ function makeOrbiterEl(song: OrbitSong, thumb: string | undefined): HTMLDivEleme
 }
 
 /**
- * Songs spawn onto rings around the Ishan Music mark. Each found song leaves its ring and
+ * Songs spawn onto rings around the Kishuu Music mark. Each found song leaves its ring and
  * spirals into the dot, which pulses as it lands; a song that wasn't found drifts outward
  * and fades. Positions are written straight to the DOM from one animation frame loop,
  * so React only renders the stage once.
@@ -281,7 +281,7 @@ export function OrbitMerge({ songs, results, onSettled, onMerged }: OrbitMergePr
         <div ref={coreRef} className="orbit-core">
           <span className="orbit-core-dot" />
         </div>
-        <span className="orbit-wordmark">Ishan Music</span>
+        <span className="orbit-wordmark">Kishuu Music</span>
       </div>
     </div>
   );

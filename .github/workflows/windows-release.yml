@@ -66,15 +66,15 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
           # Last.fm scrobbling is compiled in only when both keys are set.
-          DOT_LASTFM_API_KEY: ${{ secrets.DOT_LASTFM_API_KEY }}
-          DOT_LASTFM_API_SECRET: ${{ secrets.DOT_LASTFM_API_SECRET }}
+          KISHUU_LASTFM_API_KEY: ${{ secrets.DOT_LASTFM_API_KEY }}
+          KISHUU_LASTFM_API_SECRET: ${{ secrets.DOT_LASTFM_API_SECRET }}
         run: npx tauri build
 
       - name: Write latest.json
         env:
           NOTES: ${{ inputs.notes }}
         run: |
-          SETUP="src-tauri/target/release/bundle/nsis/dot-music_${VERSION}_x64-setup.exe"
+          SETUP="src-tauri/target/release/bundle/nsis/kishuu-music_${VERSION}_x64-setup.exe"
           test -f "$SETUP" && test -f "$SETUP.sig"
           echo "SETUP=$SETUP" >> "$GITHUB_ENV"
           node -e '
@@ -95,7 +95,7 @@ jobs:
           NOTES: ${{ inputs.notes }}
         run: |
           gh release create "$TAG" "$SETUP" "$SETUP.sig" --repo "$REPO" --target "$GITHUB_SHA" \
-            --prerelease --latest=false --title "dot(.)music for Windows $VERSION" --notes "$NOTES"
+            --prerelease --latest=false --title "Kishuu Music for Windows $VERSION" --notes "$NOTES"
           if ! gh release view windows-latest --repo "$REPO" >/dev/null 2>&1; then
             gh release create windows-latest --repo "$REPO" --target "$GITHUB_SHA" --prerelease --latest=false \
               --title "Windows update channel" \

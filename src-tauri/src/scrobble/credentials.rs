@@ -23,7 +23,7 @@ static CACHE: Mutex<Option<Credentials>> = Mutex::new(None);
 
 #[cfg(all(target_os = "macos", not(debug_assertions)))]
 mod store {
-    const SERVICE: &str = "com.anshbhatt.dotmusic.connections";
+    const SERVICE: &str = "com.kishuu.music.connections";
     const ACCOUNT: &str = "scrobbling";
 
     fn entry() -> Result<keyring::Entry, String> {

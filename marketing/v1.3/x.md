@@ -11,7 +11,7 @@ My YouTube Music player is now a cassette deck. 📼
 The reels wind as the song plays, the piano keys latch, and lyrics glow on an amber screen.
 
 Free for Mac & Windows 👇
-https://dot-play-seven.vercel.app
+https://github.com/singhishan277-hue/ishan-music
 
 ## Thread (replies)
 
@@ -26,7 +26,7 @@ Scan a QR code: play, skip, lyrics, Up Next and search, from anywhere. Any Wi-Fi
 4/ The first version only worked on home Wi-Fi, then failed on my own router. So the phone and computer now both connect out to a tiny relay on Cloudflare, end-to-end encrypted. The relay never sees what you play.
 
 5/ Four player styles now: Apple, Nothing, Vinyl and Cassette. Tauri + Rust + React, and the code's on GitHub:
-https://github.com/ansh-logics/Dot-Play
+https://github.com/singhishan277-hue/ishan-music
 
 Which should be next: a radio dial or an iPod click wheel? 👀
 

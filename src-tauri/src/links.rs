@@ -5,9 +5,9 @@
 /// be used to launch anything else.
 const SUPPORT_LINKS: [&str; 5] = [
     "https://discord.gg/G9HAeT9eV",
-    "https://github.com/sponsors/ansh-logics",
-    "https://www.thankyouverymuch.co/anshbhatt",
-    "https://github.com/ansh-logics/Dot-Play/issues",
+    "https://github.com/singhishan277-hue",
+    "https://github.com/singhishan277-hue",
+    "https://github.com/singhishan277-hue/ishan-music/issues",
     "https://music.youtube.com",
 ];
 

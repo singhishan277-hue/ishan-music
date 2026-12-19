@@ -1,6 +1,6 @@
 # Code of conduct
 
-dot(.)music is a small project with people from many countries, languages and levels of
+Kishuu Music is a small project with people from many countries, languages and levels of
 experience. Everyone who takes part (in issues, pull requests, the Discord, or anywhere the
 project shows up) is expected to make that a good place to be.
 

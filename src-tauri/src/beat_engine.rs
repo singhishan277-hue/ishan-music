@@ -43,7 +43,7 @@ pub(crate) struct BeatFrame {
 
 /// Builds a frame from the newest hop's state. `onset_since` says whether the earlier hop since
 /// the last frame had a hit, `kick` is the newest hit reported since then. `now` and `hop_time`
-/// are on the Swift clock (dot_beat_now); the output latency is added so the beat and the hit
+/// are on the Swift clock (kishuu_beat_now); the output latency is added so the beat and the hit
 /// line up with when they come out of the speakers.
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 fn frame_from(
@@ -118,10 +118,10 @@ mod bridge {
     type HopCallback = extern "C" fn(*mut c_void, f64, f32, f32, f32, f32, f64, f64);
 
     unsafe extern "C" {
-        fn dot_beat_tap_start(ctx: *mut c_void, cb: HopCallback) -> i32;
-        fn dot_beat_tap_stop();
-        fn dot_beat_tap_supported() -> bool;
-        fn dot_beat_now() -> f64;
+        fn kishuu_beat_tap_start(ctx: *mut c_void, cb: HopCallback) -> i32;
+        fn kishuu_beat_tap_stop();
+        fn kishuu_beat_tap_supported() -> bool;
+        fn kishuu_beat_now() -> f64;
     }
 
     struct Engine {
@@ -180,7 +180,7 @@ mod bridge {
             return;
         }
         // SAFETY: reads a clock; no arguments.
-        let now = unsafe { dot_beat_now() };
+        let now = unsafe { kishuu_beat_now() };
         let mut frame = frame_from(&state, engine.onset_since, engine.pending_kick.take(), (bass, mid, high), hop_time, now, latency);
         frame.sent_at_ms = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -208,7 +208,7 @@ mod bridge {
             });
         }
         // SAFETY: on_hop matches the Swift callback type and lives forever; ctx is unused.
-        let code = unsafe { dot_beat_tap_start(std::ptr::null_mut(), on_hop) };
+        let code = unsafe { kishuu_beat_tap_start(std::ptr::null_mut(), on_hop) };
         if code != 0 {
             *engine() = None;
             return Err(message(code));
@@ -219,7 +219,7 @@ mod bridge {
     pub fn stop() {
         // Not under the lock: Swift waits for an in-flight on_hop, which takes it.
         // SAFETY: idempotent teardown; no callback runs after it returns.
-        unsafe { dot_beat_tap_stop() };
+        unsafe { kishuu_beat_tap_stop() };
         *engine() = None;
     }
 
@@ -229,14 +229,14 @@ mod bridge {
 
     pub fn supported() -> bool {
         // SAFETY: an availability check; no arguments.
-        unsafe { dot_beat_tap_supported() }
+        unsafe { kishuu_beat_tap_supported() }
     }
 
     fn message(code: i32) -> String {
         match code {
             -1 => "Beat sync needs macOS 14.2 or later.",
-            -2 => "No Ishan Music audio found. Play a song first.",
-            -3 => "Couldn't tap Ishan Music's audio. Check System Audio Recording permission in System Settings.",
+            -2 => "No Kishuu Music audio found. Play a song first.",
+            -3 => "Couldn't tap Kishuu Music's audio. Check System Audio Recording permission in System Settings.",
             -4 => "Couldn't start the audio capture device.",
             -5 => "Beat sync is already running.",
             _ => "Beat sync failed to start.",

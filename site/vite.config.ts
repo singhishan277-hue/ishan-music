@@ -8,7 +8,7 @@ const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
  * Social cards need absolute URLs. On Vercel the production domain comes from
  * VERCEL_PROJECT_PRODUCTION_URL; SITE_URL overrides it (e.g. for a custom domain).
  */
-const DEFAULT_SITE = "https://dot-music.anshbhatt.space";
+const DEFAULT_SITE = "https://github.com/singhishan277-hue/ishan-music";
 
 function siteUrl(): Plugin {
   // Without an absolute origin, og:image would be "/og.png", which social sites reject.

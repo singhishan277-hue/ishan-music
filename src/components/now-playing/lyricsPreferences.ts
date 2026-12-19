@@ -3,9 +3,9 @@ import { readOffsets, withOffset, writeOffsets } from "../../lib/lyricOffsets";
 
 /** Per-song lyrics choices, shared by both lyrics views. */
 
-const PLAIN_PREF_KEY = "dot_lyrics_plain_v1";
-const ROMANIZE_PREF_KEY = "dot_lyrics_romanize_v1";
-const TRANSLATE_PREF_KEY = "dot_lyrics_translate_v1";
+const PLAIN_PREF_KEY = "kishuu_lyrics_plain_v1";
+const ROMANIZE_PREF_KEY = "kishuu_lyrics_romanize_v1";
+const TRANSLATE_PREF_KEY = "kishuu_lyrics_translate_v1";
 const SONG_PREF_MAX = 300;
 
 function readSongList(storageKey: string): string[] {

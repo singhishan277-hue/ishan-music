@@ -13,8 +13,8 @@ export interface WallpaperSettings {
   desktop: boolean;
 }
 
-const LOCK_KEY = "dot_wallpaper_lock_v1";
-const DESKTOP_KEY = "dot_wallpaper_desktop_v1";
+const LOCK_KEY = "kishuu_wallpaper_lock_v1";
+const DESKTOP_KEY = "kishuu_wallpaper_desktop_v1";
 
 function read(key: string, fallback: boolean): boolean {
   try {

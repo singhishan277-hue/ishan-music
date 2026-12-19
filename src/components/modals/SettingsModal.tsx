@@ -111,8 +111,8 @@ function SwitchRow({ label, description, checked, onToggle, disabled }: SwitchRo
 }
 
 function clearArtworkCache() {
-  localStorage.removeItem("dot_verified_artwork_cache");
-  localStorage.removeItem("dot_music_track_metadata_cache");
+  localStorage.removeItem("kishuu_verified_artwork_cache");
+  localStorage.removeItem("kishuu_music_track_metadata_cache");
   window.location.reload();
 }
 
@@ -174,7 +174,7 @@ export function SettingsModal({
                 <div className="settings-row-text">
                   <span className="settings-label">Stream Quality</span>
                   <span className="settings-desc">
-                    YouTube's player picks the audio stream for each song. Ishan Music can't choose it or see its bitrate.
+                    YouTube's player picks the audio stream for each song. Kishuu Music can't choose it or see its bitrate.
                   </span>
                 </div>
                 <span className="settings-badge">SET BY YOUTUBE</span>
@@ -310,7 +310,7 @@ export function SettingsModal({
           <div className="settings-section">
             <span className="settings-section-title">About</span>
             <div className="settings-about-box">
-              <span className="about-app-name">Ishan Music</span>
+              <span className="about-app-name">Kishuu Music</span>
               <span className="about-app-ver">Version {__APP_VERSION__} • Apple × Nothing design</span>
             </div>
             {isTauriEnvironment() && <UpdateCheck />}
@@ -350,7 +350,7 @@ function UpdateCheck() {
       <div className="settings-row-text">
         <span className="settings-label">Updates</span>
         <span className="settings-desc" role="status" aria-live="polite">
-          {checking ? "Checking…" : (result ?? "Ishan Music also checks by itself every few hours.")}
+          {checking ? "Checking…" : (result ?? "Kishuu Music also checks by itself every few hours.")}
         </span>
       </div>
       <button type="button" className="settings-action-btn" onClick={check} disabled={checking}>
@@ -522,7 +522,7 @@ function BeatSyncLive() {
           {error ??
             (running
               ? `${shown?.bpm != null ? shown.bpm.toFixed(1) : "—"} BPM · ${Math.round((shown?.confidence ?? 0) * 100)}% confident`
-              : "Taps Ishan Music's own audio and tracks the beat live.")}
+              : "Taps Kishuu Music's own audio and tracks the beat live.")}
         </span>
       </div>
       {running && (
@@ -557,7 +557,7 @@ function LyricsSources() {
         setSettings(readProviderSettings(list));
       })
       .catch((err: unknown) => {
-        console.warn("[Ishan Music] lyrics_providers failed, using the default order:", err);
+        console.warn("[Kishuu Music] lyrics_providers failed, using the default order:", err);
       });
     return () => {
       cancelled = true;
@@ -761,7 +761,7 @@ function SongNotificationSettings() {
       <span className="settings-section-title">Notifications</span>
       <SwitchRow
         label="Announce each new song"
-        description="A notification with the song and artist when a new song starts while Ishan Music is not in front."
+        description="A notification with the song and artist when a new song starts while Kishuu Music is not in front."
         checked={enabled}
         onToggle={() => setSongNotificationsEnabled(!enabled)}
       />
@@ -790,7 +790,7 @@ function DesktopSettings() {
       <span className="settings-section-title">Desktop</span>
       <SwitchRow
         label="Open at login"
-        description={`Ishan Music opens by itself when you sign in to this ${IS_MAC ? "Mac" : "computer"}.`}
+        description={`Kishuu Music opens by itself when you sign in to this ${IS_MAC ? "Mac" : "computer"}.`}
         checked={atLogin}
         onToggle={() => {
           const next = !atLogin;
@@ -844,7 +844,7 @@ function discordStatusText(status: DiscordPresenceStatus): string {
     case "cleared":
       return "Connected to Discord. The status shows while a song plays.";
     case "no-discord":
-      return "Couldn't reach the Discord app. Open Discord; Ishan Music tries again every 30 seconds.";
+      return "Couldn't reach the Discord app. Open Discord; Kishuu Music tries again every 30 seconds.";
     case "error":
       return `Discord didn't accept the status: ${status.message}`;
     default:
@@ -872,7 +872,7 @@ function BeatSyncRow() {
         label="Sync visuals to the beat"
         description={
           supported
-            ? "Kinetic lyrics move with the music's real beat. Listens only to Ishan Music's own playback, on your Mac. macOS asks for System Audio Recording permission the first time."
+            ? "Kinetic lyrics move with the music's real beat. Listens only to Kishuu Music's own playback, on your Mac. macOS asks for System Audio Recording permission the first time."
             : "Kinetic lyrics move with the music's real beat. Needs macOS 14.2 or later."
         }
         checked={enabled && supported}
@@ -955,7 +955,7 @@ function PauseForOtherAudioRow() {
   return (
     <SwitchRow
       label="Pause when another app plays"
-      description="A video in your browser, a call or another music app starting pauses Ishan Music. Short sounds like notifications don't."
+      description="A video in your browser, a call or another music app starting pauses Kishuu Music. Short sounds like notifications don't."
       checked={on}
       onToggle={() => setPauseForOtherAudio(!on)}
     />

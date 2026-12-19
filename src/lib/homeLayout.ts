@@ -26,7 +26,7 @@ export interface HomeLayout {
 /** The block key of the row of mood tiles. */
 export const MOODS_BLOCK = "moods";
 const SHELF_PREFIX = "shelf:";
-const KEY = "dot_home_layout_v1";
+const KEY = "kishuu_home_layout_v1";
 
 export const DEFAULT_HOME_LAYOUT: HomeLayout = { topPicks: "picks", blocks: [], moods: [] };
 

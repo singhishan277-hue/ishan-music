@@ -68,7 +68,7 @@ export function UpdatePrompt() {
         <div className="update-prompt-row">
           <span className="dot-red-accent small" />
           <div className="update-prompt-copy">
-            <span className="update-prompt-title">Ishan Music {update.version} is available</span>
+            <span className="update-prompt-title">Kishuu Music {update.version} is available</span>
             <span className="update-prompt-sub">
               {error
                 ? error

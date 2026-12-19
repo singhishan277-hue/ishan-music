@@ -89,7 +89,7 @@ pub fn init(app: &AppHandle) {
     let (sender, receiver) = mpsc::channel::<Event>();
     let mut machine = Machine::new(Settings { lock_screen: true, desktop: false });
     let worker_app = app.clone();
-    let spawned = std::thread::Builder::new().name("dot-music-wallpaper".into()).spawn(move || {
+    let spawned = std::thread::Builder::new().name("kishuu-music-wallpaper".into()).spawn(move || {
         for event in receiver {
             let new_song = matches!(event, Event::Posters { loaded: true, .. });
             let actions = machine.handle(event);

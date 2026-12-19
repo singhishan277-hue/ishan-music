@@ -31,14 +31,14 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use tokio::sync::{broadcast, mpsc, oneshot};
 use tokio_tungstenite::tungstenite::Message as WsMessage;
 
-/// The deployed relay (relay/). `DOT_REMOTE_RELAY` overrides it at build time, and a variable
+/// The deployed relay (relay/). `KISHUU_REMOTE_RELAY` overrides it at build time, and a variable
 /// of the same name at run time, e.g. to test against `wrangler dev`.
-const BUILT_IN_RELAY: Option<&str> = match option_env!("DOT_REMOTE_RELAY") {
+const BUILT_IN_RELAY: Option<&str> = match option_env!("KISHUU_REMOTE_RELAY") {
     Some(url) => Some(url),
     None => Some("https://dot-music-remote.anshbhatt140.workers.dev"),
 };
-const PAIR_INFO: &[u8] = b"dot-music remote pair v1";
-const DEVICE_INFO: &[u8] = b"dot-music remote device v1";
+const PAIR_INFO: &[u8] = b"kishuu-music remote pair v1";
+const DEVICE_INFO: &[u8] = b"kishuu-music remote device v1";
 /// How long the Mac's "Allow this phone?" prompt waits for an answer.
 const PAIR_WAIT: Duration = Duration::from_secs(90);
 const PAIR_ATTEMPTS_PER_MINUTE: usize = 5;
@@ -213,7 +213,7 @@ fn now_ms() -> u64 {
 }
 
 fn relay_base() -> Option<String> {
-    std::env::var("DOT_REMOTE_RELAY")
+    std::env::var("KISHUU_REMOTE_RELAY")
         .ok()
         .or_else(|| BUILT_IN_RELAY.map(str::to_string))
         .map(|url| url.trim_end_matches('/').to_string())
@@ -235,7 +235,7 @@ fn persist(app: &AppHandle, inner: &Inner) {
     if let Ok(data) = serde_json::to_vec(&saved) {
         // Private: these secrets let a phone control the app.
         if let Err(e) = crate::fsutil::write_atomic(&path, &data, true) {
-            eprintln!("[Ishan Music] Couldn't save remote devices: {e}");
+            eprintln!("[Kishuu Music] Couldn't save remote devices: {e}");
         }
     }
 }

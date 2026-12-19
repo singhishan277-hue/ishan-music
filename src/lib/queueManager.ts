@@ -11,7 +11,7 @@ export type { QueueSession }
 export const MAX_PLAYBACK_HISTORY = 50
 
 export type RepeatMode = "off" | "all" | "one"
-const FALLBACK_STORAGE_KEY = "dot_music_queue_session"
+const FALLBACK_STORAGE_KEY = "kishuu_music_queue_session"
 
 export const DEFAULT_QUEUE_SESSION: QueueSession = {
   history: [],
@@ -387,7 +387,7 @@ export async function loadPersistedSession(): Promise<QueueSession> {
         return sanitizeSession(nativeSession)
       }
     } catch (e) {
-      console.warn("[Ishan Music] Failed to load queue session from Tauri:", e)
+      console.warn("[Kishuu Music] Failed to load queue session from Tauri:", e)
     }
   }
 
@@ -398,7 +398,7 @@ export async function loadPersistedSession(): Promise<QueueSession> {
       return sanitizeSession(parsed)
     }
   } catch (e) {
-    console.warn("[Ishan Music] Failed to load queue session from localStorage:", e)
+    console.warn("[Kishuu Music] Failed to load queue session from localStorage:", e)
   }
 
   return { ...DEFAULT_QUEUE_SESSION }
@@ -423,7 +423,7 @@ export function mirrorQueueSession(session: QueueSession): void {
         : session
     localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(capped))
   } catch (e) {
-    console.warn("[Ishan Music] Failed to persist queue to localStorage:", e)
+    console.warn("[Kishuu Music] Failed to persist queue to localStorage:", e)
   }
 }
 
@@ -434,7 +434,7 @@ export async function persistQueueSession(session: QueueSession): Promise<void> 
     try {
       await saveQueueSession(session)
     } catch (e) {
-      console.error("[Ishan Music] Failed to persist queue session via Tauri:", e)
+      console.error("[Kishuu Music] Failed to persist queue session via Tauri:", e)
     }
   }
 }

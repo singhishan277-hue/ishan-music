@@ -5,7 +5,7 @@
 Please don't report security problems in public issues.
 
 Use GitHub's private reporting instead:
-[Report a vulnerability](https://github.com/ansh-logics/Dot-Play/security/advisories/new). Only
+[Report a vulnerability](https://github.com/singhishan277-hue/ishan-music/security/advisories/new). Only
 the maintainers can see it. Include what you found, how to reproduce it, and what it lets
 someone do.
 

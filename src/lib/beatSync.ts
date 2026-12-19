@@ -10,7 +10,7 @@ import { isTauriEnvironment } from "./search";
 
 // --- The setting ---
 
-const STORAGE_KEY = "dot_beat_sync_v1";
+const STORAGE_KEY = "kishuu_beat_sync_v1";
 
 function load(): boolean {
   try {
@@ -55,7 +55,7 @@ export function useBeatSyncEnabled(): boolean {
 
 // --- Timing calibration: shifts every beat earlier (−) or later (+), for the listener's ears and speakers ---
 
-const OFFSET_KEY = "dot_beat_offset_ms_v1";
+const OFFSET_KEY = "kishuu_beat_offset_ms_v1";
 export const BEAT_OFFSET_LIMIT_MS = 150;
 
 function loadOffset(): number {

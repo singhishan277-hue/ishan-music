@@ -69,13 +69,13 @@ export function RemoteApp() {
   // Reopening: the last track and queue show at once while the connection comes back.
   if (connection.kind === "checking" && !np) return <Splash text="Connecting…" />;
   if (connection.kind === "waiting") {
-    return <Splash text={`Waiting for your ${computer}`} sub={`Click Allow in Ishan Music on your ${computer}.`} breathing />;
+    return <Splash text={`Waiting for your ${computer}`} sub={`Click Allow in Kishuu Music on your ${computer}.`} breathing />;
   }
   if (connection.kind === "macOffline") {
     return (
       <Splash
         text={`Your ${computer} is offline`}
-        sub={`Open Ishan Music on your ${computer} and make sure it's connected to the internet. This page reconnects by itself.`}
+        sub={`Open Kishuu Music on your ${computer} and make sure it's connected to the internet. This page reconnects by itself.`}
         breathing
       />
     );
@@ -84,7 +84,7 @@ export function RemoteApp() {
     return (
       <Splash
         text={`Pair with your ${computer}`}
-        sub={connection.message ?? `In Ishan Music on your ${computer}, open Settings → Phone Remote and scan the QR code.`}
+        sub={connection.message ?? `In Kishuu Music on your ${computer}, open Settings → Phone Remote and scan the QR code.`}
       />
     );
   }
@@ -97,7 +97,7 @@ export function RemoteApp() {
 
       <header className="rm-top">
         <span className="rm-brand">
-          <span className="rm-brand-dot" /> Ishan Music
+          <span className="rm-brand-dot" /> Kishuu Music
         </span>
         {(connection.kind === "reconnecting" || connection.kind === "checking") && (
           <span className="rm-pill">{connection.kind === "checking" ? "Connecting…" : "Reconnecting…"}</span>

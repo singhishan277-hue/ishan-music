@@ -562,7 +562,7 @@ export function HiddenYouTubePlayer({
         <iframe
           ref={iframeRef}
           src={bridgeUrl}
-          title="Ishan Music Audio Engine"
+          title="Kishuu Music Audio Engine"
           allow="autoplay; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"
           tabIndex={-1}

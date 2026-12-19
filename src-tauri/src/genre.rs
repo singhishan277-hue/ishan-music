@@ -16,9 +16,9 @@ pub(crate) struct SongGenre {
 static GENRE_CLIENT: LazyLock<Result<reqwest::Client, String>> = LazyLock::new(|| {
     reqwest::Client::builder()
         .user_agent(concat!(
-            "IshanMusic/",
+            "KishuuMusic/",
             env!("CARGO_PKG_VERSION"),
-            " (https://github.com/dot-music)"
+            " (https://github.com/kishuu-music)"
         ))
         .timeout(Duration::from_secs(6))
         .build()
@@ -28,7 +28,7 @@ static GENRE_CLIENT: LazyLock<Result<reqwest::Client, String>> = LazyLock::new(|
 static CACHE: LazyLock<Mutex<HashMap<String, SongGenre>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
 
-const LASTFM_KEY: Option<&str> = option_env!("DOT_LASTFM_API_KEY");
+const LASTFM_KEY: Option<&str> = option_env!("KISHUU_LASTFM_API_KEY");
 
 fn lastfm_key() -> Option<&'static str> {
     LASTFM_KEY.map(str::trim).filter(|k| !k.is_empty())

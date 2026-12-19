@@ -36,10 +36,10 @@ async function boot() {
   freezeClockAt(9, 41);
   const cover = await loadCover();
   seedAppStorage(cover);
-  localStorage.setItem("dot_player_skin", SKIN);
+  localStorage.setItem("kishuu_player_skin", SKIN);
   // What Rust tells each immersive window about its display, and the view chosen for it.
   window.__IMMERSIVE__ = { index: 0, count: DISPLAYS, screenKey: SCREEN_KEY, trigger: "manual" };
-  localStorage.setItem("dot_immersive_views", JSON.stringify({ [SCREEN_KEY]: VIEW }));
+  localStorage.setItem("kishuu_immersive_views", JSON.stringify({ [SCREEN_KEY]: VIEW }));
 
   handleCommand("get_now_playing", () => ({
     title: SONG.title,

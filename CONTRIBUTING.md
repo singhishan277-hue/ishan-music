@@ -1,10 +1,10 @@
-# Contributing to dot(.)music
+# Contributing to Kishuu Music
 
 Thanks for wanting to help. Bug reports, ideas and pull requests are all welcome.
 
 ## Before you start
 
-- **Bugs and ideas:** open an [issue](https://github.com/ansh-logics/Dot-Play/issues/new/choose).
+- **Bugs and ideas:** open an [issue](https://github.com/singhishan277-hue/ishan-music/issues/new/choose).
   The templates ask for the few details that make a bug fixable.
 - **Questions, and quick chats:** the [Discord](https://discord.gg/G9HAeT9eV).
 - **A bigger change** (a new feature, a new platform, a redesign): open an issue first and say

@@ -42,7 +42,7 @@ when you have the machine, or ask a tester in the Discord (#windows, #linux) to 
 **Mac**
 - [ ] Both halves of the universal app (the release script refuses one without them). If you
       have time: run the Intel half once with
-      `arch -x86_64 path/to/dot-music.app/Contents/MacOS/dot-music`.
+      `arch -x86_64 path/to/kishuu-music.app/Contents/MacOS/kishuu-music`.
 - [ ] Glass panels are blurred; Now Playing's colours follow the artwork.
 
 **Windows**

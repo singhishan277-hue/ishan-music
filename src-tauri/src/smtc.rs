@@ -58,8 +58,8 @@ pub fn register(app: &AppHandle) {
         }
     };
     let config = PlatformConfig {
-        display_name: "Ishan Music",
-        dbus_name: "dot_music",
+        display_name: "Kishuu Music",
+        dbus_name: "kishuu_music",
         hwnd: Some(hwnd.0 as *mut std::ffi::c_void),
     };
     let mut controls = match MediaControls::new(config) {

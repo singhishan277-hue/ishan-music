@@ -331,7 +331,7 @@ async function handleApi(req: any, res: any, next: () => void) {
 
 function browserSearchPlugin(): Plugin {
   return {
-    name: 'ishan-browser-search',
+    name: 'kishuu-browser-search',
     configureServer(server) {
       server.middlewares.use((req, res, next) => void handleApi(req, res, next))
     },

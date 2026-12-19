@@ -4,8 +4,8 @@
  * The additional data binds each message to one phone and one direction ("<peer>|up").
  */
 
-export const PAIR_INFO = "dot-music remote pair v1";
-export const DEVICE_INFO = "dot-music remote device v1";
+export const PAIR_INFO = "kishuu-music remote pair v1";
+export const DEVICE_INFO = "kishuu-music remote device v1";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();

@@ -19,7 +19,7 @@ function UpiRow({ id }: { id: string }) {
   return (
     <div className="upi-row">
       <span className="upi-label">UPI (India)</span>
-      <a className="upi-id" href={`upi://pay?pa=${encodeURIComponent(id)}&pn=${encodeURIComponent("Ishan Music")}&cu=INR`}>
+      <a className="upi-id" href={`upi://pay?pa=${encodeURIComponent(id)}&pn=${encodeURIComponent("Kishuu Music")}&cu=INR`}>
         {id}
       </a>
       <button type="button" className="upi-copy" onClick={() => void copy()} aria-label="Copy the UPI ID">
@@ -56,7 +56,7 @@ export function Community() {
           <Heart size={22} aria-hidden="true" />
           <h3>Support the project</h3>
           <p>
-            Ishan Music is free and open source, built by one person. A star helps other people find it
+            Kishuu Music is free and open source, built by one person. A star helps other people find it
             {SPONSOR_URL || TIP_URL || UPI_ID ? ", and a tip keeps it going" : ""}.
             {TIP_URL ? " In India, tip by UPI; from anywhere, by card." : ""}
           </p>

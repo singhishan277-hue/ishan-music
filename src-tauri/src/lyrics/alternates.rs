@@ -28,32 +28,32 @@ mod bridge {
     use std::ffi::{c_char, CStr, CString};
 
     unsafe extern "C" {
-        fn dot_romanize(input: *const c_char) -> *mut c_char;
-        fn dot_translate(input: *const c_char) -> *mut c_char;
-        fn dot_alternates_free(pointer: *mut c_char);
+        fn kishuu_romanize(input: *const c_char) -> *mut c_char;
+        fn kishuu_translate(input: *const c_char) -> *mut c_char;
+        fn kishuu_alternates_free(pointer: *mut c_char);
     }
 
     fn call(f: unsafe extern "C" fn(*const c_char) -> *mut c_char, request: &Value) -> Option<Value> {
         let input = CString::new(request.to_string()).ok()?;
         // SAFETY: the Swift side reads the NUL-terminated input, returns a strdup'd string (or
-        // null) and expects it back in dot_alternates_free.
+        // null) and expects it back in kishuu_alternates_free.
         unsafe {
             let out = f(input.as_ptr());
             if out.is_null() {
                 return None;
             }
             let text = CStr::from_ptr(out).to_string_lossy().into_owned();
-            dot_alternates_free(out);
+            kishuu_alternates_free(out);
             serde_json::from_str(&text).ok()
         }
     }
 
     pub fn romanize(request: &Value) -> Option<Value> {
-        call(dot_romanize, request)
+        call(kishuu_romanize, request)
     }
 
     pub fn translate(request: &Value) -> Option<Value> {
-        call(dot_translate, request)
+        call(kishuu_translate, request)
     }
 }
 

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 
 /**
- * Cinematic opening curtain, copied from the Ishan portfolio intro:
+ * Cinematic opening curtain, copied from the Kishuu portfolio intro:
  * two crimson panels, a big Anton wordmark, a thin load bar and a mono line.
  * Shows once per app load. It never blocks clicks, and it skips itself when
  * the system asks for reduced motion.
  */
-export default function IshanIntro() {
+export default function KishuuIntro() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -22,13 +22,13 @@ export default function IshanIntro() {
   if (done) return null;
 
   return (
-    <div className="ishan-intro" aria-hidden="true">
-      <div className="ishan-intro__panel ishan-intro__panel--l" />
-      <div className="ishan-intro__panel ishan-intro__panel--r" />
-      <div className="ishan-intro__content">
-        <span className="ishan-intro__word">Ishan</span>
-        <span className="ishan-intro__bar" />
-        <span className="ishan-intro__meta">Multidisciplinary creator — India</span>
+    <div className="kishuu-intro" aria-hidden="true">
+      <div className="kishuu-intro__panel kishuu-intro__panel--l" />
+      <div className="kishuu-intro__panel kishuu-intro__panel--r" />
+      <div className="kishuu-intro__content">
+        <span className="kishuu-intro__word">Kishuu</span>
+        <span className="kishuu-intro__bar" />
+        <span className="kishuu-intro__meta">Multidisciplinary creator — India</span>
       </div>
     </div>
   );

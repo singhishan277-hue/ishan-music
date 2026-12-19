@@ -1,7 +1,7 @@
 # Mood tiles on Home: design
 
 Status: approved 2026-12-09 and built (photos still to come). Code is on branch `feat/mood-tiles` (from `main`),
-in the working copy at `/Users/anshbhatt/Developer/dot-music-mood-tiles`.
+in the working copy at `/Users/kishuu/Developer/kishuu-music-mood-tiles`.
 
 ## What and why
 

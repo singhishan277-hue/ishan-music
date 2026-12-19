@@ -88,7 +88,7 @@ check(
 );
 
 // 2. Creator is host.
-const host = track(await member("Ansh", { create: true }));
+const host = track(await member("Kishuu", { create: true }));
 check(
   host.first.t === "welcome" && host.first.state.members[host.id]?.role === "host",
   "the creator is host",

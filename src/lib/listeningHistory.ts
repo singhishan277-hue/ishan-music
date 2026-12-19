@@ -1,7 +1,7 @@
 import type { HomeSection, SearchResult } from "./search";
 
 /**
- * Listening history = songs played in Ishan Music (kept here, with the time of each
+ * Listening history = songs played in Kishuu Music (kept here, with the time of each
  * play) + YouTube Music's history (pulled down, one way). The app never relies on
  * its plays reaching YouTube: record_playback is best effort, so local plays are
  * kept for good and merged with YouTube's list; a song in both shows once.
@@ -14,13 +14,13 @@ export interface LocalPlay {
 export interface StoredHistory {
   /** YouTube's history shelves as of the last successful sync. */
   youtube: HomeSection[];
-  /** Songs played in Ishan Music, newest first. */
+  /** Songs played in Kishuu Music, newest first. */
   localPlays: LocalPlay[];
   /** When `youtube` was last fetched (ms); null before the first sync or when signed out. */
   syncedAt: number | null;
 }
 
-const STORAGE_KEY = "dot_music_listening_history_v1";
+const STORAGE_KEY = "kishuu_music_listening_history_v1";
 const MAX_LOCAL_PLAYS = 200;
 const MAX_YOUTUBE_ITEMS = 300;
 /** YouTube's history is re-fetched when the saved copy is older than this. */

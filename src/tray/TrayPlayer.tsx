@@ -97,7 +97,7 @@ export function TrayPlayer() {
         <span className="tray-empty-mark">(•)</span>
         <p className="tray-empty-title">Nothing playing</p>
         <button type="button" className="tray-link" onClick={openApp}>
-          Open Ishan Music <ArrowUpRight size={13} />
+          Open Kishuu Music <ArrowUpRight size={13} />
         </button>
       </main>
     );
@@ -241,7 +241,7 @@ export function TrayPlayer() {
           <MessageSquareQuote size={17} />
         </button>
         <button type="button" className="tray-link" onClick={openApp}>
-          Open Ishan Music <ArrowUpRight size={13} />
+          Open Kishuu Music <ArrowUpRight size={13} />
         </button>
         <button
           type="button"

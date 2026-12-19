@@ -12,7 +12,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="nav">
-        <a href="/" className="logo" aria-label="Ishan Music home">
+        <a href="/" className="logo" aria-label="Kishuu Music home">
           dot(<span className="logo-dot" />)music
         </a>
         <nav className="nav-links" aria-label="Site">
@@ -33,7 +33,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <h1 className="guide-title">{guide.h1}</h1>
         <p className="guide-intro">{guide.intro}</p>
         <div className="hero-ctas guide-ctas">
-          <a className="btn btn-red btn-lg" href="/#install">Download Ishan Music</a>
+          <a className="btn btn-red btn-lg" href="/#install">Download Kishuu Music</a>
           <a className="btn btn-ghost btn-lg" href={REPO_URL}>See the code on GitHub</a>
         </div>
         <p className="guide-meta">Free and open source · Mac (Apple silicon or Intel, macOS 13+) and Windows 10 or 11</p>
@@ -81,10 +81,10 @@ export function GuidePage({ guide }: { guide: Guide }) {
         )}
 
         <section className="guide-section guide-more" aria-labelledby="guide-more-title">
-          <h2 id="guide-more-title">More about Ishan Music</h2>
+          <h2 id="guide-more-title">More about Kishuu Music</h2>
           <ul className="guide-links">
             <li>
-              <a href="/">Everything Ishan Music does</a>
+              <a href="/">Everything Kishuu Music does</a>
             </li>
             {others.map((link) => (
               <li key={link.slug}>
@@ -95,7 +95,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         </section>
       </main>
       <footer className="footer">
-        <a href="/" className="logo" aria-label="Ishan Music home">
+        <a href="/" className="logo" aria-label="Kishuu Music home">
           dot(<span className="logo-dot" />)music
         </a>
         <nav className="footer-links" aria-label="Project">
@@ -104,7 +104,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <a href={ISSUES_URL}>Report an issue</a>
         </nav>
         <p className="footer-note">
-          Built by Ansh Bhatt · Not affiliated with YouTube or Google · Song titles and cover art belong to their artists and labels.
+          Built by Ishan Singh · Not affiliated with YouTube or Google · Song titles and cover art belong to their artists and labels.
         </p>
       </footer>
     </>

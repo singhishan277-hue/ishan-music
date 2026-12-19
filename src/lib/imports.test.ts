@@ -7,7 +7,7 @@ const source: ExternalPlaylist = {
   kind: "Playlist",
   title: "Road Trip",
   description: "",
-  owner: "Ansh",
+  owner: "Kishuu",
   coverUrl: "https://i.scdn.co/cover",
   tracks: [
     { title: "Found", artist: "A", durationMs: 185_000, coverUrl: "https://i.scdn.co/a" },

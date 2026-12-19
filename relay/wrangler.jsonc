@@ -1,8 +1,8 @@
 {
-  // dot(.)music Phone Remote relay: serves the phone page and passes end-to-end encrypted
+  // Kishuu Music Phone Remote relay: serves the phone page and passes end-to-end encrypted
   // messages between a Mac and its paired phones. It never sees what's inside them.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dot-music-remote",
+  "name": "kishuu-music-remote",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-01",
   "assets": {

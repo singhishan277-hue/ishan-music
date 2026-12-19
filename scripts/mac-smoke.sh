@@ -1,10 +1,10 @@
 #!/bin/sh
 # Opens a universal build twice, as Apple silicon and as Intel (through Rosetta), and keeps a
 # screenshot of each and which kind of code ran, in ./smoke. For CI on an Apple-silicon Mac.
-#   sh scripts/mac-smoke.sh path/to/dot-music.app
+#   sh scripts/mac-smoke.sh path/to/kishuu-music.app
 set -u
-APP="${1:?usage: scripts/mac-smoke.sh <dot-music.app>}"
-BIN="$APP/Contents/MacOS/dot-music"
+APP="${1:?usage: scripts/mac-smoke.sh <kishuu-music.app>}"
+BIN="$APP/Contents/MacOS/kishuu-music"
 mkdir -p smoke
 lipo -archs "$BIN" > smoke/archs.txt 2>&1
 # Rosetta, for the Intel half; already there on most machines.

@@ -16,12 +16,12 @@ const NEGATIVE_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const subscribers = new Map<string, Set<(url: string) => void>>();
 
 // Cache configuration. v2: v1 could hold 16:9 video frames for songs that have square covers.
-const STORAGE_KEY = "dot_highres_image_cache_v2";
+const STORAGE_KEY = "kishuu_highres_image_cache_v2";
 const MAX_CACHE_ENTRIES = 1200;
 
 // Restore verified cache from localStorage on startup
 try {
-  localStorage.removeItem("dot_highres_image_cache");
+  localStorage.removeItem("kishuu_highres_image_cache");
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     const parsed = JSON.parse(saved) as Record<string, string>;

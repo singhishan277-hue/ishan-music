@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>Ishan Music listens only to its own music playback to sync visuals to the beat. Audio is analysed on your Mac and never recorded or sent anywhere.</string>
+	<string>Kishuu Music listens only to its own music playback to sync visuals to the beat. Audio is analysed on your Mac and never recorded or sent anywhere.</string>
 </dict>
 </plist>

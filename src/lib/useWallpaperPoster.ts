@@ -172,7 +172,7 @@ export function useWallpaperPoster({
           readyRef.current.add(`${nextVideoId}|${skin}|${theme}`);
         }, NEXT_AFTER_MS);
       } catch (error) {
-        console.warn("[Ishan Music] Wallpaper poster failed:", error);
+        console.warn("[Kishuu Music] Wallpaper poster failed:", error);
       }
     }, ready ? 0 : SETTLE_MS);
 

@@ -56,9 +56,9 @@ export function songTrack(cover: string): SearchResult {
  */
 export function seedAppStorage(cover: string) {
   try {
-    localStorage.setItem("dot_feedback", JSON.stringify({ sound: false, haptics: false }));
-    localStorage.setItem("dot_player_skin", "apple");
-    localStorage.setItem("dot_highres_image_cache_v2", JSON.stringify({ [SONG_ID]: cover }));
+    localStorage.setItem("kishuu_feedback", JSON.stringify({ sound: false, haptics: false }));
+    localStorage.setItem("kishuu_player_skin", "apple");
+    localStorage.setItem("kishuu_highres_image_cache_v2", JSON.stringify({ [SONG_ID]: cover }));
   } catch {
     // Storage blocked: the app still works, it just probes for artwork once.
   }

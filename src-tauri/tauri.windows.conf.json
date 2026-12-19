@@ -2,7 +2,7 @@
   "app": {
     "windows": [
       {
-        "title": "Ishan Music",
+        "title": "Kishuu Music",
         "width": 800,
         "height": 600,
         "minWidth": 760,
@@ -22,7 +22,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
-        "https://github.com/ansh-logics/Dot-Play/releases/download/windows-latest/latest.json"
+        "https://github.com/singhishan277-hue/ishan-music/releases/download/windows-latest/latest.json"
       ],
       "windows": {
         "installMode": "passive"

@@ -1,5 +1,5 @@
 /**
- * Ishan Music Phone Remote relay.
+ * Kishuu Music Phone Remote relay.
  *
  * Each Mac owns one room (a Durable Object named by a random 128-bit id). The Mac connects
  * as the host with a secret token; phones connect as clients with a random peer id. The
@@ -210,7 +210,7 @@ export class Room extends DurableObject<Env> {
 }
 
 /** What someone sees opening an invite link in a browser. */
-const PARTY_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listen Together · Ishan Music</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0f;color:#f2f2f5;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;padding:24px}h1{font-size:22px;margin:0 0 8px}p{margin:0;color:#a4a4b0;max-width:28em}</style></head><body><main><h1>You're invited to Listen Together</h1><p>Open Ishan Music, choose Listen Together, then Join, and paste this page's link.</p></main></body></html>`;
+const PARTY_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listen Together · Kishuu Music</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0f;color:#f2f2f5;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;padding:24px}h1{font-size:22px;margin:0 0 8px}p{margin:0;color:#a4a4b0;max-width:28em}</style></head><body><main><h1>You're invited to Listen Together</h1><p>Open Kishuu Music, choose Listen Together, then Join, and paste this page's link.</p></main></body></html>`;
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {

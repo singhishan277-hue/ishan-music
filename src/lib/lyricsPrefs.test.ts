@@ -60,7 +60,7 @@ describe("readProviderSettings", () => {
   });
 
   it("survives broken stored data", () => {
-    localStorage.setItem("dot_lyrics_providers_v1", "{not json");
+    localStorage.setItem("kishuu_lyrics_providers_v1", "{not json");
     expect(readProviderSettings(["A"])).toEqual([{ name: "A", on: true }]);
   });
 });

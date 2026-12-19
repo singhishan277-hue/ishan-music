@@ -8,15 +8,15 @@ What the automated checks already cover: the room rules (unit tests), the relay 
    ```bash
    cd relay && npm run deploy
    ```
-2. Two machines (or one machine running two builds) signed in to dot(.)music. Call them **A** (host) and **B**.
-   - To test against a local relay instead: `npx wrangler dev --port 8787` in `relay/`, and build/run the app with `VITE_DOT_RELAY=http://127.0.0.1:8787`.
+2. Two machines (or one machine running two builds) signed in to Kishuu Music. Call them **A** (host) and **B**.
+   - To test against a local relay instead: `npx wrangler dev --port 8787` in `relay/`, and build/run the app with `VITE_KISHUU_RELAY=http://127.0.0.1:8787`.
 
 ## Checks
 
 | # | Do | Expect |
 |---|----|--------|
 | 1 | A: sidebar → Listen Together → enter a name → **Start a room** → **Copy Link**. B: Listen Together → paste → **Join**. | Both panels show "Live · in sync" and 2 people; A is "Host". Sidebar pill: "Listening together · 2". |
-| 2 | A: play a song. | Both start together (within about a third of a second). B's pill: "Ansh played *Song*". |
+| 2 | A: play a song. | Both start together (within about a third of a second). B's pill: "Kishuu played *Song*". |
 | 3 | A: pause mid-song. | Both stop on the same word. Times match exactly. |
 | 4 | A: seek with the scrubber; then use the media keys / menu bar popover. | B jumps to the same spot each time. |
 | 5 | B: press pause, skip, shuffle; try the menu bar popover and Phone Remote too. | Nothing changes for the room; B sees "The host controls playback in this room." Shuffle/repeat/speed say "That's off while you're in Listen Together." |
