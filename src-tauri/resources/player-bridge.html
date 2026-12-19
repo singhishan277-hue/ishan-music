@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>DOT Music Audio Engine</title>
+  <title>Ishan Music Audio Engine</title>
   <style>
     html,
     body {
@@ -48,13 +48,13 @@
 
       function postToParent(data) {
         if (!expectedParentOrigin) {
-          console.warn("[DOT Player Bridge] Missing expectedParentOrigin");
+          console.warn("[Ishan Player Bridge] Missing expectedParentOrigin");
           return;
         }
         try {
           window.parent.postMessage(data, expectedParentOrigin);
         } catch (e) {
-          console.error("[DOT Player Bridge] postMessage failed:", e);
+          console.error("[Ishan Player Bridge] postMessage failed:", e);
         }
       }
 

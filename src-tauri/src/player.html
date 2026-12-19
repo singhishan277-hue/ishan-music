@@ -48,13 +48,13 @@
 
       function postToParent(data) {
         if (!expectedParentOrigin) {
-          console.warn("[DOT Player Bridge] Missing expectedParentOrigin");
+          console.warn("[Ishan Player Bridge] Missing expectedParentOrigin");
           return;
         }
         try {
           window.parent.postMessage(data, expectedParentOrigin);
         } catch (e) {
-          console.error("[DOT Player Bridge] postMessage failed:", e);
+          console.error("[Ishan Player Bridge] postMessage failed:", e);
         }
       }
 
