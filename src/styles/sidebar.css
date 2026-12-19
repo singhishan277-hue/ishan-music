@@ -27,23 +27,18 @@
 }
 
 .brand-dot-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: #141416;
-  border: 1px solid var(--border-glass);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 106, 168, 0.35);
 }
 
-.brand-red-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-red);
-  box-shadow: 0 0 10px var(--accent-red-glow);
+.brand-dot-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand-title-wrap {

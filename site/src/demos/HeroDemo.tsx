@@ -144,7 +144,8 @@ function Sidebar() {
   return (
     <div className="dmh-side">
       <div className="dmh-logo">
-        dot(<span className="dmh-logo__dot" />)music
+        <img src="/favicon.svg" alt="" className="dmh-logo__mark" />
+        <span>Kishuu</span>
       </div>
       <Bar w={46} h={4} tone={2} className="dmh-side__label" />
       {nav.map((n, i) => (

@@ -55,6 +55,7 @@
 .dmh-logo {
   display: flex;
   align-items: center;
+  gap: 7px;
   height: 28px;
   padding: 0 8px;
   margin-bottom: 16px;
@@ -64,12 +65,11 @@
   color: #fff;
 }
 
-.dmh-logo__dot {
-  width: 6px;
-  height: 6px;
-  margin: 2px 2px 0;
-  border-radius: 50%;
-  background: var(--dmh-red);
+.dmh-logo__mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .dmh-side__label {

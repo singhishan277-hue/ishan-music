@@ -13,7 +13,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="nav">
         <a href="/" className="logo" aria-label="Kishuu Music home">
-          dot(<span className="logo-dot" />)music
+          <img src="/favicon.svg" alt="" className="logo-mark" />
+          <span>Kishuu</span>
         </a>
         <nav className="nav-links" aria-label="Site">
           <a href="/#styles">Styles</a>
@@ -96,7 +97,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
       </main>
       <footer className="footer">
         <a href="/" className="logo" aria-label="Kishuu Music home">
-          dot(<span className="logo-dot" />)music
+          <img src="/favicon.svg" alt="" className="logo-mark" />
+          <span>Kishuu</span>
         </a>
         <nav className="footer-links" aria-label="Project">
           <a href={REPO_URL}>GitHub</a>

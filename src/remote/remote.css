@@ -56,24 +56,23 @@ button {
   display: grid;
   place-items: center;
   border-radius: 24px;
-  background: #141416;
-  border: 1px solid var(--line);
+  background: transparent;
 }
 
 .rm-mark.is-breathing { animation: rm-breathe 1.6s ease-in-out infinite; }
-.rm-mark .rm-brand-dot { width: 16px; height: 16px; }
+.rm-mark .rm-brand-dot { width: 64px; height: 64px; border-radius: 19px; }
 
 @keyframes rm-breathe {
-  50% { transform: scale(1.08); box-shadow: 0 0 44px rgba(215, 25, 33, 0.25); }
+  50% { transform: scale(1.08); box-shadow: 0 0 44px rgba(255, 106, 168, 0.45); }
 }
 
 .rm-brand-dot {
   display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 10px var(--red-glow);
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(255, 106, 168, 0.4);
 }
 
 /* ---------- Layout ---------- */

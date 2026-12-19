@@ -97,7 +97,7 @@ export function RemoteApp() {
 
       <header className="rm-top">
         <span className="rm-brand">
-          <span className="rm-brand-dot" /> Kishuu Music
+          <img src="/favicon.svg" alt="" className="rm-brand-dot" /> Kishuu Music
         </span>
         {(connection.kind === "reconnecting" || connection.kind === "checking") && (
           <span className="rm-pill">{connection.kind === "checking" ? "Connecting…" : "Reconnecting…"}</span>
@@ -177,7 +177,7 @@ function Splash({ text, sub, breathing }: { text: string; sub?: string; breathin
   return (
     <div className="rm-splash">
       <div className={`rm-mark ${breathing ? "is-breathing" : ""}`} aria-hidden="true">
-        <span className="rm-brand-dot" />
+        <img src="/favicon.svg" alt="" className="rm-brand-dot" />
       </div>
       <h1>{text}</h1>
       {sub && <p>{sub}</p>}

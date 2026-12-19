@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 /**
- * Cinematic opening curtain, copied from the Kishuu portfolio intro:
- * two crimson panels, a big Anton wordmark, a thin load bar and a mono line.
+ * Cute opening curtain: soft blush pink panels, a glossy pink "K" badge,
+ * a rounded Fredoka wordmark, floating sparkles and a bouncy load bar.
  * Shows once per app load. It never blocks clicks, and it skips itself when
  * the system asks for reduced motion.
  */
@@ -25,10 +25,21 @@ export default function KishuuIntro() {
     <div className="kishuu-intro" aria-hidden="true">
       <div className="kishuu-intro__panel kishuu-intro__panel--l" />
       <div className="kishuu-intro__panel kishuu-intro__panel--r" />
+      <div className="kishuu-intro__blob kishuu-intro__blob--a" />
+      <div className="kishuu-intro__blob kishuu-intro__blob--b" />
       <div className="kishuu-intro__content">
+        <span className="kishuu-intro__sparkle kishuu-intro__sparkle--a">✦</span>
+        <span className="kishuu-intro__sparkle kishuu-intro__sparkle--b">♥</span>
+        <span className="kishuu-intro__sparkle kishuu-intro__sparkle--c">✦</span>
+        <span className="kishuu-intro__sparkle kishuu-intro__sparkle--d">♡</span>
+        <span className="kishuu-intro__badge">
+          <img src="/favicon.svg" alt="" draggable={false} />
+        </span>
         <span className="kishuu-intro__word">Kishuu</span>
-        <span className="kishuu-intro__bar" />
-        <span className="kishuu-intro__meta">Multidisciplinary creator — India</span>
+        <span className="kishuu-intro__meta">your music, every mood</span>
+        <span className="kishuu-intro__bar">
+          <span className="kishuu-intro__bar-fill" />
+        </span>
       </div>
     </div>
   );

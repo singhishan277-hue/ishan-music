@@ -1430,7 +1430,7 @@ function App() {
         <aside className="app-sidebar">
           <div className="sidebar-brand">
             <div className="brand-dot-logo">
-              <span className="brand-red-dot" />
+              <img src="/favicon.svg" alt="" draggable={false} />
             </div>
             <div className="brand-title-wrap">
               <span className="brand-title">Kishuu Music</span>

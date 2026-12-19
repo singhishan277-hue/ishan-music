@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/><path d="M20 14a24 24 0 0 0 0 36M44 14a24 24 0 0 1 0 36" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="#d71921"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="kishuu-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd6e8"/>
+      <stop offset="0.45" stop-color="#ff9ec8"/>
+      <stop offset="1" stop-color="#ff6aa8"/>
+    </linearGradient>
+    <linearGradient id="kishuu-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="kishuu-k" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fff3f9"/>
+    </linearGradient>
+    <filter id="kishuu-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#c92a68" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="132" fill="url(#kishuu-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="132" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="10"/>
+  <ellipse cx="256" cy="112" rx="188" ry="82" fill="url(#kishuu-gloss)" opacity="0.55"/>
+  <g fill="none" stroke="url(#kishuu-k)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" filter="url(#kishuu-shadow)">
+    <path d="M186 158 Q185 256 186 354"/>
+    <path d="M280 254 L348 164"/>
+    <path d="M280 266 L358 354"/>
+  </g>
+  <path d="M400 108 c-8-11 -25-9 -30 4 c-5 11 2 23 30 40 c28-17 35-29 30-40 c-5-13 -22-15 -30-4 z" fill="#ffffff" opacity="0.92"/>
+  <circle cx="152" cy="382" r="12" fill="#ffffff" opacity="0.7"/>
+</svg>
