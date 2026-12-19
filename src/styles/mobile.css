@@ -1,0 +1,479 @@
+/* ==========================================================================
+   Phone layout (Android app and narrow browser windows).
+   Desktop keeps its sidebar; on a narrow screen the sidebar is replaced by a
+   top bar, a bottom navigation bar and a compact player bar.
+   ========================================================================== */
+
+.mobile-topbar,
+.mobile-dock {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --panel-gap: 0px;
+    --panel-radius: 0px;
+    --topbar-height: 58px;
+    --space-section: 30px;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  .music-app-layout {
+    height: 100dvh;
+    width: 100vw;
+  }
+
+  /* The desktop sidebar becomes bottom navigation (MobileDock). */
+  .app-sidebar {
+    display: none;
+  }
+
+  .app-body-container::before,
+  .app-body-container::after {
+    display: none;
+  }
+
+  .app-main-area {
+    margin: 0;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .app-body-container {
+    height: 100%;
+  }
+
+  /* Compact brand bar at the top. */
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    padding: 0 14px 0 16px;
+    z-index: 46;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 70%, rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+  }
+
+  .mobile-topbar > * {
+    pointer-events: auto;
+  }
+
+  .mobile-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .mobile-topbar-brand .brand-dot-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mobile-topbar-brand .brand-title {
+    font-size: 17px;
+  }
+
+  .mobile-topbar-btn {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .mobile-topbar-btn:active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  /* Search bar sits under the brand bar. */
+  .app-top-bar {
+    top: 46px;
+    height: 54px;
+    min-height: 54px;
+    padding: 0 12px;
+  }
+
+  .top-search-input {
+    height: 44px;
+    font-size: 16px; /* stops Android from zooming into the field */
+  }
+
+  .top-search-input::placeholder {
+    font-size: 14px;
+  }
+
+  .top-search-panel {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .top-search-row {
+    height: 44px;
+  }
+
+  .top-search-row-remove {
+    width: 36px;
+    height: 36px;
+    opacity: 1;
+  }
+
+  /* The account picture in the page corner makes room for the brand bar. */
+  .app-main-area > .sidebar-account-container {
+    display: none;
+  }
+
+  .app-main-content {
+    padding: 0 14px 24px;
+    padding-top: 112px;
+    padding-bottom: 180px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-main-content::-webkit-scrollbar {
+    width: 0;
+  }
+
+  /* Bottom dock: mini player + navigation. */
+  .mobile-dock {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex: none;
+    z-index: 70;
+    background: rgba(8, 8, 10, 0.96);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-player-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 10px 8px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  }
+
+  .mobile-player-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    padding: 2px 0;
+    cursor: pointer;
+  }
+
+  .mobile-player-art {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex: none;
+    background: #141418;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-player-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mobile-player-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mobile-player-title {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-player-artist {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-player-btn {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .mobile-player-btn:disabled {
+    opacity: 0.4;
+  }
+
+  .mobile-player-btn.play {
+    background: #fff;
+    color: #000;
+  }
+
+  .mobile-player-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .mobile-tabs {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    height: 58px;
+  }
+
+  .mobile-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    padding: 4px 0 6px;
+  }
+
+  .mobile-tab.is-active {
+    color: #fff;
+  }
+
+  .mobile-tab.is-active svg {
+    color: var(--accent-red);
+  }
+
+  /* Touch targets and spacing in the content. */
+  .content-section {
+    gap: 12px;
+  }
+
+  .shelf-grid,
+  .shelf-cards,
+  .shelf-row {
+    gap: 12px;
+  }
+
+  .shelf-cards,
+  .shelf-grid {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  }
+
+  .mood-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .playlist-track-row,
+  .track-row,
+  .history-row {
+    min-height: 56px;
+  }
+
+  .playlist-view-container,
+  .artist-view-container,
+  .history-view-container,
+  .library-view-container,
+  .search-landing-container,
+  .search-results-container {
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 24px;
+  }
+
+  .playlist-header,
+  .artist-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .playlist-header-art,
+  .artist-hero-art {
+    width: 132px;
+    height: 132px;
+  }
+
+  .playlist-title,
+  .artist-name {
+    font-size: 22px;
+  }
+
+  /* Modals: nearly full screen, with a horizontal settings nav. */
+  .nothing-modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .nothing-modal-card {
+    max-height: 92dvh;
+    border-radius: 20px;
+  }
+
+  .nothing-modal-body {
+    max-height: calc(92dvh - 58px);
+    padding: 16px;
+  }
+
+  .nothing-modal-header {
+    padding: 12px 14px 12px 18px;
+  }
+
+  .nothing-modal-close-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .settings-modal .nothing-modal-body {
+    flex-direction: column;
+    height: auto;
+    max-height: calc(92dvh - 58px);
+    overflow: hidden;
+  }
+
+  .settings-nav {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: none;
+  }
+
+  .settings-nav-item {
+    flex: none;
+    padding: 8px 12px;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  .settings-nav-item.is-on::after {
+    display: none;
+  }
+
+  .settings-nav-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .settings-pane {
+    padding: 14px 16px 20px;
+    gap: 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .settings-pane-title {
+    font-size: 22px;
+  }
+
+  .settings-row {
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .settings-switch {
+    flex: none;
+  }
+
+  .settings-segmented {
+    flex-wrap: wrap;
+  }
+
+  .shortcuts-grid,
+  .support-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .support-tile {
+    min-height: 56px;
+  }
+
+  /* Context menu and toast near the thumb. */
+  .music-context-menu {
+    max-width: calc(100vw - 16px);
+  }
+
+  .nothing-toast-container {
+    bottom: 150px;
+    width: calc(100vw - 24px);
+  }
+
+  /* Now Playing: touch-friendly controls. */
+  .np-topbar {
+    padding-top: max(10px, env(safe-area-inset-top, 0px));
+  }
+
+  .np-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .np-close-btn,
+  .np-sheet-handle {
+    min-height: 44px;
+  }
+
+  /* Intro: keep the same cute blush look, fit the phone width. */
+  .kishuu-intro__word {
+    font-size: clamp(3.2rem, 19vw, 5.6rem);
+  }
+
+  .kishuu-intro__badge {
+    width: clamp(4.8rem, 24vw, 6.2rem);
+    height: clamp(4.8rem, 24vw, 6.2rem);
+  }
+
+  .kishuu-intro__bar {
+    bottom: max(2.6rem, env(safe-area-inset-bottom, 0px) + 2rem);
+  }
+}

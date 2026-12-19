@@ -1,0 +1,172 @@
+# Builds the Android APK (arm64) and attaches it to a GitHub Release.
+#
+# Triggers:
+#   - push of a version tag (v1.8.7, v1.9.0, ...)
+#   - manually from Actions -> Android Release -> Run workflow
+#
+# No extra secrets are needed: the workflow makes a fresh release keystore on the runner
+# with keytool (so the APK is signed and installable), builds the APK, and uploads it to the
+# same GitHub Release as the Windows installer.
+name: Android Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create or update (leave empty to use v<app version>)'
+        required: false
+        default: ''
+      notes:
+        description: 'Release notes (Markdown)'
+        required: false
+        default: 'Android APK for Kishuu Music.'
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      REPO: ${{ github.repository }}
+      NDK_VERSION: 27.0.12077973
+      ANDROID_PLATFORM: android-36
+      ANDROID_BUILD_TOOLS: 36.0.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;${ANDROID_PLATFORM}" \
+            "build-tools;${ANDROID_BUILD_TOOLS}" \
+            "ndk;${NDK_VERSION}"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: android-aarch64
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Compute release tag and version
+        run: |
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${{ github.ref_name }}"
+          elif [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="v$VERSION"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "Building Kishuu Music $VERSION for tag $TAG"
+
+      - name: Make a release keystore
+        run: |
+          KEYSTORE="$RUNNER_TEMP/kishuu-release.keystore"
+          PASS=$(openssl rand -hex 16)
+          keytool -genkeypair -v -keystore "$KEYSTORE" -alias kishuu \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=Kishuu Music, OU=Kishuu, O=Kishuu Music, L=India, S=India, C=IN"
+          echo "ANDROID_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=kishuu" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+
+      - name: Build Android APK
+        run: |
+          npx tauri android build --apk --target aarch64
+
+      - name: Collect and verify APK
+        run: |
+          mapfile -t APKS < <(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" ! -name "*unsigned*" | sort)
+          if [ ${#APKS[@]} -eq 0 ]; then
+            echo "No release APK was produced." >&2
+            find src-tauri/gen/android/app/build/outputs -name "*.apk" || true
+            exit 1
+          fi
+          printf 'APKs:\n%s\n' "${APKS[@]}"
+          APK=""
+          for f in "${APKS[@]}"; do
+            case "$f" in
+              *arm64*release*) APK="$f"; break ;;
+              *) if [ -z "$APK" ]; then APK="$f"; fi ;;
+            esac
+          done
+          if [ -z "$APK" ]; then
+            echo "No signed APK was produced." >&2
+            exit 1
+          fi
+          APKSIGNER="$ANDROID_HOME/build-tools/${ANDROID_BUILD_TOOLS}/apksigner"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          OUT="Kishuu.Music_${VERSION}_arm64.apk"
+          cp "$APK" "$OUT"
+          ls -lh "$OUT"
+          sha256sum "$OUT" | tee "$OUT.sha256"
+          echo "APK_FILE=$OUT" >> "$GITHUB_ENV"
+          echo "APK_SIZE=$(stat -c%s "$OUT")" >> "$GITHUB_ENV"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kishuu-music-android-apk
+          path: |
+            Kishuu.Music_*_arm64.apk
+            Kishuu.Music_*_arm64.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          BODY="${NOTES:-Android APK for Kishuu Music ${VERSION}.}"
+          BODY="${BODY}"$'\n\n'"**Android APK (arm64, 64-bit phones):** \`${APK_FILE}\` ($(numfmt --to=iec "${APK_SIZE}")), signed release build. SHA-256 in \`${APK_FILE}.sha256\`."
+          ASSETS=("$APK_FILE" "$APK_FILE.sha256")
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --repo "$REPO" --clobber
+            echo "Uploaded APK to existing release $TAG"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            gh release create "$TAG" "${ASSETS[@]}" --repo "$REPO" \
+              --title "Kishuu Music $TAG" --notes "$BODY" \
+              || gh release upload "$TAG" "${ASSETS[@]}" --repo "$REPO" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --repo "$REPO" --target "$GITHUB_SHA" \
+              --title "Kishuu Music $TAG" --notes "$BODY" \
+              || gh release upload "$TAG" "${ASSETS[@]}" --repo "$REPO" --clobber
+          fi
+          echo "Release URL: ${{ github.server_url }}/$REPO/releases/tag/$TAG"

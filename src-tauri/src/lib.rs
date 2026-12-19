@@ -3,6 +3,7 @@ mod audio_probe;
 mod beat;
 mod beat_engine;
 mod credits;
+#[cfg(desktop)]
 mod desktop;
 mod discord;
 mod feed;
@@ -10,6 +11,7 @@ mod fsutil;
 mod genre;
 mod haptics;
 mod import;
+#[cfg(desktop)]
 mod immersive;
 mod library;
 mod wallpaper;
@@ -24,15 +26,19 @@ mod player_server;
 mod playlist;
 mod queue_session;
 mod recommendations;
+#[cfg(desktop)]
 mod remote;
 mod scrobble;
 mod search;
 mod session;
+#[cfg(desktop)]
 mod shortcuts;
 #[cfg(windows)]
 mod smtc;
 mod thumbnails;
+#[cfg(desktop)]
 mod tray;
+#[cfg(desktop)]
 mod updater;
 mod ytmusic;
 
@@ -59,8 +65,10 @@ pub(crate) fn same_webview_flags<'a, R: tauri::Runtime, M: tauri::Manager<R>>(
 
 use player_server::{start_player_server, PlayerServerState};
 use session::SessionState;
-#[cfg(not(debug_assertions))]
-use tauri::{ipc::CapabilityBuilder, Manager, Url};
+#[cfg(desktop)]
+use tauri::Manager;
+#[cfg(all(desktop, not(debug_assertions)))]
+use tauri::{ipc::CapabilityBuilder, Url};
 
 /// Mirrors capabilities/default.json (a test keeps them in sync).
 #[cfg_attr(debug_assertions, allow(dead_code))]
@@ -213,31 +221,37 @@ pub fn run() {
     #[cfg(target_os = "linux")]
     prefer_gpu_compositing();
     let player_port = start_player_server();
-    let local_app_port = if cfg!(debug_assertions) {
-        None
-    } else {
-        Some(portpicker::pick_unused_port().expect("Failed to find an available localhost port"))
-    };
+    #[cfg(all(desktop, not(debug_assertions)))]
+    let local_app_port = Some(portpicker::pick_unused_port().expect("Failed to find an available localhost port"));
+    #[cfg(not(all(desktop, not(debug_assertions))))]
+    let local_app_port: Option<u16> = None;
 
-    let builder = tauri::Builder::default()
+    let mut builder = tauri::Builder::default()
         .manage(SessionState::default())
         .manage(PlayerServerState(player_port))
-        .manage(media_controls::LastNowPlaying::default())
-        .manage(updater::PendingUpdate::default())
-        .manage(desktop::GlobalKeys::default())
-        .manage(remote::RemoteHub::default())
-        // First of all plugins: a second launch hands over to the running copy and quits
-        // before anything else starts.
-        .plugin(desktop::single_instance_plugin())
-        // Info and up only: the default (trace) logs every websocket frame and window event, to the
-        // terminal, the log file and the web views, which slows the app down.
-        .plugin(tauri_plugin_log::Builder::default().level(log::LevelFilter::Info).build())
-        .plugin(tauri_plugin_updater::Builder::new().build())
-        .plugin(tauri_plugin_notification::init())
-        .plugin(desktop::window_state_plugin())
-        .plugin(desktop::autostart_plugin())
-        .plugin(desktop::global_shortcut_plugin());
+        .manage(media_controls::LastNowPlaying::default());
 
+    #[cfg(desktop)]
+    {
+        builder = builder
+            .manage(updater::PendingUpdate::default())
+            .manage(desktop::GlobalKeys::default())
+            .manage(remote::RemoteHub::default())
+            // First of all plugins: a second launch hands over to the running copy and quits
+            // before anything else starts.
+            .plugin(desktop::single_instance_plugin())
+            .plugin(tauri_plugin_updater::Builder::new().build())
+            .plugin(tauri_plugin_notification::init())
+            .plugin(desktop::window_state_plugin())
+            .plugin(desktop::autostart_plugin())
+            .plugin(desktop::global_shortcut_plugin());
+    }
+
+    // Info and up only: the default (trace) logs every websocket frame and window event, to the
+    // terminal, the log file and the web views, which slows the app down.
+    builder = builder.plugin(tauri_plugin_log::Builder::default().level(log::LevelFilter::Info).build());
+
+    #[cfg(desktop)]
     let builder = if let Some(port) = local_app_port {
         builder.plugin(
             tauri_plugin_localhost::Builder::new(port)
@@ -250,17 +264,19 @@ pub fn run() {
     } else {
         builder
     };
+    #[cfg(not(desktop))]
+    let builder = builder;
+    #[cfg(not(desktop))]
+    let _ = local_app_port;
 
     builder
         .setup(move |app| {
             media_controls::init(app.handle());
 
-            #[cfg(debug_assertions)]
-            let tray_url: Option<tauri::Url> = None;
-            #[cfg(not(debug_assertions))]
+            #[cfg(desktop)]
             let mut tray_url: Option<tauri::Url> = None;
 
-            #[cfg(not(debug_assertions))]
+            #[cfg(all(desktop, not(debug_assertions)))]
             if let Some(port) = local_app_port {
                 let app_url: Url = format!("http://localhost:{port}")
                     .parse()
@@ -293,125 +309,239 @@ pub fn run() {
                     .navigate(app_url)?;
             }
 
-            immersive::init(app.handle(), tray_url.clone());
-            tray::init(app.handle(), tray_url)?;
-            shortcuts::init(app.handle());
-            updater::init(app.handle());
+            #[cfg(desktop)]
+            {
+                immersive::init(app.handle(), tray_url.clone());
+                tray::init(app.handle(), tray_url)?;
+                shortcuts::init(app.handle());
+                updater::init(app.handle());
+            }
 
             session::restore_saved_state(app);
+            #[cfg(desktop)]
             remote::init(app.handle());
             scrobble::init(app.handle());
             wallpaper::init(app.handle());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![
-            search::search_tracks,
-            search::search_all,
-            search::search_more,
-            search::search_suggestions,
-            session::open_login_window,
-            session::get_auth_status,
-            session::logout,
-            feed::get_home_feed,
-            moods::get_mood_mix,
-            moods::get_for_you_mix,
-            feed::get_home_feed_continuation,
-            playlist::get_playlist_details,
-            playlist::get_playlist_continuation,
-            artist::get_artist,
-            thumbnails::get_highres_thumbnails,
-            session::get_user_profile,
-            feed::get_history,
-            feed::get_library_playlists,
-            feed::get_library_tab,
-            playback::record_playback,
-            queue_session::save_queue_session,
-            queue_session::get_queue_session,
-            recommendations::get_related_recommendations,
-            recommendations::get_song_album,
-            credits::get_song_credits,
-            recommendations::get_song,
-            recommendations::get_radio,
-            desktop::notify_song,
-            desktop::get_launch_at_login,
-            desktop::set_launch_at_login,
-            desktop::set_global_shortcuts,
-            library::set_playlist_saved,
-            library::set_artist_subscribed,
-            library::edit_playlist,
-            library::delete_playlist,
-            library::move_playlist_song,
-            player_server::get_player_server_url,
-            lyrics::get_lyrics,
-            lyrics::get_lyrics_candidates,
-            lyrics::lyrics_providers,
-            genre::song_tags,
-            lyrics::alternates::romanize_lyrics,
-            lyrics::alternates::translate_lyrics,
-            haptics::perform_haptic,
-            media_controls::set_now_playing,
-            discord::discord_presence_available,
-            discord::set_discord_activity,
-            discord::stop_discord_presence,
-            scrobble::scrobble_status,
-            scrobble::lastfm_connect,
-            scrobble::lastfm_cancel_connect,
-            scrobble::lastfm_disconnect,
-            scrobble::listenbrainz_connect,
-            scrobble::listenbrainz_disconnect,
-            scrobble::scrobble_now_playing,
-            scrobble::scrobble_listen,
-            media_controls::get_now_playing,
-            other_playback::set_pause_for_other_audio,
-            wallpaper::wallpaper_screens,
-            wallpaper::set_wallpaper_settings,
-            wallpaper::set_wallpaper_posters,
-            wallpaper::restore_wallpaper,
-            wallpaper::wallpaper_missing_posters,
-            wallpaper::wallpaper_store_posters,
-            wallpaper::wallpaper_artwork,
-            links::open_support_link,
-            media_controls::tray_media_control,
-            library::get_like_status,
-            library::rate_song,
-            library::get_playlists_for_song,
-            library::set_song_in_playlist,
-            library::create_playlist,
-            tray::show_main_window,
-            tray::hide_tray_popover,
-            updater::get_pending_update,
-            updater::check_for_update,
-            updater::install_update,
-            immersive::open_immersive,
-            immersive::close_immersive,
-            immersive::set_immersive_idle,
-            immersive::list_immersive_displays,
-            immersive::set_immersive_screens,
-            immersive::set_immersive_display,
-            immersive::leave_immersive_to_player,
-            import::fetch_external_playlist,
-            import::match_track,
-            import::list_local_playlists,
-            import::get_local_playlist,
-            import::save_local_playlist,
-            import::delete_local_playlist,
-            remote::get_remote_status,
-            remote::set_remote_enabled,
-            remote::answer_pair_request,
-            remote::forget_remote_device,
-            remote::set_remote_state,
-            audio_probe::audio_tap_probe,
-            beat_engine::beat_sync_start,
-            beat_engine::beat_sync_stop,
-            beat_engine::beat_sync_status
-        ])
+        .invoke_handler({
+            #[cfg(desktop)]
+            {
+                tauri::generate_handler![
+                    search::search_tracks,
+                    search::search_all,
+                    search::search_more,
+                    search::search_suggestions,
+                    session::open_login_window,
+                    session::get_auth_status,
+                    session::logout,
+                    feed::get_home_feed,
+                    moods::get_mood_mix,
+                    moods::get_for_you_mix,
+                    feed::get_home_feed_continuation,
+                    playlist::get_playlist_details,
+                    playlist::get_playlist_continuation,
+                    artist::get_artist,
+                    thumbnails::get_highres_thumbnails,
+                    session::get_user_profile,
+                    feed::get_history,
+                    feed::get_library_playlists,
+                    feed::get_library_tab,
+                    playback::record_playback,
+                    queue_session::save_queue_session,
+                    queue_session::get_queue_session,
+                    recommendations::get_related_recommendations,
+                    recommendations::get_song_album,
+                    credits::get_song_credits,
+                    recommendations::get_song,
+                    recommendations::get_radio,
+                    desktop::notify_song,
+                    desktop::get_launch_at_login,
+                    desktop::set_launch_at_login,
+                    desktop::set_global_shortcuts,
+                    library::set_playlist_saved,
+                    library::set_artist_subscribed,
+                    library::edit_playlist,
+                    library::delete_playlist,
+                    library::move_playlist_song,
+                    player_server::get_player_server_url,
+                    lyrics::get_lyrics,
+                    lyrics::get_lyrics_candidates,
+                    lyrics::lyrics_providers,
+                    genre::song_tags,
+                    lyrics::alternates::romanize_lyrics,
+                    lyrics::alternates::translate_lyrics,
+                    haptics::perform_haptic,
+                    media_controls::set_now_playing,
+                    discord::discord_presence_available,
+                    discord::set_discord_activity,
+                    discord::stop_discord_presence,
+                    scrobble::scrobble_status,
+                    scrobble::lastfm_connect,
+                    scrobble::lastfm_cancel_connect,
+                    scrobble::lastfm_disconnect,
+                    scrobble::listenbrainz_connect,
+                    scrobble::listenbrainz_disconnect,
+                    scrobble::scrobble_now_playing,
+                    scrobble::scrobble_listen,
+                    media_controls::get_now_playing,
+                    other_playback::set_pause_for_other_audio,
+                    wallpaper::wallpaper_screens,
+                    wallpaper::set_wallpaper_settings,
+                    wallpaper::set_wallpaper_posters,
+                    wallpaper::restore_wallpaper,
+                    wallpaper::wallpaper_missing_posters,
+                    wallpaper::wallpaper_store_posters,
+                    wallpaper::wallpaper_artwork,
+                    links::open_support_link,
+                    media_controls::tray_media_control,
+                    library::get_like_status,
+                    library::rate_song,
+                    library::get_playlists_for_song,
+                    library::set_song_in_playlist,
+                    library::create_playlist,
+                    tray::show_main_window,
+                    tray::hide_tray_popover,
+                    updater::get_pending_update,
+                    updater::check_for_update,
+                    updater::install_update,
+                    immersive::open_immersive,
+                    immersive::close_immersive,
+                    immersive::set_immersive_idle,
+                    immersive::list_immersive_displays,
+                    immersive::set_immersive_screens,
+                    immersive::set_immersive_display,
+                    immersive::leave_immersive_to_player,
+                    import::fetch_external_playlist,
+                    import::match_track,
+                    import::list_local_playlists,
+                    import::get_local_playlist,
+                    import::save_local_playlist,
+                    import::delete_local_playlist,
+                    remote::get_remote_status,
+                    remote::set_remote_enabled,
+                    remote::answer_pair_request,
+                    remote::forget_remote_device,
+                    remote::set_remote_state,
+                    audio_probe::audio_tap_probe,
+                    beat_engine::beat_sync_start,
+                    beat_engine::beat_sync_stop,
+                    beat_engine::beat_sync_status
+                ]
+            }
+            #[cfg(mobile)]
+            {
+                tauri::generate_handler![
+                    search::search_tracks,
+                    search::search_all,
+                    search::search_more,
+                    search::search_suggestions,
+                    session::open_login_window,
+                    session::get_auth_status,
+                    session::logout,
+                    feed::get_home_feed,
+                    moods::get_mood_mix,
+                    moods::get_for_you_mix,
+                    feed::get_home_feed_continuation,
+                    playlist::get_playlist_details,
+                    playlist::get_playlist_continuation,
+                    artist::get_artist,
+                    thumbnails::get_highres_thumbnails,
+                    session::get_user_profile,
+                    feed::get_history,
+                    feed::get_library_playlists,
+                    feed::get_library_tab,
+                    playback::record_playback,
+                    queue_session::save_queue_session,
+                    queue_session::get_queue_session,
+                    recommendations::get_related_recommendations,
+                    recommendations::get_song_album,
+                    credits::get_song_credits,
+                    recommendations::get_song,
+                    recommendations::get_radio,
+                    library::set_playlist_saved,
+                    library::set_artist_subscribed,
+                    library::edit_playlist,
+                    library::delete_playlist,
+                    library::move_playlist_song,
+                    player_server::get_player_server_url,
+                    lyrics::get_lyrics,
+                    lyrics::get_lyrics_candidates,
+                    lyrics::lyrics_providers,
+                    genre::song_tags,
+                    lyrics::alternates::romanize_lyrics,
+                    lyrics::alternates::translate_lyrics,
+                    haptics::perform_haptic,
+                    media_controls::set_now_playing,
+                    discord::discord_presence_available,
+                    discord::set_discord_activity,
+                    discord::stop_discord_presence,
+                    scrobble::scrobble_status,
+                    scrobble::lastfm_connect,
+                    scrobble::lastfm_cancel_connect,
+                    scrobble::lastfm_disconnect,
+                    scrobble::listenbrainz_connect,
+                    scrobble::listenbrainz_disconnect,
+                    scrobble::scrobble_now_playing,
+                    scrobble::scrobble_listen,
+                    media_controls::get_now_playing,
+                    other_playback::set_pause_for_other_audio,
+                    wallpaper::wallpaper_screens,
+                    wallpaper::set_wallpaper_settings,
+                    wallpaper::set_wallpaper_posters,
+                    wallpaper::restore_wallpaper,
+                    wallpaper::wallpaper_missing_posters,
+                    wallpaper::wallpaper_store_posters,
+                    wallpaper::wallpaper_artwork,
+                    links::open_support_link,
+                    library::get_like_status,
+                    library::rate_song,
+                    library::get_playlists_for_song,
+                    library::set_song_in_playlist,
+                    library::create_playlist,
+                    import::fetch_external_playlist,
+                    import::match_track,
+                    import::list_local_playlists,
+                    import::get_local_playlist,
+                    import::save_local_playlist,
+                    import::delete_local_playlist,
+                    audio_probe::audio_tap_probe,
+                    beat_engine::beat_sync_start,
+                    beat_engine::beat_sync_stop,
+                    beat_engine::beat_sync_status,
+                    mobile::notify_song,
+                    mobile::get_launch_at_login,
+                    mobile::set_launch_at_login,
+                    mobile::set_global_shortcuts,
+                    mobile::show_main_window,
+                    mobile::hide_tray_popover,
+                    mobile::get_pending_update,
+                    mobile::check_for_update,
+                    mobile::install_update,
+                    mobile::open_immersive,
+                    mobile::close_immersive,
+                    mobile::set_immersive_idle,
+                    mobile::list_immersive_displays,
+                    mobile::set_immersive_screens,
+                    mobile::set_immersive_display,
+                    mobile::leave_immersive_to_player,
+                    mobile::get_remote_status,
+                    mobile::set_remote_enabled,
+                    mobile::answer_pair_request,
+                    mobile::forget_remote_device,
+                    mobile::set_remote_state
+                ]
+            }
+        })
         // Closing the main window keeps the music playing; the menu bar icon controls it.
         // Quit from the tray menu or with Cmd+Q.
         .on_window_event(|window, event| {
-            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                if window.label() == "main" {
-                    api.prevent_close();
-                    let _ = window.hide();
+            if cfg!(desktop) {
+                if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                    if window.label() == "main" {
+                        api.prevent_close();
+                        let _ = window.hide();
+                    }
                 }
             }
         })
@@ -419,6 +549,7 @@ pub fn run() {
         .expect("error while building tauri application")
         .run(|app, event| {
             if matches!(event, tauri::RunEvent::ExitRequested { .. } | tauri::RunEvent::Exit) {
+                #[cfg(desktop)]
                 tray::prepare_exit(app);
                 beat_engine::stop();
                 wallpaper::on_exit(app);
@@ -431,6 +562,97 @@ pub fn run() {
             #[cfg(not(target_os = "macos"))]
             let _ = (app, event);
         });
+}
+
+/// No-op versions of the desktop-only commands for Android/iOS builds.
+#[cfg(mobile)]
+mod mobile {
+    use serde_json::Value;
+
+    #[tauri::command]
+    pub(crate) fn notify_song(_title: String, _artist: String) -> Result<(), String> {
+        Ok(())
+    }
+
+    #[tauri::command]
+    pub(crate) fn get_launch_at_login() -> bool {
+        false
+    }
+
+    #[tauri::command]
+    pub(crate) fn set_launch_at_login(_enabled: bool) -> Result<(), String> {
+        Err("Opening at login is not available in the Android app.".into())
+    }
+
+    #[tauri::command]
+    pub(crate) fn set_global_shortcuts(_enabled: bool, _keys: Option<Vec<String>>) -> Result<(), String> {
+        Err("System-wide keys are not available in the Android app.".into())
+    }
+
+    #[tauri::command]
+    pub(crate) fn show_main_window() {}
+
+    #[tauri::command]
+    pub(crate) fn hide_tray_popover() {}
+
+    #[tauri::command]
+    pub(crate) fn get_pending_update() -> Option<Value> {
+        None
+    }
+
+    #[tauri::command]
+    pub(crate) fn check_for_update() -> Result<Option<Value>, String> {
+        Err("Updates are not available in the Android app yet.".into())
+    }
+
+    #[tauri::command]
+    pub(crate) fn install_update() -> Result<(), String> {
+        Err("Updates are not available in the Android app yet.".into())
+    }
+
+    #[tauri::command]
+    pub(crate) fn open_immersive() {}
+
+    #[tauri::command]
+    pub(crate) fn close_immersive() {}
+
+    #[tauri::command]
+    pub(crate) fn set_immersive_idle(_minutes: u32) {}
+
+    #[tauri::command]
+    pub(crate) fn list_immersive_displays() -> Vec<Value> {
+        Vec::new()
+    }
+
+    #[tauri::command]
+    pub(crate) fn set_immersive_screens(_off: Vec<String>) {}
+
+    #[tauri::command]
+    pub(crate) fn set_immersive_display(_key: String, _on: bool) {}
+
+    #[tauri::command]
+    pub(crate) fn leave_immersive_to_player() {}
+
+    #[tauri::command]
+    pub(crate) fn get_remote_status() -> Result<Value, String> {
+        Err("Phone Remote is not available in the Android app.".into())
+    }
+
+    #[tauri::command]
+    pub(crate) fn set_remote_enabled(_enabled: bool) -> Result<Value, String> {
+        Err("Phone Remote is not available in the Android app.".into())
+    }
+
+    #[tauri::command]
+    pub(crate) fn answer_pair_request(_id: String, _allow: bool) {}
+
+    #[tauri::command]
+    pub(crate) fn forget_remote_device(_id: String) -> Value {
+        Value::Null
+    }
+
+    #[tauri::command]
+    pub(crate) fn set_remote_state(_state: Value) {}
 }
 
 #[cfg(test)]

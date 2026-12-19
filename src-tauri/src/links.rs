@@ -26,9 +26,14 @@ fn is_support_link(url: &str) -> bool {
 
 /// Hands an address to the system's browser. Callers check the address first.
 pub(crate) fn open_in_browser(url: &str) -> Result<(), String> {
+    #[cfg(target_os = "android")]
+    {
+        let _ = url;
+        return Err("Opening links is not available in the Android app yet.".into());
+    }
     #[cfg(target_os = "macos")]
     let mut command = std::process::Command::new("open");
-    #[cfg(all(unix, not(target_os = "macos")))]
+    #[cfg(all(unix, not(any(target_os = "macos", target_os = "android"))))]
     let mut command = std::process::Command::new("xdg-open");
     #[cfg(windows)]
     let mut command = {
@@ -36,7 +41,8 @@ pub(crate) fn open_in_browser(url: &str) -> Result<(), String> {
         c.arg("url.dll,FileProtocolHandler");
         c
     };
-    command.arg(url).spawn().map(|_| ()).map_err(|e| e.to_string())
+    #[cfg(not(target_os = "android"))]
+    return command.arg(url).spawn().map(|_| ()).map_err(|e| e.to_string());
 }
 
 #[cfg(test)]

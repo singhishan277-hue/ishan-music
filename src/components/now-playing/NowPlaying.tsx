@@ -15,7 +15,7 @@ import {
 } from "motion/react";
 import { ChevronDown, Disc3, Expand, ListMusic, MessageSquareQuote, MonitorPlay, Shrink } from "lucide-react";
 import { openImmersive } from "../../lib/immersive";
-import { isTauriEnvironment } from "../../lib/search";
+import { IS_DESKTOP_APP } from "../../lib/platform";
 import "./NowPlaying.css";
 import { cleanDisplayTitle } from "../../lib/displayText";
 import type { SearchResult } from "../../lib/search";
@@ -463,18 +463,20 @@ function NowPlayingScreen(props: NowPlayingProps) {
             <ListMusic size={19} />
           </button>
         )}
-        <button
-          type="button"
-          // No "active" glass: the icon already shows the state; only hover gets a background.
-          className="np-icon-btn"
-          onClick={() => void toggleFullscreen()}
-          aria-pressed={isFullscreen}
-          aria-label="Full screen"
-          title={isFullscreen ? "Exit full screen (Esc)" : "Full screen"}
-        >
-          {isFullscreen ? <Shrink size={19} /> : <Expand size={19} />}
-        </button>
-        {isTauriEnvironment() && (
+        {IS_DESKTOP_APP && (
+          <button
+            type="button"
+            // No "active" glass: the icon already shows the state; only hover gets a background.
+            className="np-icon-btn"
+            onClick={() => void toggleFullscreen()}
+            aria-pressed={isFullscreen}
+            aria-label="Full screen"
+            title={isFullscreen ? "Exit full screen (Esc)" : "Full screen"}
+          >
+            {isFullscreen ? <Shrink size={19} /> : <Expand size={19} />}
+          </button>
+        )}
+        {IS_DESKTOP_APP && (
           <button
             type="button"
             className="np-icon-btn"

@@ -5,6 +5,7 @@ import { Modal } from "./Modal";
 import { shortcutGroups } from "../../lib/shortcuts";
 import { useKeyOverrides } from "../../lib/keyBindings";
 import { isTauriEnvironment } from "../../lib/search";
+import { IS_ANDROID_APP } from "../../lib/platform";
 
 /** The app's window can't open new tabs: send the link to the browser (the backend only opens
  * these exact addresses). */
@@ -84,6 +85,7 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
             Kishuu Music is free and made by one person. The Discord is where updates, beta builds and
             feature requests happen. If it's useful to you, sponsoring keeps it going.
           </p>
+          {!IS_ANDROID_APP && (
           <div className="support-grid">
             {SUPPORT_LINKS.map(({ href, title, detail, icon: Icon, tone }) => (
               <a
@@ -105,6 +107,10 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
               </a>
             ))}
           </div>
+          )}
+          {IS_ANDROID_APP ? (
+            <span className="support-desc">Links open from a browser for now.</span>
+          ) : (
           <a
             href="https://music.youtube.com"
             target="_blank"
@@ -115,6 +121,7 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
             Open YouTube Music on the web
             <ArrowUpRight size={14} strokeWidth={2} />
           </a>
+          )}
         </div>
       </div>
     </Modal>

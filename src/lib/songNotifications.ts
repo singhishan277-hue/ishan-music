@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { cleanDisplayTitle } from "./displayText";
 import { isTauriEnvironment, type SearchResult } from "./search";
+import { IS_ANDROID_APP } from "./platform";
 
 /**
  * A system notification when a new song starts while the app is not in front.
@@ -49,7 +50,7 @@ export function shouldAnnounce(on: boolean, windowInFront: boolean, track: Pick<
 
 /** Announces `track` if notifications are on and the app is in the background. */
 export function announceSong(track: SearchResult | null): void {
-  if (!isTauriEnvironment() || !track) return;
+  if (!isTauriEnvironment() || !track || IS_ANDROID_APP) return;
   if (!shouldAnnounce(enabled, document.hasFocus(), track)) return;
   void invoke("notify_song", { title: cleanDisplayTitle(track.title), artist: track.artist }).catch(() => {});
 }

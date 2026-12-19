@@ -25,6 +25,7 @@ import { CROSSFADE_CHOICES, setCrossfadeSeconds, useCrossfadeSeconds } from "../
 import { setPauseForOtherAudio, usePauseForOtherAudio } from "../../lib/pauseForOtherAudio";
 import { BEAT_OFFSET_LIMIT_MS, setBeatOffsetMs, setBeatSyncEnabled, useBeatOffsetMs, useBeatSyncEnabled } from "../../lib/beatSync";
 import { isTauriEnvironment } from "../../lib/search";
+import { IS_ANDROID_APP, IS_DESKTOP_APP } from "../../lib/platform";
 import { unblockArtist, useBlockedArtists } from "../../lib/blockedArtists";
 import { ShortcutSettings } from "./ShortcutSettings";
 import {
@@ -118,7 +119,7 @@ function clearArtworkCache() {
 
 type SettingsPage = "general" | "playback" | "appearance" | "lyrics" | "shortcuts" | "connections" | "immersive" | "storage" | "about";
 
-const SETTINGS_PAGES: { id: SettingsPage; label: string; icon: ReactNode }[] = [
+const ALL_SETTINGS_PAGES: { id: SettingsPage; label: string; icon: ReactNode }[] = [
   { id: "general", label: "General", icon: <House size={16} strokeWidth={2} /> },
   { id: "playback", label: "Playback", icon: <Disc3 size={16} strokeWidth={2} /> },
   { id: "appearance", label: "Appearance", icon: <Palette size={16} strokeWidth={2} /> },
@@ -129,6 +130,10 @@ const SETTINGS_PAGES: { id: SettingsPage; label: string; icon: ReactNode }[] = [
   { id: "storage", label: "Storage & Account", icon: <HardDrive size={16} strokeWidth={2} /> },
   { id: "about", label: "About", icon: <Info size={16} strokeWidth={2} /> },
 ];
+
+/** Desktop-only pages are left out on Android. */
+const DESKTOP_ONLY_PAGES: SettingsPage[] = ["shortcuts", "connections", "immersive"];
+const SETTINGS_PAGES = ALL_SETTINGS_PAGES.filter((p) => IS_DESKTOP_APP || !DESKTOP_ONLY_PAGES.includes(p.id));
 
 export function SettingsModal({
   feedbackPrefs,
@@ -184,7 +189,7 @@ export function SettingsModal({
             <div className="settings-section">
               <span className="settings-section-title">Player</span>
               <CrossfadeRow />
-              <PauseForOtherAudioRow />
+              {IS_DESKTOP_APP && <PauseForOtherAudioRow />}
               <SwitchRow
                 label="Player sounds"
                 description="Clicks on the player-style wheel, and the Cassette deck's keys, motor and tape"
@@ -284,7 +289,11 @@ export function SettingsModal({
                 <div className="settings-row-text">
                   <span className="settings-label">Status</span>
                   <span className="settings-desc">
-                    {isLoggedIn ? accountEmail || "Connected to YouTube Music" : "Offline (Guest Mode)"}
+                    {isLoggedIn
+                  ? accountEmail || "Connected to YouTube Music"
+                  : IS_ANDROID_APP
+                    ? "Guest mode (sign in is not available on Android yet)"
+                    : "Offline (Guest Mode)"}
                   </span>
                 </div>
                 {isLoggedIn ? (
@@ -313,7 +322,7 @@ export function SettingsModal({
               <span className="about-app-name">Kishuu Music</span>
               <span className="about-app-ver">Version {__APP_VERSION__} • Apple × Nothing design</span>
             </div>
-            {isTauriEnvironment() && <UpdateCheck />}
+            {IS_DESKTOP_APP && <UpdateCheck />}
             {IS_MAC && isTauriEnvironment() && <BeatSyncProbe />}
             {IS_MAC && isTauriEnvironment() && <BeatSyncLive />}
           </div>

@@ -6,6 +6,8 @@ import { MusicContextMenu, type MusicContextTarget } from "./components/MusicCon
 import { Toast } from "./components/Toast";
 import { UpdatePrompt } from "./components/UpdatePrompt";
 import KishuuIntro from "./components/KishuuIntro";
+import { MobileDock, MobileTopBar } from "./components/mobile/MobileChrome";
+import { IS_DESKTOP_APP } from "./lib/platform";
 import { SearchBar } from "./components/SearchBar";
 import { SidebarNav } from "./components/sidebar/SidebarNav";
 import { SidebarPlayer } from "./components/sidebar/SidebarPlayer";
@@ -141,6 +143,7 @@ function App() {
 
   const [immersiveIdle, setImmersiveIdle] = useState<IdleMinutes>(loadIdleMinutes);
   useEffect(() => {
+    if (!IS_DESKTOP_APP) return;
     applyIdleMinutes(loadIdleMinutes());
     applyDisplayChoices();
   }, []);
@@ -348,7 +351,9 @@ function App() {
   }, [currentVideoId]);
   const currentPlaylistId = currentTrack?.playlistId;
   // System-wide playback keys, if the listener turned them on, are taken again at launch.
-  useEffect(() => applyGlobalShortcuts(), []);
+  useEffect(() => {
+    if (IS_DESKTOP_APP) applyGlobalShortcuts();
+  }, []);
 
   // Home feed: one shelf feeds the Top Picks carousel and is left out of the shelf list so
   // it isn't shown twice. A shelf near the top that fills the carousel (6 or more) is
@@ -1045,10 +1050,10 @@ function App() {
   const openNowPlaying = useCallback(() => setShowNowPlaying(true), []);
   const closeNowPlaying = useCallback(() => setShowNowPlaying(false), []);
 
-  // Phone Remote: a phone asks to pair (or gave up waiting).
+  // Phone Remote: a phone asks to pair (or gave up waiting). Desktop only.
   const [pairRequest, setPairRequest] = useState<PairRequest | null>(null);
   useEffect(() => {
-    if (!isTauriEnvironment()) return;
+    if (!IS_DESKTOP_APP) return;
     let disposed = false;
     const unlisteners: Array<() => void> = [];
     const keep = (fn: () => void) => (disposed ? fn() : unlisteners.push(fn));
@@ -1069,7 +1074,7 @@ function App() {
     hasTrackRef.current = Boolean(currentTrack);
   }, [currentTrack]);
   useEffect(() => {
-    if (!isTauriEnvironment()) return;
+    if (!IS_DESKTOP_APP) return;
     let disposed = false;
     let unlisten: (() => void) | undefined;
     void listen("open-now-playing", () => {
@@ -1134,7 +1139,7 @@ function App() {
       else if (isSearchActive) clearSearch();
       // Nothing left to close: back to Home, then minimise (but never out of full screen).
       else if (activeNav !== "home") handleNavigate("home");
-      else if (isTauriEnvironment()) void minimiseUnlessFullScreen();
+      else if (IS_DESKTOP_APP) void minimiseUnlessFullScreen();
       else return false;
       return true;
     },
@@ -1194,7 +1199,7 @@ function App() {
           ]
         : []),
       { id: "open-queue", title: "Queue", group: "Playback", keywords: "up next", run: () => setShowQueue(true) },
-      ...(isTauriEnvironment()
+      ...(IS_DESKTOP_APP
         ? [{ id: "open-immersive", title: "Immersive mode", group: "Playback", keywords: "clock displays screensaver", keys: keys("immersive"), run: openImmersive }]
         : []),
       ...(isLoggedIn ? [{ id: "new-playlist", title: "New Playlist", group: "App", keywords: "create add", run: () => setShowNewPlaylist(true) }] : []),
@@ -1497,6 +1502,7 @@ function App() {
         </aside>
 
         <div className="app-main-area">
+          <MobileTopBar onOpenSettings={openSettings} />
           <AccountCard
             profile={account.userProfile}
             isLoggedIn={isLoggedIn}
@@ -1527,6 +1533,18 @@ function App() {
           </main>
         </div>
       </div>
+
+      <MobileDock
+        activeNav={activeNav}
+        hasSearchQuery={searchQuery.length > 0}
+        onNavigate={handleNavigate}
+        track={currentTrack ?? null}
+        playerState={playback.playerState}
+        isPlayerReady={playback.isPlayerReady}
+        onTogglePlayPause={playback.togglePlayPause}
+        onNext={() => void playback.handleNextTrack()}
+        onOpenNowPlaying={openNowPlaying}
+      />
 
       {/* Hidden audio engine */}
       {/* Two hidden players: the second cues the next song for crossfades (usePlayback). */}
@@ -1674,7 +1692,7 @@ function App() {
 
       <Toast message={toastMessage} action={toastAction} onDismiss={dismissToast} />
 
-      <UpdatePrompt />
+      {IS_DESKTOP_APP && <UpdatePrompt />}
       </ArtistNavigationContext.Provider>
     </div>
   );

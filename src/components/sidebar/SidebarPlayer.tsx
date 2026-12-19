@@ -22,7 +22,7 @@ import { formatTime } from "../../lib/formatTime";
 import { useArtwork } from "../../lib/imagePipeline";
 import type { SearchResult } from "../../lib/search";
 import { openImmersive } from "../../lib/immersive";
-import { isTauriEnvironment } from "../../lib/search";
+import { IS_DESKTOP_APP } from "../../lib/platform";
 import { usePlayerSkin } from "../../lib/usePlayerSkin";
 
 interface SidebarPlayerProps {
@@ -159,7 +159,7 @@ export function SidebarPlayer({
           >
             <Maximize2 size={12} />
           </button>
-          {isTauriEnvironment() && (
+          {IS_DESKTOP_APP && (
             <button
               type="button"
               className="sidebar-expand-btn immersive"

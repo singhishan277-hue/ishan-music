@@ -184,7 +184,7 @@ fn trigger_native_cookie_sync(app: &AppHandle) {
 
 /// Other platforms read the login window's cookies through Tauri. On Windows that call
 /// deadlocks on the main thread (navigation and page-load handlers), so it runs on a task.
-#[cfg(not(target_os = "macos"))]
+#[cfg(all(desktop, not(target_os = "macos")))]
 fn trigger_native_cookie_sync(app: &AppHandle) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
@@ -207,6 +207,13 @@ fn trigger_native_cookie_sync(app: &AppHandle) {
 
 #[tauri::command]
 pub(crate) async fn open_login_window(app: AppHandle, _clean: Option<bool>) -> Result<(), String> {
+    #[cfg(mobile)]
+    {
+        let _ = app;
+        return Err("Sign in is not available in the Android app yet.".into());
+    }
+    #[cfg(desktop)]
+    {
     if let Some(existing) = app.get_webview_window("yt_login") {
         let _ = existing.set_focus();
         return Ok(());
@@ -295,6 +302,7 @@ pub(crate) async fn open_login_window(app: AppHandle, _clean: Option<bool>) -> R
     });
 
     Ok(())
+    }
 }
 
 #[tauri::command]

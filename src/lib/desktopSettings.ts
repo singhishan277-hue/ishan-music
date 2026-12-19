@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { isTauriEnvironment } from "./search";
+import { IS_DESKTOP_APP } from "./platform";
 
 /**
  * Desktop habits the listener turns on in Settings: opening the app at login, and playback
@@ -162,7 +163,7 @@ export async function setGlobalKeys(keys: string[] | null): Promise<string | nul
 
 /** At launch: takes the keys again if the listener had them on. */
 export function applyGlobalShortcuts(): void {
-  if (shortcutsEnabled) void setGlobalShortcutsEnabled(true);
+  if (shortcutsEnabled && IS_DESKTOP_APP) void setGlobalShortcutsEnabled(true);
 }
 
 /** What the system-wide keys are for; Settings → Shortcuts lists and changes them. */
