@@ -204,7 +204,6 @@ const AUX_WINDOW_PERMISSIONS: &[&str] = &[
     "allow-beat-sync-status",
 ];
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
 /// Linux's web engine (WebKitGTK) only draws backdrop blur, which the app's glass panels are
 /// made of, when it composites with the graphics card, and on some machines it doesn't choose
 /// to by itself. Ask for it, unless the listener has set either switch themselves.
@@ -217,6 +216,7 @@ fn prefer_gpu_compositing() {
     }
 }
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     #[cfg(target_os = "linux")]
     prefer_gpu_compositing();
