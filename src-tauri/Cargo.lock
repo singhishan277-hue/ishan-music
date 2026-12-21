@@ -2254,7 +2254,7 @@ dependencies = [
 
 [[package]]
 name = "kishuu-music"
-version = "1.8.7"
+version = "1.8.8"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",

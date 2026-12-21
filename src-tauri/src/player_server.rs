@@ -24,7 +24,7 @@ pub(crate) fn start_player_server() -> u16 {
         }
     };
 
-    println!("[Kishuu Music] Local YouTube player server listening on http://127.0.0.1:{}", port);
+    println!("[Kishuu Music] Local YouTube player server listening on 127.0.0.1:{}", port);
 
     thread::spawn(move || {
         for stream in listener.incoming() {
@@ -74,7 +74,10 @@ pub(crate) fn start_player_server() -> u16 {
 #[tauri::command]
 pub(crate) fn get_player_server_url(state: State<PlayerServerState>) -> Option<String> {
     if state.0 > 0 {
-        Some(format!("http://127.0.0.1:{}/player.html", state.0))
+        // YouTube rejects an embed whose page origin is http://127.0.0.1 (it answers
+        // error 150, "its owner only lets it play on YouTube"), so the bridge page is
+        // loaded as http://localhost instead. The server still listens on loopback.
+        Some(format!("http://localhost:{}/player.html", state.0))
     } else {
         None
     }

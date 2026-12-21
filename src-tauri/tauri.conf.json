@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Kishuu Music",
-  "version": "1.8.7",
+  "version": "1.8.8",
   "identifier": "com.kishuu.music",
   "build": {
     "frontendDist": "../dist",
@@ -30,7 +30,7 @@
         "font-src": "'self' https://fonts.gstatic.com",
         "img-src": "'self' data: blob: https:",
         "media-src": "'self' blob: https:",
-        "frame-src": "https://www.youtube.com https://www.youtube-nocookie.com http://127.0.0.1:*",
+        "frame-src": "https://www.youtube.com https://www.youtube-nocookie.com http://localhost:* http://127.0.0.1:*",
         "connect-src": "'self' ipc: http://ipc.localhost https://www.googleapis.com wss://dot-music-remote.anshbhatt140.workers.dev https://dot-music-remote.anshbhatt140.workers.dev",
         "object-src": "'none'",
         "base-uri": "'self'",
