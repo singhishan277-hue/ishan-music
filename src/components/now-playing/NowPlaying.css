@@ -1678,3 +1678,484 @@
   font-size: 11px;
   line-height: 1.35;
 }
+/* ==========================================================================
+   Phone Now Playing (Android app and narrow windows, max-width 760px)
+   Desktop keeps the layout above untouched. The phone gets a richer album-lit
+   background, a large hero cover, a tidy title block, an "up next" strip and
+   a control card that fits every button and clears the bottom gesture bar.
+   Everything here is static or cheap to paint: no live blur, no drifting
+   blurred layers (see html.is-android in mobile.css).
+   ========================================================================== */
+
+.np-mobile-extra,
+.np-mobile-eyebrow {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .np-root.np-root {
+    --np-gutter: 16px;
+    --np-card-radius: 26px;
+  }
+
+  /* ---------- Backdrop: album colours, soft glows, a few static stars ---------- */
+
+  .np-root .np-backdrop-colour {
+    inset: -8%;
+    animation: none;
+    transition: opacity 0.5s ease, --np-c0 1s ease, --np-c1 1s ease, --np-c2 1s ease, --np-c3 1s ease, --np-base 1s ease;
+    background:
+      radial-gradient(95% 70% at 16% 8%, var(--np-c0) 0%, transparent 66%),
+      radial-gradient(85% 65% at 88% 16%, var(--np-c1) 0%, transparent 66%),
+      radial-gradient(105% 80% at 50% 58%, var(--np-c2) 0%, transparent 70%),
+      radial-gradient(90% 70% at 12% 96%, var(--np-c3) 0%, transparent 70%),
+      radial-gradient(80% 60% at 92% 92%, var(--np-c0) 0%, transparent 70%),
+      linear-gradient(180deg, #0d0d11 0%, var(--np-base) 56%, #07070a 100%);
+  }
+
+  .np-root .np-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.34;
+    background:
+      radial-gradient(58% 34% at 50% 26%, var(--np-glow-a, #666) 0%, transparent 72%),
+      radial-gradient(44% 28% at 84% 52%, var(--np-glow-b, #444) 0%, transparent 72%),
+      radial-gradient(46% 30% at 14% 66%, var(--np-glow-c, #333) 0%, transparent 72%);
+  }
+
+  .np-root .np-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(1.3px 1.3px at 14% 12%, rgba(255, 255, 255, 0.75), transparent),
+      radial-gradient(1px 1px at 28% 22%, rgba(255, 255, 255, 0.5), transparent),
+      radial-gradient(1.4px 1.4px at 76% 10%, rgba(255, 255, 255, 0.7), transparent),
+      radial-gradient(1px 1px at 88% 24%, rgba(255, 255, 255, 0.45), transparent),
+      radial-gradient(1.1px 1.1px at 8% 44%, rgba(255, 255, 255, 0.5), transparent),
+      radial-gradient(1.2px 1.2px at 92% 48%, rgba(255, 255, 255, 0.55), transparent),
+      radial-gradient(1px 1px at 20% 78%, rgba(255, 255, 255, 0.4), transparent),
+      radial-gradient(1.3px 1.3px at 82% 82%, rgba(255, 255, 255, 0.5), transparent),
+      radial-gradient(1px 1px at 46% 6%, rgba(255, 255, 255, 0.45), transparent),
+      radial-gradient(1px 1px at 64% 40%, rgba(255, 255, 255, 0.3), transparent);
+    background-repeat: no-repeat;
+  }
+
+  /* Nothing skin stays black with its dot grid. */
+  .np-root[data-skin="nothing"] .np-backdrop::before,
+  .np-root[data-skin="nothing"] .np-backdrop::after {
+    display: none;
+  }
+
+  /* ---------- Top bar: clear of the status bar ---------- */
+
+  .np-root .np-topbar {
+    width: 100%;
+    padding: max(10px, env(safe-area-inset-top, 0px)) 10px 0;
+    gap: 4px;
+  }
+
+  .np-root .np-topbar .np-icon-btn,
+  .np-root .np-minimize {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .np-root .np-minimize {
+    top: max(10px, env(safe-area-inset-top, 0px));
+    left: 8px;
+  }
+
+  /* ---------- Stage: hero cover, title block, up-next strip ---------- */
+
+  .np-root .np-stage {
+    --np-art: min(64vw, calc(100dvh - var(--np-sheet-peek, 250px) - 250px), 350px);
+    inset: 0 0 var(--np-sheet-peek, 140px) 0;
+    justify-content: center;
+    gap: 14px;
+    padding: calc(max(10px, env(safe-area-inset-top, 0px)) + 54px) 0 8px;
+  }
+
+  .np-root[data-skin="vinyl"] .np-stage {
+    --np-art: min(74vw, calc(100dvh - var(--np-sheet-peek, 250px) - 250px), 380px);
+  }
+
+  .np-root .np-stage-row {
+    position: relative;
+    width: 100%;
+    gap: 0;
+    justify-content: center;
+  }
+
+  /* Album-coloured halo behind the cover. */
+  .np-root .np-stage-row::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--np-art) * 1.5);
+    height: calc(var(--np-art) * 1.5);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--np-glow-a, #555) 0%, transparent 64%);
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  .np-root .np-art-wrap {
+    position: relative;
+    z-index: 1;
+    border-radius: 24px;
+    box-shadow:
+      0 28px 48px -18px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .np-root[data-skin="nothing"] .np-art-wrap {
+    border-radius: 14px;
+  }
+
+  .np-root[data-skin="vinyl"] .np-art-wrap {
+    box-shadow: none;
+  }
+
+  .np-root[data-skin="vinyl"] .vinyl-disc {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 245, 230, 0.07),
+      0 30px 56px -18px rgba(0, 0, 0, 0.75),
+      0 8px 18px -6px rgba(0, 0, 0, 0.5);
+  }
+
+  .np-root .np-meta {
+    width: 100%;
+    padding: 0 22px;
+  }
+
+  .np-root .np-mobile-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .np-root .np-title {
+    font-size: clamp(22px, 6.2vw, 30px);
+    line-height: 1.1;
+    letter-spacing: 0.005em;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+  }
+
+  .np-root .np-artist {
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .np-root[data-skin="vinyl"] .np-artist {
+    letter-spacing: 0.01em;
+    font-size: 13px;
+  }
+
+  /* Up-next strip: fills the lower stage and opens the queue when tapped. */
+  .np-root .np-mobile-extra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(calc(100% - 36px), 360px);
+    margin: 4px auto 0;
+    padding: 8px 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .np-root .np-mobile-extra:active {
+    transform: scale(0.985);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .np-root .np-mobile-extra-art {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1a1a20;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .np-root .np-mobile-extra-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .np-root .np-mobile-extra-art.is-icon {
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .np-root .np-mobile-extra-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .np-root .np-mobile-extra-text small {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .np-root .np-mobile-extra-text strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .np-root .np-mobile-extra-text > span {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.58);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .np-root .np-mobile-extra > svg {
+    flex: none;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  /* Lyrics mode on a phone uses the whole stage. */
+  .np-root .np-stage.lyrics-only .np-mobile-extra,
+  .np-root .np-stage.lyrics-only .np-mobile-eyebrow {
+    display: none;
+  }
+
+  .np-root .np-stage.lyrics-only {
+    padding-top: calc(max(10px, env(safe-area-inset-top, 0px)) + 54px);
+  }
+
+  .np-root .np-stage.lyrics-only .np-lyrics-col {
+    height: calc(100dvh - var(--np-sheet-peek, 250px) - 140px);
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  /* ---------- Bottom control card: clear of the gesture bar ---------- */
+
+  .np-root .np-card-dock {
+    padding: 0 10px max(10px, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* A strip of backdrop below the closed card keeps the panel clear of the
+     bottom gesture bar (the open sheet ends above it too: see dock padding). */
+  .np-root.np-root::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: max(10px, env(safe-area-inset-bottom, 0px));
+    z-index: 4;
+    pointer-events: none;
+    background: #07070a;
+  }
+
+  .np-root[data-skin="nothing"]::after {
+    background: #000;
+  }
+
+  .np-root .np-card {
+    width: 100%;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(18, 18, 23, 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+      0 -10px 34px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .np-root .np-card-peek {
+    padding: 0 12px max(20px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .np-root .np-grabber {
+    height: 20px;
+  }
+
+  .np-root .np-grabber span {
+    width: 34px;
+    opacity: 0.55;
+  }
+
+  /* The compact row is not needed on a phone: title and artist sit on the stage. */
+  .np-root .np-mini {
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- Controls: transport on top, modes + heart + queue below ---------- */
+
+  .np-root .np-deck {
+    gap: 6px;
+    padding-top: 0;
+  }
+
+  .np-root .np-slider {
+    height: 28px;
+  }
+
+  .np-root .np-slider-rail {
+    --np-track-h: 4px;
+    height: var(--np-track-h);
+  }
+
+  .np-root .np-slider-knob {
+    width: 15px;
+    height: 15px;
+    margin: -7.5px 0 0 -7.5px;
+    transform: scale(1);
+  }
+
+  .np-root .np-times {
+    margin-top: -6px;
+    padding: 0 2px;
+    font-size: 11.5px;
+  }
+
+  .np-root .np-deck-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 6px;
+    margin-top: 2px;
+  }
+
+  .np-root .np-transport {
+    order: -1;
+    flex: 0 0 100%;
+    justify-content: center;
+    gap: 34px;
+    margin-bottom: 2px;
+  }
+
+  .np-root .np-skip {
+    width: 48px;
+    height: 48px;
+  }
+
+  .np-root .np-skip svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .np-root .np-play {
+    width: 64px;
+    height: 64px;
+    background: #fff;
+    color: #111;
+    border-color: transparent;
+    box-shadow:
+      0 12px 26px -8px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .np-root .np-play:hover {
+    background: #f1f1f2;
+  }
+
+  .np-root .np-play svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .np-root .np-pill {
+    height: 44px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .np-root .np-modes,
+  .np-root .np-song-actions {
+    gap: 2px;
+    padding: 0;
+  }
+
+  .np-root .np-mode {
+    width: 42px;
+    height: 42px;
+    color: rgba(255, 255, 255, 0.58);
+  }
+
+  .np-root .np-mode.is-on {
+    color: #fff;
+  }
+
+  .np-root .np-mode.is-on::after {
+    bottom: 5px;
+  }
+
+  .np-root .np-deck-end {
+    gap: 2px;
+  }
+
+  /* Speed/sleep and volume are not needed on a phone. */
+  .np-root .np-extras,
+  .np-root .np-volume {
+    display: none;
+  }
+
+  .np-root .np-song-action {
+    width: 42px;
+    height: 42px;
+  }
+
+  .np-root .np-round-btn {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+
+  /* Queue sheet: comfy rows and room above the gesture bar. */
+  .np-root .np-queue {
+    padding: 12px 12px 0;
+  }
+
+  .np-root .np-queue-list {
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  }
+}

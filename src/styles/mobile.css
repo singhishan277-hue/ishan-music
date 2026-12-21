@@ -520,6 +520,13 @@ html.is-android .np-sheet {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
 }
 
+/* Phone Now Playing card: a solid, slightly lit panel (no blur). */
+html.is-android .np-root .np-card {
+  background: linear-gradient(180deg, #1d1d24 0%, #111115 100%) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
 html.is-android .app-top-bar {
   background: #050506 !important;
   box-shadow: none !important;

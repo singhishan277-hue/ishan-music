@@ -13,7 +13,7 @@ import {
   useTransform,
   type PanInfo,
 } from "motion/react";
-import { ChevronDown, Disc3, Expand, ListMusic, MessageSquareQuote, MonitorPlay, Shrink } from "lucide-react";
+import { ChevronDown, ChevronRight, Disc3, Expand, ListMusic, MessageSquareQuote, MonitorPlay, Shrink } from "lucide-react";
 import { openImmersive } from "../../lib/immersive";
 import { IS_DESKTOP_APP } from "../../lib/platform";
 import "./NowPlaying.css";
@@ -186,6 +186,7 @@ function NowPlayingScreen(props: NowPlayingProps) {
   const hasLyrics = lyricsStatus === "synced" || lyricsStatus === "plain" || lyricsStatus === "loading";
   const showLyrics = lyricsOn && hasLyrics;
   // The Cassette deck fills the stage and shows lyrics on its own screen, not beside it.
+  const nextUp = session.upcoming[0] ?? null;
   const onDeck = skin === "cassette";
   const lyricsBeside = showLyrics && !onDeck;
   const layoutKey = `${lyricsBeside}-${compact}`;
@@ -387,6 +388,10 @@ function NowPlayingScreen(props: NowPlayingProps) {
       style={{
         ["--np-sheet-peek" as string]: `${measured ? geom.height - geom.closedY : 140}px`,
         ["--np-art-zoom" as string]: palette?.zoom ?? 1,
+        // Phone-only ambient glows, taken from the cover's colours (see NowPlaying.css).
+        ["--np-glow-a" as string]: palette?.colors[0] ?? "#4a4a55",
+        ["--np-glow-b" as string]: palette?.colors[1] ?? "#2f2f38",
+        ["--np-glow-c" as string]: palette?.colors[3] ?? "#1c1c24",
       }}
     >
       <NowPlayingBackdrop palette={palette} artworkUrl={art?.url} />
@@ -581,6 +586,7 @@ function NowPlayingScreen(props: NowPlayingProps) {
             </AnimatePresence>
           </div>
           <motion.div layout={!reduceMotion} layoutDependency={layoutKey} className="np-meta">
+            <span className="np-mobile-eyebrow" aria-hidden="true">Now Playing</span>
             <h1 className="np-title" title={track.title}>
               {cleanDisplayTitle(track.title)}
             </h1>
@@ -588,6 +594,30 @@ function NowPlayingScreen(props: NowPlayingProps) {
               {props.playbackError ?? <ArtistLinks artist={track.artist} artists={track.artists} />}
             </p>
           </motion.div>
+          <button
+            type="button"
+            className={`np-mobile-extra ${nextUp ? "" : "is-empty"}`}
+            onClick={() => setSheet(true)}
+            aria-label={nextUp ? `Up next: ${nextUp.title} by ${nextUp.artist}. Open queue` : "Open queue"}
+          >
+            {nextUp ? (
+              <span className="np-mobile-extra-art">
+                {nextUp.thumbnailUrl && (
+                  <img src={nextUp.thumbnailUrl} alt="" draggable={false} decoding="async" loading="lazy" />
+                )}
+              </span>
+            ) : (
+              <span className="np-mobile-extra-art is-icon">
+                <ListMusic size={18} aria-hidden="true" />
+              </span>
+            )}
+            <span className="np-mobile-extra-text">
+              <small>{nextUp ? "Up next" : "Queue"}</small>
+              <strong>{nextUp ? cleanDisplayTitle(nextUp.title) : "Nothing queued yet"}</strong>
+              <span>{nextUp ? nextUp.artist : "Tap to open the queue"}</span>
+            </span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
         </LayoutGroup>
       </motion.main>
 
