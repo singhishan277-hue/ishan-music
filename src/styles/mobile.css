@@ -520,11 +520,16 @@ html.is-android .np-sheet {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* Phone Now Playing card: a solid, slightly lit panel (no blur). */
+/* Phone Now Playing card: liquid-glass look without a live blur. The translucent
+   gradient sits over the already-blurred cover, so it still reads as glass. */
 html.is-android .np-root .np-card {
-  background: linear-gradient(180deg, #1d1d24 0%, #111115 100%) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45) !important;
+  background-color: rgba(20, 20, 26, 0.45) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 22%, rgba(18, 18, 24, 0.5) 55%, rgba(10, 10, 14, 0.72) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    0 -14px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
 }
 
 html.is-android .app-top-bar {
@@ -568,15 +573,11 @@ html.is-android .kishuu-intro__panel {
   will-change: auto;
 }
 
-/* Now Playing: static colour backdrop; the blurred artwork and full-screen
-   drift are the most expensive layers on a phone. */
-html.is-android .np-backdrop-art {
-  display: none !important;
-}
-
+/* Now Playing: one static, soft-blurred cover layer + a static colour wash.
+   The full-screen drift animation is off; the blur is baked onto a small image
+   that CSS scales up, so it stays cheap on a phone. */
 html.is-android .np-backdrop-colour {
   animation: none !important;
-  transition: opacity 0.3s ease !important;
 }
 
 html.is-android .np-grain {

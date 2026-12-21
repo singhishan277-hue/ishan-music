@@ -1698,19 +1698,74 @@
     --np-card-radius: 26px;
   }
 
-  /* ---------- Backdrop: album colours, soft glows, a few static stars ---------- */
+  /* ---------- Backdrop: blurred cover art, dark tint, album glow, static stars ---------- */
 
-  .np-root .np-backdrop-colour {
-    inset: -8%;
-    animation: none;
-    transition: opacity 0.5s ease, --np-c0 1s ease, --np-c1 1s ease, --np-c2 1s ease, --np-c3 1s ease, --np-base 1s ease;
+  /* Fallback gradient (also seen under the art while it loads). */
+  .np-root .np-backdrop {
     background:
-      radial-gradient(95% 70% at 16% 8%, var(--np-c0) 0%, transparent 66%),
-      radial-gradient(85% 65% at 88% 16%, var(--np-c1) 0%, transparent 66%),
-      radial-gradient(105% 80% at 50% 58%, var(--np-c2) 0%, transparent 70%),
-      radial-gradient(90% 70% at 12% 96%, var(--np-c3) 0%, transparent 70%),
-      radial-gradient(80% 60% at 92% 92%, var(--np-c0) 0%, transparent 70%),
-      linear-gradient(180deg, #0d0d11 0%, var(--np-base) 56%, #07070a 100%);
+      radial-gradient(90% 66% at 18% 10%, var(--np-glow-a, #666) 0%, transparent 66%),
+      radial-gradient(80% 60% at 86% 18%, var(--np-glow-b, #444) 0%, transparent 66%),
+      radial-gradient(90% 70% at 50% 100%, var(--np-glow-c, #333) 0%, transparent 70%),
+      linear-gradient(180deg, #101014 0%, #0a0a0d 100%);
+  }
+
+  /* The playing song's cover, filled large and soft-blurred. Drawn at ~40% size and
+     scaled up, so the blur runs on far fewer pixels: same soft look, much cheaper. */
+  .np-root .np-backdrop-art {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 42%;
+    height: 42%;
+    object-fit: cover;
+    transform: translate(-50%, -50%) scale(3.1);
+    filter: blur(13px) saturate(1.35) brightness(0.6);
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  .np-root .np-backdrop:has(.np-backdrop-colour.is-ready) .np-backdrop-art {
+    visibility: visible;
+    transition: none;
+  }
+
+  /* New cover fades in over the old one when the song changes. */
+  .np-root .np-backdrop-art-current {
+    animation: np-art-fade 0.7s ease both;
+  }
+
+  @keyframes np-art-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Nothing skin stays black with its dot grid. */
+  .np-root[data-skin="nothing"] .np-backdrop-art {
+    display: none;
+  }
+
+  /* Album colours stay as a soft glow wash over the art. */
+  .np-root .np-backdrop-colour {
+    inset: 0;
+    animation: none;
+    opacity: 0.42;
+    transition: opacity 0.5s ease, --np-c0 1.2s ease, --np-c1 1.2s ease, --np-c2 1.2s ease, --np-c3 1.2s ease, --np-base 1.2s ease;
+    background:
+      radial-gradient(95% 70% at 16% 8%, var(--np-c0) 0%, transparent 64%),
+      radial-gradient(85% 65% at 88% 16%, var(--np-c1) 0%, transparent 64%),
+      radial-gradient(105% 80% at 50% 58%, var(--np-c2) 0%, transparent 68%),
+      radial-gradient(90% 70% at 12% 96%, var(--np-c3) 0%, transparent 68%),
+      radial-gradient(80% 60% at 92% 92%, var(--np-c0) 0%, transparent 68%);
+  }
+
+  .np-root .np-backdrop-colour.is-ready { opacity: 0.42; }
+
+  /* Dark tint + vignette so title and controls stay readable over the cover. */
+  .np-root .np-vignette {
+    background:
+      radial-gradient(125% 85% at 50% 42%, transparent 38%, rgba(0, 0, 0, 0.5) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.2) 26%, rgba(0, 0, 0, 0.22) 62%, rgba(0, 0, 0, 0.6) 100%);
   }
 
   .np-root .np-backdrop::before {
@@ -1718,7 +1773,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.34;
+    opacity: 0.24;
     background:
       radial-gradient(58% 34% at 50% 26%, var(--np-glow-a, #666) 0%, transparent 72%),
       radial-gradient(44% 28% at 84% 52%, var(--np-glow-b, #444) 0%, transparent 72%),
@@ -1759,10 +1814,26 @@
     gap: 4px;
   }
 
+  /* Liquid glass: translucent fill, bright top edge, soft depth. The light
+     backdrop blur is dropped on Android by the global rule in mobile.css. */
   .np-root .np-topbar .np-icon-btn,
   .np-root .np-minimize {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+      0 6px 16px -6px rgba(0, 0, 0, 0.4);
+  }
+
+  .np-root .np-topbar .np-icon-btn.is-active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 6px 16px -6px rgba(0, 0, 0, 0.4);
   }
 
   .np-root .np-minimize {
@@ -1879,9 +1950,13 @@
     margin: 4px auto 0;
     padding: 8px 10px;
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.07);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 6px 16px -8px rgba(0, 0, 0, 0.35);
     color: #fff;
     font: inherit;
     text-align: left;
@@ -1995,29 +2070,54 @@
     background: #000;
   }
 
+  /* Liquid glass card: a lit translucent pane over the blurred cover. No live blur
+     on Android (the global rule in mobile.css removes backdrop-filter there). */
   .np-root .np-card {
     width: 100%;
-    border-radius: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background-color: rgba(18, 18, 23, 0.9);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: rgba(20, 20, 26, 0.45);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 22%, rgba(18, 18, 24, 0.5) 55%, rgba(10, 10, 14, 0.72) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
     box-shadow:
-      0 -10px 34px rgba(0, 0, 0, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      0 -14px 40px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Soft specular sheen along the top edge of the glass. */
+  .np-root .np-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(90% 42% at 18% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 62%),
+      radial-gradient(60% 30% at 82% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
   }
 
   .np-root .np-card-peek {
-    padding: 0 12px max(20px, env(safe-area-inset-bottom, 0px));
+    padding: 0 12px max(14px, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* As the sheet opens, darken the glass so the queue stays clear over the stage. */
+  .np-root .np-card-shade,
+  .np-root[data-skin="vinyl"] .np-card-shade,
+  .np-root[data-skin="nothing"] .np-card-shade {
+    display: block;
+    background: rgba(9, 9, 13, 0.82);
   }
 
   .np-root .np-grabber {
-    height: 20px;
+    height: 14px;
   }
 
   .np-root .np-grabber span {
-    width: 34px;
-    opacity: 0.55;
+    width: 30px;
+    height: 3px;
+    opacity: 0.6;
   }
 
   /* The compact row is not needed on a phone: title and artist sit on the stage. */
@@ -2029,30 +2129,41 @@
   /* ---------- Controls: transport on top, modes + heart + queue below ---------- */
 
   .np-root .np-deck {
-    gap: 6px;
+    gap: 2px;
     padding-top: 0;
   }
 
   .np-root .np-slider {
-    height: 28px;
+    height: 26px;
   }
 
   .np-root .np-slider-rail {
-    --np-track-h: 4px;
+    --np-track-h: 3px;
     height: var(--np-track-h);
   }
 
+  .np-root .np-slider:hover {
+    --np-track-h: 3px;
+  }
+
   .np-root .np-slider-knob {
-    width: 15px;
-    height: 15px;
-    margin: -7.5px 0 0 -7.5px;
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
     transform: scale(1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  .np-root .np-slider.is-dragging .np-slider-knob,
+  .np-root .np-slider:hover .np-slider-knob {
+    transform: scale(1.15);
   }
 
   .np-root .np-times {
     margin-top: -6px;
     padding: 0 2px;
-    font-size: 11.5px;
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
   }
 
   .np-root .np-deck-row {
@@ -2060,65 +2171,77 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 8px 6px;
-    margin-top: 2px;
+    gap: 5px 4px;
+    margin-top: 1px;
   }
 
   .np-root .np-transport {
     order: -1;
     flex: 0 0 100%;
     justify-content: center;
-    gap: 34px;
-    margin-bottom: 2px;
+    gap: 26px;
+    margin-bottom: 0;
   }
 
   .np-root .np-skip {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
   }
 
   .np-root .np-skip svg {
-    width: 27px;
-    height: 27px;
+    width: 22px;
+    height: 22px;
   }
 
+  /* Glass play button: smaller than before, lit from the top, balanced with the skips. */
   .np-root .np-play {
-    width: 64px;
-    height: 64px;
-    background: #fff;
-    color: #111;
-    border-color: transparent;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.16) 100%);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.32);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
     box-shadow:
-      0 12px 26px -8px rgba(0, 0, 0, 0.7),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      0 10px 22px -8px rgba(0, 0, 0, 0.6);
   }
 
   .np-root .np-play:hover {
-    background: #f1f1f2;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
   }
 
   .np-root .np-play svg {
-    width: 25px;
-    height: 25px;
+    width: 20px;
+    height: 20px;
   }
 
+  /* Glass pills for modes, actions and queue. */
   .np-root .np-pill {
-    height: 44px;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
+    height: 40px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 4px 12px -6px rgba(0, 0, 0, 0.35);
   }
 
   .np-root .np-modes,
   .np-root .np-song-actions {
-    gap: 2px;
-    padding: 0;
+    gap: 0;
+    padding: 0 2px;
   }
 
   .np-root .np-mode {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 38px;
     color: rgba(255, 255, 255, 0.58);
+  }
+
+  .np-root .np-mode svg {
+    width: 16px;
+    height: 16px;
   }
 
   .np-root .np-mode.is-on {
@@ -2126,11 +2249,13 @@
   }
 
   .np-root .np-mode.is-on::after {
-    bottom: 5px;
+    bottom: 3px;
+    width: 2.5px;
+    height: 2.5px;
   }
 
   .np-root .np-deck-end {
-    gap: 2px;
+    gap: 4px;
   }
 
   /* Speed/sleep and volume are not needed on a phone. */
@@ -2140,14 +2265,29 @@
   }
 
   .np-root .np-song-action {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 38px;
+  }
+
+  .np-root .np-song-action svg {
+    width: 16px;
+    height: 16px;
   }
 
   .np-root .np-round-btn {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     justify-content: center;
+  }
+
+  .np-root .np-queue-toggle svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .np-root .np-queue-toggle.is-on {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%);
+    border-color: rgba(255, 255, 255, 0.3);
   }
 
   /* Queue sheet: comfy rows and room above the gesture bar. */

@@ -1,4 +1,4 @@
-import { memo, type CSSProperties } from "react";
+import { memo, useEffect, useState, type CSSProperties } from "react";
 import type { ArtworkPalette } from "../../lib/useArtworkPalette";
 
 interface BackdropProps {
@@ -13,9 +13,24 @@ interface BackdropProps {
  * page exceeds its GPU budget, which a stack of crossfading full-screen layers
  * hits on Retina screens. So there is exactly one gradient layer whose colours
  * animate via registered custom properties (see @property in NowPlaying.css),
- * sitting on a blurred copy of the artwork that is always present as a fallback.
+ * sitting on a blurred copy of the artwork. On a phone the blurred artwork is
+ * the main backdrop and the colour layer is only a soft glow wash over it.
+ *
+ * When the cover changes, the old blurred cover stays underneath while the new
+ * one fades in, so the background changes smoothly.
  */
 export const NowPlayingBackdrop = memo(function NowPlayingBackdrop({ palette, artworkUrl }: BackdropProps) {
+  const [current, setCurrent] = useState<string | undefined>(artworkUrl);
+  const [previous, setPrevious] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (artworkUrl === current) return;
+    setPrevious(current);
+    setCurrent(artworkUrl);
+    const timer = window.setTimeout(() => setPrevious(undefined), 800);
+    return () => window.clearTimeout(timer);
+  }, [artworkUrl, current]);
+
   const colours = palette
     ? ({
         "--np-c0": palette.colors[0],
@@ -28,8 +43,11 @@ export const NowPlayingBackdrop = memo(function NowPlayingBackdrop({ palette, ar
 
   return (
     <div className="np-backdrop" aria-hidden="true">
-      {artworkUrl && (
-        <img key={artworkUrl} className="np-backdrop-art" src={artworkUrl} alt="" decoding="async" />
+      {previous && (
+        <img key={`prev-${previous}`} className="np-backdrop-art np-backdrop-art-prev" src={previous} alt="" decoding="async" />
+      )}
+      {current && (
+        <img key={current} className="np-backdrop-art np-backdrop-art-current" src={current} alt="" decoding="async" />
       )}
       <div className={`np-backdrop-colour ${palette ? "is-ready" : ""}`} style={colours} />
       {/* Nothing style: black with a dot grid (faded in by CSS when data-skin="nothing"). */}
