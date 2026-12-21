@@ -16,6 +16,7 @@ import {
   type UserProfile,
 } from "./search";
 import { cacheTracks, clearAccountSpecificCache } from "./trackCache";
+import { IS_ANDROID_APP } from "./platform";
 import {
   addLocalPlay,
   clearStoredHistory,
@@ -182,6 +183,11 @@ export function useAccountData({ showToast, isSearchActive, onSignedOut }: Accou
 
   const initiateLogin = useCallback(
     async (clean = false) => {
+      if (IS_ANDROID_APP) {
+        setIsLoggingIn(false);
+        showToast("Sign in is not available in the Android app yet. Use guest mode.");
+        return;
+      }
       setIsLoggingIn(true);
       setAuthSyncError(null);
       try {

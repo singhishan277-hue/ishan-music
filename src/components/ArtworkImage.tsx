@@ -53,6 +53,7 @@ const ArtworkImageBase: React.FC<ArtworkImageProps> = ({
           className={`artwork-img-element ${isLoaded ? "loaded" : ""}`}
           referrerPolicy="no-referrer"
           loading={isPriority ? "eager" : "lazy"}
+          decoding="async"
           onLoad={onLoad}
           onError={onError}
         />

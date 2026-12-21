@@ -75,7 +75,9 @@ export const MobileDock = memo(function MobileDock({
             aria-label="Open Now Playing"
           >
             <span className="mobile-player-art">
-              {track.thumbnailUrl ? <img src={track.thumbnailUrl} alt="" draggable={false} /> : null}
+              {track.thumbnailUrl ? (
+                <img src={track.thumbnailUrl} alt="" draggable={false} decoding="async" />
+              ) : null}
             </span>
             <span className="mobile-player-text">
               <span className="mobile-player-title">{cleanDisplayTitle(track.title)}</span>

@@ -4,6 +4,7 @@ import { CardGrid } from "../components/TrackCard";
 import { SectionHeader } from "../components/SectionHeader";
 import { SkeletonGrid } from "../components/SkeletonGrid";
 import type { HomeSection } from "../lib/search";
+import { IS_ANDROID_APP } from "../lib/platform";
 import type { BrowseProps } from "./types";
 
 interface HistoryViewProps extends BrowseProps {
@@ -61,17 +62,20 @@ export const HistoryView = memo(function HistoryView({
           </div>
           <h3 className="history-auth-title">Sync your listening history</h3>
           <p className="history-auth-desc">
-            Sign in with your YouTube Music account to stream and synchronize your listening history
-            across all devices.
+            {IS_ANDROID_APP
+              ? "Sign in is not available in the Android app yet. Songs you play on this phone still appear in your local history."
+              : "Sign in with your YouTube Music account to stream and synchronize your listening history across all devices."}
           </p>
-          <button
-            type="button"
-            className="history-signin-btn"
-            disabled={isLoggingIn}
-            onClick={onSignIn}
-          >
-            {isLoggingIn ? "Connecting…" : "Connect YouTube Music"}
-          </button>
+          {!IS_ANDROID_APP && (
+            <button
+              type="button"
+              className="history-signin-btn"
+              disabled={isLoggingIn}
+              onClick={onSignIn}
+            >
+              {isLoggingIn ? "Connecting…" : "Connect YouTube Music"}
+            </button>
+          )}
         </div>
       )}
 

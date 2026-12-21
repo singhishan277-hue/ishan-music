@@ -4,6 +4,7 @@ import { CardGrid } from "../components/TrackCard";
 import { SectionHeader } from "../components/SectionHeader";
 import { getLibraryTab, type HomeSection, type SearchResult } from "../lib/search";
 import { LIBRARY_TABS, findAndSort, type LibrarySort, type LibraryTab } from "../lib/libraryTabs";
+import { IS_ANDROID_APP } from "../lib/platform";
 import type { BrowseProps } from "./types";
 
 interface LibraryViewProps extends BrowseProps {
@@ -194,18 +195,21 @@ export const LibraryView = memo(function LibraryView({
           </div>
           <h3 className="history-auth-title">Sync your saved playlists</h3>
           <p className="history-auth-desc">
-            Sign in with your Google account to access your Liked Music, custom playlists, and saved
-            albums in one click.
+            {IS_ANDROID_APP
+              ? "Sign in is not available in the Android app yet. Imported and saved playlists on this phone stay available here."
+              : "Sign in with your Google account to access your Liked Music, custom playlists, and saved albums in one click."}
           </p>
-          <button
-            type="button"
-            className="history-signin-btn"
-            disabled={isLoggingIn}
-            onClick={onSignIn}
-          >
-            <UserPlus size={14} />
-            <span>{isLoggingIn ? "Connecting…" : "Sign In with Google"}</span>
-          </button>
+          {!IS_ANDROID_APP && (
+            <button
+              type="button"
+              className="history-signin-btn"
+              disabled={isLoggingIn}
+              onClick={onSignIn}
+            >
+              <UserPlus size={14} />
+              <span>{isLoggingIn ? "Connecting…" : "Sign In with Google"}</span>
+            </button>
+          )}
         </div>
       )}
 

@@ -31,6 +31,7 @@ import {
   type PlaybackModes,
 } from "./playbackModes";
 import { useSystemMediaControls } from "./useSystemMediaControls";
+import { useAndroidMedia } from "./useAndroidMedia";
 import { useWallpaperPoster } from "./useWallpaperPoster";
 import { useDiscordPresence } from "./discordPresence";
 import { useScrobbler } from "./scrobble";
@@ -1205,6 +1206,13 @@ export function usePlayback({ showToast, onPlaybackRecorded, playlistTracks, can
     onNext: handleNextTrack,
     onPrevious: handlePreviousTrack,
     onSeek: seekTo,
+  });
+  useAndroidMedia({
+    track: currentTrack,
+    playerState,
+    onTogglePlayPause: togglePlayPause,
+    onNext: handleNextTrack,
+    onPrevious: handlePreviousTrack,
   });
   useWallpaperPoster({
     track: currentTrack,

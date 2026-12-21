@@ -28,7 +28,9 @@ export const NowPlayingBackdrop = memo(function NowPlayingBackdrop({ palette, ar
 
   return (
     <div className="np-backdrop" aria-hidden="true">
-      {artworkUrl && <img key={artworkUrl} className="np-backdrop-art" src={artworkUrl} alt="" />}
+      {artworkUrl && (
+        <img key={artworkUrl} className="np-backdrop-art" src={artworkUrl} alt="" decoding="async" />
+      )}
       <div className={`np-backdrop-colour ${palette ? "is-ready" : ""}`} style={colours} />
       {/* Nothing style: black with a dot grid (faded in by CSS when data-skin="nothing"). */}
       <div className="np-dotgrid" />

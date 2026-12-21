@@ -108,6 +108,7 @@ const CarouselCardItem: React.FC<CarouselCardItemProps> = ({
         onLoad={onLoad}
         onError={onError}
         loading={absOffset <= 1 ? "eager" : "lazy"}
+        decoding="async"
         draggable={false}
       />
 

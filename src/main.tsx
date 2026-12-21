@@ -9,6 +9,8 @@ import { applyCornerStyle } from "./lib/cornerStyle";
 
 // Marks Windows for styles that differ there (the tray player has its own in tray/TrayPlayer.css).
 if (navigator.userAgent.includes("Windows")) document.documentElement.classList.add("is-windows");
+// Android WebView gets lighter effects (no live blur or drifting blurred blobs) for smooth scrolling.
+if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("is-android");
 // …and desktop Linux (Android's browser also says "Linux").
 if (navigator.userAgent.includes("Linux") && !navigator.userAgent.includes("Android")) document.documentElement.classList.add("is-linux");
 // Rounded or square panel corners, as chosen in Settings → Appearance.

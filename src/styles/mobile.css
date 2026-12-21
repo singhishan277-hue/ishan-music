@@ -477,3 +477,123 @@
     bottom: max(2.6rem, env(safe-area-inset-bottom, 0px) + 2rem);
   }
 }
+
+/* ==========================================================================
+   Android app: lighter effects for smooth scrolling and touch response.
+   html.is-android is set in main.tsx. Desktop keeps every blur, drift and
+   shadow; Android swaps live backdrop blur for solid fills and stops the
+   endless decorative animations, while keeping the pink intro and logo.
+   ========================================================================== */
+html.is-android {
+  --glass-blur: none;
+  --glass-panel-blur: none;
+  --glass-fill: rgba(22, 22, 27, 0.96);
+  --glass-fill-hover: rgba(34, 34, 40, 0.98);
+  --glass-panel-fill: rgba(22, 22, 27, 0.97);
+  --glass-shadow: none;
+  --glass-panel-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Live backdrop blur repaints the area behind it on every scroll frame. */
+html.is-android *,
+html.is-android *::before,
+html.is-android *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Solid fills where the blur used to keep text readable. */
+html.is-android .app-top-bar,
+html.is-android .top-search-input,
+html.is-android .top-search-panel,
+html.is-android .search-landing-card,
+html.is-android .history-auth-prompt,
+html.is-android .nothing-modal-card,
+html.is-android .command-palette,
+html.is-android .music-context-menu,
+html.is-android .apple-profile-popover,
+html.is-android .nothing-toast-card,
+html.is-android .np-output-menu,
+html.is-android .np-card,
+html.is-android .np-sheet {
+  background: #151519 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.is-android .app-top-bar {
+  background: #050506 !important;
+  box-shadow: none !important;
+}
+
+html.is-android .nothing-modal-backdrop {
+  background: rgba(0, 0, 0, 0.86) !important;
+}
+
+html.is-android .mobile-player-bar {
+  background: #0e0e12;
+}
+
+/* No drifting blurred colour blobs behind the scrolling page. */
+html.is-android .artwork-backdrop {
+  background: none !important;
+}
+
+html.is-android .artwork-blob {
+  display: none !important;
+}
+
+/* Intro: same cute pink look, no blur and no endless wiggle / float loops.
+   The curtain, logo pop and load bar still play once. */
+html.is-android .kishuu-intro__blob {
+  filter: none !important;
+  animation: none !important;
+}
+
+html.is-android .kishuu-intro__sparkle {
+  animation: none !important;
+}
+
+html.is-android .kishuu-intro__badge {
+  animation: kishuu-intro-pop 0.8s var(--intro-ease) both !important;
+}
+
+html.is-android .kishuu-intro__panel {
+  will-change: auto;
+}
+
+/* Now Playing: static colour backdrop; the blurred artwork and full-screen
+   drift are the most expensive layers on a phone. */
+html.is-android .np-backdrop-art {
+  display: none !important;
+}
+
+html.is-android .np-backdrop-colour {
+  animation: none !important;
+  transition: opacity 0.3s ease !important;
+}
+
+html.is-android .np-grain {
+  display: none !important;
+}
+
+html.is-android .np-stage {
+  will-change: auto;
+}
+
+/* Smooth touch scrolling in the scrollable panes. */
+html.is-android .app-main-content,
+html.is-android .settings-pane {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+html.is-android .mobile-dock {
+  background: #08080a;
+}
+
+html.is-android .mobile-tab,
+html.is-android .mobile-player-btn,
+html.is-android .mobile-topbar-btn {
+  -webkit-tap-highlight-color: transparent;
+}
